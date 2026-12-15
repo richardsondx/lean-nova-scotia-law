@@ -1,6 +1,7 @@
 # Regulations notes: Nova Scotia regulations build (Dec 15, 2026)
 
-Generator agent output. Numbers below come only from the generated
+Generator agent output. Local commit: adb12c8 (not pushed; the
+coordinator pushes). Numbers below come only from the generated
 files in results/ (counts.json "regulations" object, the *-regs.csv
 fault files, generated.json) and from src-data/regs-inventory.json.
 Modeling rules are in MODEL.md, regulations section.
