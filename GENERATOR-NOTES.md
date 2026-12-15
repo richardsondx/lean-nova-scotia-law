@@ -145,3 +145,105 @@ and no regulation counts are claimed. Next step: find the
 consolidated regulations index under novascotia.ca/just/,
 inventory it, and run the same tools with a regulation
 designation scheme.
+
+## Fix run (Dec 15, 2026): model audit fixes applied
+
+The 12 ranked fixes from the model audit
+(~/workspace/nova-scotia-law-run/audit/MODEL-AUDIT.md) were applied
+to tools/fetch.py, tools/parse.py, tools/parse_regs.py and
+tools/generate.py, both pipelines regenerated from the caches
+(only the newly fetchable Acts were refetched, at the 10-second
+delay), and the golden corpus added under golden/ with the
+checker tools/check-golden.py: 6 of 6 cases PASS.
+
+Before (statutes-only build at 572c4cd, plus regs at 1326bb5) and
+after, statutes:
+
+- Index listings: 914 -> 763 (the scan now stops at the statute
+  list's closing tag; the ~150 navigation items are gone)
+- Instruments parsed: 611 -> 640 (direct title links recognised:
+  Partnerships and Business Names Registration Act, All Saints
+  Springhill Hospital Gifts Act, Victims' Rights and Services Act
+  and others; 21 of the 34 "not proclaimed" entries serve text and
+  are now parsed; the merged Correctional Services Act and Costs
+  and Fees Act titles are un-merged)
+- Sections: 20,718 -> 21,950
+- Subdivisions: 91,796 -> 93,787
+- Internal references: 20,917 -> 20,825
+- Internal faults: 576 -> 264 direct, plus 41 range-end faults
+  reported separately in results/internal-range-end-faults.csv
+- External references: 6,645 -> 7,437 (masked other-instrument
+  references are now recorded as external where named)
+- External faults: 1,150 -> 875
+- Federal refs counted not checked: 165 -> 449; court Rules are a
+  separate counted-not-checked class: 111 combined with regs;
+  names that are themselves full-index entries: 88 counted not
+  checked (statutes)
+- Table references: 2 -> 171 (provision-column patterns counted;
+  the Canada-Nova Scotia Offshore Act alone contributes 36)
+- Exclusions: 303 -> 123 (no-link 164 -> 3, not-proclaimed
+  34 -> 13, pdf-annual-chapter 33, not-consolidated 37,
+  see-reference 34, duplicate-listing 2, pdf-unparsed 1: the
+  Riverport Electric Light Act, whose PDF the tolerant parser
+  still cannot structure reliably; see counts.json)
+
+Acceptance checks: Health Services and Insurance Act sections
+run to 38 (36 parsed, repealed lines skipped); Privacy Review
+Officer Act includes 6A to 6E; Partnerships and Business Names
+Registration Act parsed (33 sections); Companies Act section 51
+exists with its live subsections; Accessibility Act section 72
+exists; Canada-Nova Scotia Offshore Act multi-letter sections
+parsed (452 sections, including the 202AA to 202DR range).
+
+Remaining statutes internal faults (264), clustered:
+- Income Tax Act 54: references the masking still does not catch,
+  chiefly "subsection N(M)" forms tied to a federal or provincial
+  Act named in a neighbouring sentence, and definition-driven
+  citations. Down from 144.
+- Insured Health Services Act 43: a newly parsed not-proclaimed
+  Act whose text cites sections of the Health Services and
+  Insurance Act and of itself in bare form; bare citations carry
+  no instrument name in the citing chunk, so the mask cannot
+  attribute them.
+- Companies Act 18, Civil Forfeiture Act 15, Traffic Safety Act
+  8, Municipal Fiscal Year Act 7, Workers' Compensation Act 7:
+  mixed; hand samples show other-instrument citations in list and
+  schedule forms the mask still misses, plus real dangling
+  references of the Assessment type.
+- Assessment Act 4: the audit-confirmed real faults (14->13,
+  29->27 twice, 153->160). Golden case 2 passes.
+- All other instruments: 5 or fewer each.
+The residual is in the hundreds only in aggregate (264 across 126
+instruments before, now across the parsed set); the top two
+clusters are 97 of the 264 and both are named-instrument citation
+styles, not unexplained noise. Against the pilot's 52: the pilot
+counted a narrower reference set (see the earlier notes); this
+generator counts every pattern occurrence, and the remaining gap
+is the two clusters above plus real dangling references.
+
+Remaining statutes external faults (875), clustered by name:
+former Nova Scotia Acts not in the index and not in the
+former-names table (Public Accountants Act 16, Municipal Finance
+Corporation Act 11, Village Service Act 10, Housing Act 10,
+Family Benefits Act 7, Pharmacy Act 7, and a long tail), repealed
+federal Acts under former names (Bankruptcy Act 7), garbled
+italic captures (the split Canada-Nova Scotia Accord name, 11),
+and names of bodies that are not instruments (Efficiency Nova
+Scotia Corporation Act 9 is a repealed Act cited in transitional
+text). These are correctly named in the source in most cases;
+they are faults only against the parsed index, and the
+former-names table should grow as a verifier confirms each one.
+
+Weak spots after the fix run:
+- Chapters unresolved: 2 (Counselling Therapists Act and Loi sur
+  la Fete provinciale des Acadiens et des Acadiennes, whose pages
+  print no chapter line the parser recognises; the second shares
+  its source file with the Provincial Acadian Day Act and is the
+  French-copy instrument the audit named).
+- Duplicate rows rose (268 -> 359 combined): bilingual dedup
+  removed the CSAP/French-language duplicates, but plain-text
+  fallback parsing on old-style pages records some reprinted
+  numbering (Partnerships Act tail) as duplicate identities.
+- Part contexts remain untested by this corpus, as the audit
+  found; no instrument's parts restart numbering in the parsed
+  set.

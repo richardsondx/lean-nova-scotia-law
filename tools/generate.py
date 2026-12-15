@@ -121,13 +121,22 @@ def main():
     fd_rows = [["instrument", "chapter", "site", "target"]]
     named_rows = [["instrument", "chapter", "site", "name"]]
     rfi_rows = [["instrument", "chapter", "site", "target"]]
+    range_rows = [["instrument", "chapter", "site", "target", "corpus"]]
+    range_total = [0]
     rfe_rows = [["instrument", "chapter", "site", "target"]]
     rfd_rows = [["instrument", "chapter", "site", "target"]]
     rnamed_rows = [["instrument", "chapter", "site", "name"]]
     dup_rows = [["kind", "instrument", "chapter", "context", "label", "count"]]
     for k, (r, fi, fe, fd) in enumerate(all_faults):
         is_reg = k >= n_statutes
-        for (s, t) in fi: (rfi_rows if is_reg else fi_rows).append([r["title"], r["chapter"], s, t])
+        from collections import Counter as _C
+        _re = _C(tuple(x) for x in r.get("rangeEnds", []))
+        for (s, t) in fi:
+            if _re.get((s, t), 0) > 0:
+                _re[(s, t)] -= 1; range_total[0] += 1
+                range_rows.append([r["title"], r["chapter"], s, t, "regulations" if is_reg else "statutes"])
+            else:
+                (rfi_rows if is_reg else fi_rows).append([r["title"], r["chapter"], s, t])
         for (s, t) in fe:
             (rfe_rows if is_reg else fe_rows).append([r["title"], r["chapter"], s, t])
             if t not in index:
@@ -155,6 +164,8 @@ def main():
     wcsv("named-not-in-index-regs.csv", rnamed_rows)
     wcsv("defref-faults-regs.csv", rfd_rows)
     wcsv("duplicates.csv", dup_rows)
+    # Fix 8: range-end faults reported separately from direct faults
+    wcsv("internal-range-end-faults.csv", range_rows)
     st_table = data["stats"]["table_refs"]
     rg_table = regs_data["stats"]["table_refs"] if regs_data else 0
     with open(os.path.join(res, "table-refs.json"), "w") as f:
@@ -220,6 +231,19 @@ def main():
         "statutes": st_counts,
         "regulations": rg_counts,
     }
+    # Fix 8: headline internal_faults counts direct faults only;
+    # range-end faults are reported separately (Lean theorems still
+    # state the full kernel fault list, which includes range ends).
+    st_range = sum(1 for row in range_rows[1:] if row[4] == "statutes")
+    rg_range = sum(1 for row in range_rows[1:] if row[4] == "regulations")
+    counts["range_end_faults"] = st_range + rg_range
+    counts["internal_faults"] = counts["internal_faults"] - (st_range + rg_range)
+    counts["statutes"]["range_end_faults"] = st_range
+    counts["statutes"]["internal_faults"] -= st_range
+    counts["regulations"]["range_end_faults"] = rg_range
+    counts["regulations"]["internal_faults"] -= rg_range
+    counts["rules_refs_counted_not_checked"] = data["stats"].get("rules_refs", 0) + (regs_data["stats"].get("rules_refs", 0) if regs_data else 0)
+    counts["known_index_refs_counted_not_checked"] = data["stats"].get("known_index_refs", 0)
     with open(os.path.join(res, "counts.json"), "w") as f:
         json.dump(counts, f, indent=1)
     gen = {"index": index, "counts": counts,

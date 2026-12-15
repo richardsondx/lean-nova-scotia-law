@@ -21,8 +21,8 @@ import html as htmllib
 import json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parse import (LABEL, ROMAN, marker_sub, DEF_PAT, FEDERAL_NAMES,
-                   norm_title, parse_pdf_text)
+from parse import (LABEL, ROMAN, marker_sub, DEF_PAT, FEDERAL_NAMES, RULES_NAMES, FORMER_NAMES,
+                   norm_title, parse_pdf_text, mask_other_instruments, clean_title)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src-data")
@@ -120,6 +120,7 @@ def parse_reg_html(entry, raw):
     cur = None
     block_stats = {}
     enabling = entry.get("enabling_act") or ""
+    pending_made_under = [False]
 
     def site():
         if cur is None:
@@ -136,12 +137,19 @@ def parse_reg_html(entry, raw):
             # on old-format pages the name sits in the next chunk, so
             # the bare number would otherwise land as a false internal
             # reference (and fault).
+            # Fix 3 (regs): the made-under authority line is an external
+            # reference to the enabling Act (golden case 5, s.7).
+            if enabling:
+                raw_refs.append((s, "external-name", enabling, None))
             for name in italics:
                 raw_refs.append((s, "external", name, None))
             return
+        def _emit(name):
+            raw_refs.append((s, "external-name", name, None)); named_here.append(name)
+        text = mask_other_instruments(text, _emit)  # Fix 3: mask before ranges
         def rng(m):
             raw_refs.append((s, "internal", m.group(1), None))
-            raw_refs.append((s, "internal", m.group(2), None))
+            raw_refs.append((s, "internal", m.group(2), "range-end"))
             return " "
         text2 = re.sub(rf"\b[Ss]ections?\s+({LABEL})\s+to\s+({LABEL})\b", rng, text)
         text2 = re.sub(rf"\b[Rr]egulations?\s+({LABEL})\s+to\s+({LABEL})\b", rng, text2)
@@ -166,12 +174,22 @@ def parse_reg_html(entry, raw):
             return " "
         text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", text2)
         text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?\s+of\s+the\s+([A-Z][A-Za-z0-9'&\- ]{{1,60}}?\s(?:Act|Code))\b", namedref, text2)
+        # Fix 3 (regs): a chunk that ties its references to the enabling
+        # Act ("of the Act", "the Code", or the Act named in the chunk)
+        # makes its bare section references external to that Act.
+        tied = bool(re.search(r"\bthe (?:Act|Code)\b", text)) or bool(enabling and enabling.replace(" Act", "") in text)
         for m in re.finditer(rf"\b[Ss]ections?\s+({LABEL})(?:\s*\(\d+\))?", text2):
-            raw_refs.append((s, "internal", m.group(1), None))
+            if tied and enabling:
+                raw_refs.append((s, "external-name", enabling, None))
+            else:
+                raw_refs.append((s, "internal", m.group(1), None))
         for m in re.finditer(rf"\b[Rr]egulations?\s+({LABEL})(?:\s*\(\d+\))?", text2):
             raw_refs.append((s, "internal", m.group(1), None))
         for m in re.finditer(rf"\b[Ss]ubsections?\s+({LABEL})\s*\(\d+\)", text2):
-            raw_refs.append((s, "internal", m.group(1), None))
+            if tied and enabling:
+                raw_refs.append((s, "external-name", enabling, None))
+            else:
+                raw_refs.append((s, "internal", m.group(1), None))
         if cur is not None:
             for m in re.finditer(r"\b[Ss]ubsections?\s+\(\d+\)", text2):
                 raw_refs.append((s, "internal", cur["label"], None))
@@ -260,6 +278,15 @@ def parse_reg_html(entry, raw):
                 ms = marker_sub(text, ch["in_ul"])
                 if ms:
                     cur["subs"].append(ms)
+        if pending_made_under[0] and ch["italics"]:
+            # old-format pages: "made under Section 7 of the" ends one
+            # chunk and the Act name (italic) starts the next chunk.
+            raw_refs.append((site(), "external-name", enabling or ch["italics"][0], None))
+            pending_made_under[0] = False
+            continue
+        if cur is None and re.search(r"made under.*of the\s*$", text, flags=re.I):
+            pending_made_under[0] = True
+            continue
         add_refs(text, ch["italics"],
                  suppress_internal=(cur is None and text.lower().startswith("made under")))
     # part context rule, as in the statutes parser
@@ -286,6 +313,15 @@ EXT_SUFFIX = re.compile(r"(Act|Code|Charter|Constitution|Rules|Convention|Regula
 def main():
     inv = json.load(open(os.path.join(DATA, "regs-inventory.json")))["entries"]
     statutes = json.load(open(os.path.join(DATA, "parsed.json")))
+    try:
+        _inv = json.load(open(os.path.join(DATA, "inventory.json")))
+        _inv_titles = {norm_title(clean_title(e["title"].split("(see ")[0])) for e in _inv}
+    except Exception:
+        _inv_titles = set()
+    FEDERAL_REG_NAMES = {"Hazardous Products Regulations", "Income Tax Regulations",
+                         "Hazardous Materials Information Review Act", "National Building Code",
+                         "Nova Scotia Building Code", "National Energy Code",
+                         "Canada Labour Code", "Food and Drug Regulations"}
     st_index = statutes["index"]
     st_titles = {}
     for r in statutes["instruments"]:
@@ -360,26 +396,29 @@ def main():
         title_to_entry.setdefault(norm_title(r["index_title"]), r["chapter"])
         title_to_entry.setdefault(norm_title(r["title"]), r["chapter"])
     out = []
-    stats = {"federal_refs": 0, "table_refs": 0}
+    stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0}
     for r in instruments:
         ids = [(s["ctx"], s["label"]) for s in r["sections"]]
         id_pos = {}
         for i, pp in enumerate(ids):
             id_pos.setdefault(pp, i)
         internal, external, defrefs = [], [], []
+        range_ends = []
         for (site, kind, target, hint) in r["raw_refs"]:
             if kind == "internal":
-                if hint:
+                is_range_end = (hint == "range-end")
+                if hint and not is_range_end:
                     pair = (hint, target); shown = f"{hint}:{target}"
                 else:
                     sctx = "body" if site == "frontmatter" else site.split(":", 1)[0]
                     pair = (sctx, target); shown = target
-                    if pair not in id_pos:
+                    if pair not in id_pos and site == "frontmatter":
                         for cand in ["body"] + [c for (c, l) in ids]:
                             if (cand, target) in id_pos:
                                 pair = (cand, target); shown = f"{cand}:{target}"
                                 break
                 internal.append([site, shown, id_pos.get(pair, len(ids))])
+                if is_range_end: range_ends.append([site, shown])
             elif kind == "def":
                 pos = r["defs"].index(target) if target in r["defs"] else len(r["defs"])
                 defrefs.append([site, target, pos])
@@ -390,10 +429,26 @@ def main():
                     continue
                 if len(name.split()) < 2:
                     continue
-                if name in FEDERAL_NAMES or name.endswith("(Canada)"):
+                if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
                     stats["federal_refs"] += 1
                     continue
+                if name in RULES_NAMES:
+                    stats.setdefault("rules_refs", 0); stats["rules_refs"] += 1
+                    continue
+                if name in FEDERAL_REG_NAMES:
+                    stats["federal_refs"] += 1
+                    continue
+                if norm_title(name) in FORMER_NAMES:
+                    _tgt = FORMER_NAMES[norm_title(name)]
+                    _ch = title_to_entry.get(norm_title(_tgt))
+                    if _ch:
+                        external.append([site, _ch, index.index(_ch) if _ch in index else len(index)])
+                        continue
+
                 ch = title_to_entry.get(norm_title(name))
+                if not ch and norm_title(name) in _inv_titles:
+                    stats["known_index_refs"] += 1
+                    continue
                 if ch:
                     external.append([site, ch, index.index(ch) if ch in index else len(index)])
                 else:
@@ -405,7 +460,7 @@ def main():
                     "french_html_url": None,
                     "sections": r["sections"], "defs": r["defs"],
                     "internalRefs": internal, "externalRefs": external,
-                    "defRefs": defrefs, "table_ref_count": r["table_ref_count"],
+                    "defRefs": defrefs, "rangeEnds": range_ends, "table_ref_count": r["table_ref_count"],
                     "block_stats": r["block_stats"],
                     "chapter_unresolved": r.get("chapter_unresolved", False)})
     json.dump({"instruments": out, "index": [r["chapter"] for r in out], "exclusions": exclusions,

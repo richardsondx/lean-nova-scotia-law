@@ -49,14 +49,31 @@ def slug(url):
 def parse_inventory(html):
     html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
     i = html.find('<ul class="anchor-list">')
-    body = html[i:] if i >= 0 else html
+    if i >= 0:
+        j = html.find('</ul>', i)
+        body = html[i:j] if j >= 0 else html[i:]
+    else:
+        body = html
     entries = []
-    for li in re.findall(r"<li[^>]*>(.*?)</li>", body, flags=re.S):
+    # Fix 2 (audit Item 9): stop at the statute list's closing </ul>
+    # (navigation menus after it are not listings), and split on <li
+    # because many entries have no closing </li>: the old </li> regex
+    # merged a no-link entry's title into the next entry (the
+    # Correctional Services Act / Costs and Fees Act corruption).
+    for li in re.split(r"<li[^>]*>", body)[1:]:
         links = re.findall(r'href="([^"]+)"[^>]*>(.*?)</a>', li, flags=re.S)
         html_url = pdf_url = french_html_url = None
         for u, t in links:
             tt = re.sub(r"<[^>]+>", "", t).strip()
-            if tt == "HTML":
+            low = u.lower().split("#")[0].split("?")[0]
+            if tt not in ("HTML", "PDF") and (low.endswith(".htm") or low.endswith(".html")):
+                # Fix 2: direct title link is fetchable (old-style entries)
+                if html_url is None:
+                    html_url = urllib.parse.urljoin("https://www.nslegislature.ca", u)
+            elif tt not in ("HTML", "PDF") and low.endswith(".pdf"):
+                if pdf_url is None:
+                    pdf_url = urllib.parse.urljoin("https://www.nslegislature.ca", u)
+            elif tt == "HTML":
                 if html_url is None:
                     html_url = urllib.parse.urljoin("https://www.nslegislature.ca", u)
                 elif french_html_url is None:

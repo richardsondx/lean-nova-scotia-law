@@ -1,23 +1,23 @@
 {
- "instruments_parsed": 1504,
- "instruments_from_html": 1458,
+ "instruments_parsed": 1534,
+ "instruments_from_html": 1488,
  "instruments_from_pdf": 46,
- "index_entries": 1504,
- "index_listed_total": 2397,
- "sections": 37097,
- "subdivisions": 177860,
- "defined_terms": 13199,
- "internal_refs": 34880,
- "external_refs": 16003,
- "def_refs": 195,
- "federal_refs_counted_not_checked": 217,
- "table_refs_counted_separately": 631,
- "internal_faults": 2761,
- "external_faults": 2601,
- "defref_faults": 106,
- "named_not_in_index": 2601,
- "duplicate_rows": 351,
- "chapters_unresolved": 0,
+ "index_entries": 1534,
+ "index_listed_total": 2246,
+ "sections": 38725,
+ "subdivisions": 179522,
+ "defined_terms": 13358,
+ "internal_refs": 33768,
+ "external_refs": 17318,
+ "def_refs": 199,
+ "federal_refs_counted_not_checked": 944,
+ "table_refs_counted_separately": 801,
+ "internal_faults": 1999,
+ "external_faults": 1798,
+ "defref_faults": 107,
+ "named_not_in_index": 1798,
+ "duplicate_rows": 359,
+ "chapters_unresolved": 2,
  "instruments_with_french_version_listed": 6,
  "exclusions": [
   {
@@ -36,37 +36,12 @@
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Agrologists Act",
+   "title": "Agrologists Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Agrologists Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Aircraft Security Interests Act (1988, c. 3) ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "All Saints Springhill Hospital Gifts Act",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Amusement Devices Safety Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Appropriations Act",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Arts Council Act ( repealed; repeal not proclaimed in force )",
    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
    "kind": "not-proclaimed"
   },
@@ -111,7 +86,7 @@
    "kind": "see-reference"
   },
   {
-   "title": "Coastal Protection Act",
+   "title": "Coastal Protection Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -121,24 +96,24 @@
    "kind": "see-reference"
   },
   {
-   "title": "Compensation for Victims of Crime Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Confederation Centenary Celebration Act (1961, c. 2) (not consolidated)",
    "reason": "listed as not consolidated; the source serves no consolidation",
    "kind": "not-consolidated"
   },
   {
-   "title": "Conservation Officer Service Act",
+   "title": "Conservation Officer Service Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Counselling Therapists Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
+   "title": "Corporations Tax Act (R.S. 1967, c. 61) (extant provisions inoperative by virtue of Chapter 458 of the Revised Statutes, 1989, the Tax Collection Agreement (1961) Act )",
+   "reason": "listed in the index with no HTML or PDF link",
+   "kind": "no-link"
+  },
+  {
+   "title": "Cost of Living Bonus to Certain Annuitants and Pensioners, An Act to Provide for the Payment of a (1948, c. 6) (not consolidated)",
+   "reason": "listed as not consolidated; the source serves no consolidation",
+   "kind": "not-consolidated"
   },
   {
    "title": "Day Care Act (see Early Learning and Child Care Act )",
@@ -186,11 +161,6 @@
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Elevators and Lifts Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Emergency Measures Act (see Emergency Management Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
@@ -206,7 +176,7 @@
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Entertainment Licensing and Classification Act",
+   "title": "Entertainment Licensing and Classification Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -226,17 +196,12 @@
    "kind": "see-reference"
   },
   {
-   "title": "F\u00eate provinciale des Acadiens et des Acadiennes, Loi sur la",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
    "title": "Film Nova Scotia Act (see Film and Creative Industries Nova Scotia Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
   },
   {
-   "title": "Freedom of Information and Protection of Privacy Act",
+   "title": "Freedom of Information and Protection of Privacy Act * ( in force April 1, 2027 )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -286,14 +251,9 @@
    "kind": "see-reference"
   },
   {
-   "title": "Health Professional Associations Continuation Act",
+   "title": "Health Professional Associations Continuation Act * ( Sch. B in force January 5, 2027 )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
-  },
-  {
-   "title": "Homeowner Protection Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
   },
   {
    "title": "Hospitality Institute of Nova Scotia Act (1981, c. 6) ( not proclaimed in force )",
@@ -307,11 +267,6 @@
   },
   {
    "title": "Insurance (Temporary Provisions) Act, 1932 (1932, c. 4) ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Insured Health Services Act * ( not proclaimed in force ) amended 2014, c. 32 *, ss. 133, 134 amended 2023, c. 15 *, s. 212(a) amended 2023, c. 15 *, s. 212(b)",
    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
    "kind": "not-proclaimed"
   },
@@ -351,32 +306,12 @@
    "kind": "not-consolidated"
   },
   {
-   "title": "Kings Regional Rehabilitation Centre Act ( not repealed )",
-   "reason": "listed as repealed; no consolidated text served",
-   "kind": "repealed-listing"
-  },
-  {
-   "title": "Legislative Council, Abolition of",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Licences, Permits, Registrations and Certifications Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Liens Act * ( not proclaimed in force ) amended 2003, c. 13 *, s. 7",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Liverpool Agreement Act, Town of (1961, c. 11) (not consolidated)",
    "reason": "listed as not consolidated; the source serves no consolidation",
    "kind": "not-consolidated"
   },
   {
-   "title": "Livestock Health Services Act",
+   "title": "Livestock Health Services Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -401,11 +336,6 @@
    "kind": "see-reference"
   },
   {
-   "title": "Medical Professional Corporations Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Medical Society Act (see Doctors Nova Scotia Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
@@ -424,11 +354,6 @@
    "title": "Non-resident Deed Transfer and Property Taxes Act (see Non-resident Deed Transfer Tax Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
-  },
-  {
-   "title": "Nova Scotia Association of Health Organizations, An Act to Incorporate",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
   },
   {
    "title": "Nova Scotia Development Limited, An Act to Incorporate (1957, c. 5) (not consolidated) ( not proclaimed in force )",
@@ -456,17 +381,17 @@
    "kind": "not-consolidated"
   },
   {
-   "title": "Office for Children and Youth Act",
+   "title": "Office for Children and Youth Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
   {
    "title": "Offshore Petroleum Resources Act (1987, c. 8) ( not proclaimed in force ) amended",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
+   "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
+   "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Offshore Renewable Energy Revenue Act",
+   "title": "Offshore Renewable Energy Revenue Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -477,11 +402,11 @@
   },
   {
    "title": "Oil and Gas Operations (Nova Scotia) Act (1987, c. 10) ( not proclaimed in force ) amended",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
+   "reason": "the index lists the same source file (including page anchor) under a second title (cross-listing); parsed once under the first listing",
+   "kind": "duplicate-listing"
   },
   {
-   "title": "Optometrists Association Act",
+   "title": "Optometrists Association Act * ( in force January 5, 2027 )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -489,11 +414,6 @@
    "title": "Otter Lake Landfill Act",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
-  },
-  {
-   "title": "Partnerships and Business Names Registration Act",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
   },
   {
    "title": "Pension Plan Registration Act (1968, c. 11) ( not proclaimed in force )",
@@ -546,27 +466,12 @@
    "kind": "see-reference"
   },
   {
-   "title": "Private Investigators and Private Guards Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Protecting Nova Scotians Act",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
   {
-   "title": "Protection from Illegal Drugs Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Provincial Exhibition Association Act, The (1923, c. 6) ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Provincial Sport Act * ( not proclaimed in force )",
    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
    "kind": "not-proclaimed"
   },
@@ -582,11 +487,6 @@
   },
   {
    "title": "Queen's Printer Act (1978-79, c. 6) ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Regional Community Development Act ( repealed; repeal not proclaimed in force )",
    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
    "kind": "not-proclaimed"
   },
@@ -621,19 +521,9 @@
    "kind": "see-reference"
   },
   {
-   "title": "Riverport Electric Light Act for Polling District No. 2, in the County of Lunenburg, The",
+   "title": "Riverport Electric Light Act for Polling District No. 2, in the County of Lunenburg, The (consolidated to March 31, 2025) amended 2024, c. 2 *, s. 100",
    "reason": "PDF text extraction yielded fewer than 2 recognisable sections; structure not reliable",
    "kind": "pdf-unparsed"
-  },
-  {
-   "title": "Safe Collection of Scrap Metal Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Security and Investigative Services Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
   },
   {
    "title": "Service Efficiency Act",
@@ -646,7 +536,7 @@
    "kind": "see-reference"
   },
   {
-   "title": "Social Insurance Number Protection Act",
+   "title": "Social Insurance Number Protection Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -686,7 +576,7 @@
    "kind": "not-consolidated"
   },
   {
-   "title": "Subsurface Energy Resource Extraction Act",
+   "title": "Subsurface Energy Resource Extraction Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -696,22 +586,12 @@
    "kind": "not-consolidated"
   },
   {
-   "title": "Supreme and Exchequer Courts of Canada",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
    "title": "Surveys Act (1970-71, c. 20) ( not proclaimed in force )",
    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
    "kind": "not-proclaimed"
   },
   {
-   "title": "Sydney Steel Corporation Act ( repealed; repeal not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
-   "title": "Temporary Access to Land Act",
+   "title": "Temporary Access to Land Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -721,7 +601,7 @@
    "kind": "see-reference"
   },
   {
-   "title": "Traffic Safety Act",
+   "title": "Traffic Safety Act * 2018, c. 29 ( not proclaimed in force ) amended 2023, c. 15 *, s. 238(a) amended 2023, c. 15 *, s. 238(b)",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -731,12 +611,7 @@
    "kind": "see-reference"
   },
   {
-   "title": "Universit\u00e9 Sainte-Anne - Coll\u00e8ge de l'Acadie Act",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "University Board Governance Act",
+   "title": "University Board Governance Act * ( not proclaimed in force )",
    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
    "kind": "pdf-annual-chapter"
   },
@@ -751,16 +626,6 @@
    "kind": "not-consolidated"
   },
   {
-   "title": "Victims' Rights and Services Act",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Voluntary Carbon Emissions Offset Fund Act * ( not proclaimed in force )",
-   "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-   "kind": "not-proclaimed"
-  },
-  {
    "title": "Volunteer Fire Services Act (see Volunteer Fire and Ground Search and Rescue Services Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
@@ -769,771 +634,6 @@
    "title": "Weed Control Act (see Agricultural Weed Control Act )",
    "reason": "cross-reference entry in the index (see another title); no instrument of its own",
    "kind": "see-reference"
-  },
-  {
-   "title": "Home",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Business Debates (Hansard) Hansard Index",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "House Rules Archive (1868-Present)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislation Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Consolidated Public Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Statutes in French",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Table of Public Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Index of Private and Local Acts",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Proclamations",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Annual Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Revised Statutes 1851-2023",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Dates of Assemblies, Sessions and Sittings",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Official Version of Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Citation of Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Budget Budget Process",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Archive (1995-2013)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Archive (2014-Present)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Committees Standing Committees Assembly Matters",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Community Services",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Health",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Human Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Internal Affairs",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Law Amendments",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Natural Resources and Economic Development",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Private & Local Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Public Accounts",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Public Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Veterans Affairs",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Committees of the Whole House Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Supply",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Supply Subcommittee",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Select Committees Select Committee on Establishing an Electoral Boundaries Commission (2025)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Special Committee to Review the Estimates of the Auditor General and the Chief Electoral Officer",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Select Committee on Establishing an Electoral Boundaries Commission (2018)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Former Standing Committees Economic Development",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Journals Historical Journals",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative TV Broadcast Archive",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "CART (Communication Access Realtime Translation)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Throne Speech Archive (1990-Present)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Daily Business Order Papers (2001-Present)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Members MLAs Contact an MLA",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Cabinet",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Membership in the House",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Seating Plan",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "MLA Biographies (1758 - Present)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Speaker History of the Speaker",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Governance and Accountability House of Assembly Management Commission House of Assembly Policies & Publications",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Expenses Archived Reports",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Compensation",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Pension",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Disclosure Statements",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Barrier-free Constituency Offices",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Accountability Travel and Hospitality Expenses",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Honours Executive Council of Nova Scotia (ECNS)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Ordre de la Pl\u00e9iade",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "About the Legislature Supporting Offices Clerk History of the Clerk",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Hansard Reporting Services History of Hansard",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "House Operations",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Committees History of Legislative Committees",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Counsel History of the Legislative Counsel",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Library History of the Legislative Library",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative TV Services History of Legislative TV Services",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Sergeant-at-Arms History of Sergeant-at-Arms",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Speaker's Administration Office",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Auditor General",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Conflict of Interest Commissioner",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Elections Nova Scotia",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Ombudsman",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Photo Galleries Province House",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Speakers",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Premiers",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Portraits and Artifacts",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Events",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Symbols",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "All Photos",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Library Services Search Library Catalogue",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Library Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Library Mission",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Ceremonies and Events Opening of the Legislature",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Swearing-in",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Election of the Speaker",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Events",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Province House 200 Events",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "How the Legislature Works Branches of Government",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Lieutenant Governor",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "How a Bill Becomes Law",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Procedures and Rules",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Progress of Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "News and Notices RSS Feeds",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "History Province House",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Historical Timeline",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Electoral Districts",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Election and Dissolution Dates",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Premiers",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Women in Nova Scotia Politics",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "History of the Vote",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Joseph Howe Indictment",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Libelous Letter",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Libel Defence Libel Defence",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Libel Defence",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Responsible Government",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Letter to the Electors (1851)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Letter to the Electors (1857)",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Council",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Responsible Government First Responsible Executive Council Biographies",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Responsible Government Timeline",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Constitutional Timeline",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Statute of Westminster",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Publications Monthly Publications",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Educational Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Get Involved Visit Province House Location and Hours",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Plan Your Visit",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Security",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Accessibility",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Tours",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Observances",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Job Opportunities Pages",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Social Media Social Media Guidelines",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Calendar iCalendar Subscription",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Democratic Participation How to be an MLA",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Presenting to Committees",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Petitions",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Bills",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Consolidated Public Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Statutes in French",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Table of Public Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Index of Private and Local Acts",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Proclamations",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Annual Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Revised Statutes 1851-2023",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Dates of Assemblies, Sessions and Sittings",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Official Version of Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Citation of Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Help",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "FAQs",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Glossary",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Search",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Library Catalogue",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislative Resources",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Publications",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Calendar",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Legislation",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Consolidated Public Statutes",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Facebook",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "YouTube",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "RSS Feeds",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Email",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Instagram",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "\u00a9 2025",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Privacy Policy",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
-  },
-  {
-   "title": "Disclaimer",
-   "reason": "listed in the index with no HTML or PDF link",
-   "kind": "no-link"
   },
   {
    "title": "Annapolis River Marshland Section Variation Order",
@@ -2542,13 +1642,6 @@
    "kind": "no-numbered-sections",
    "enabling_act": "Housing in the Halifax Regional Municipality Act",
    "designation": "N.S. Reg. 126/2023"
-  },
-  {
-   "title": "Bedford West 10 Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order",
-   "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
-   "kind": "no-numbered-sections",
-   "enabling_act": "Housing in the Halifax Regional Municipality Act",
-   "designation": "N.S. Reg. 203/2023"
   },
   {
    "title": "Indigo Shores Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order",
@@ -5666,26 +4759,26 @@
    "designation": "N.S. Reg. 93/2003"
   }
  ],
- "exclusion_count": 893,
+ "exclusion_count": 712,
  "shards": 22,
  "statutes": {
-  "instruments_parsed": 611,
-  "instruments_from_html": 602,
+  "instruments_parsed": 640,
+  "instruments_from_html": 631,
   "instruments_from_pdf": 9,
-  "index_listed_total": 914,
-  "sections": 20718,
-  "subdivisions": 91796,
-  "defined_terms": 6334,
-  "internal_refs": 20917,
-  "external_refs": 6645,
-  "def_refs": 89,
-  "federal_refs_counted_not_checked": 165,
-  "table_refs_counted_separately": 2,
-  "internal_faults": 576,
-  "external_faults": 1150,
-  "defref_faults": 30,
-  "named_not_in_index": 1150,
-  "chapters_unresolved": 0,
+  "index_listed_total": 763,
+  "sections": 21950,
+  "subdivisions": 93787,
+  "defined_terms": 6507,
+  "internal_refs": 20825,
+  "external_refs": 7437,
+  "def_refs": 93,
+  "federal_refs_counted_not_checked": 449,
+  "table_refs_counted_separately": 171,
+  "internal_faults": 264,
+  "external_faults": 875,
+  "defref_faults": 31,
+  "named_not_in_index": 875,
+  "chapters_unresolved": 2,
   "exclusions": [
    {
     "title": "Administrative Efficiency and Accountability in Healthcare Act",
@@ -5703,37 +4796,12 @@
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Agrologists Act",
+    "title": "Agrologists Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Agrologists Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Aircraft Security Interests Act (1988, c. 3) ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "All Saints Springhill Hospital Gifts Act",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Amusement Devices Safety Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Appropriations Act",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Arts Council Act ( repealed; repeal not proclaimed in force )",
     "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
     "kind": "not-proclaimed"
    },
@@ -5778,7 +4846,7 @@
     "kind": "see-reference"
    },
    {
-    "title": "Coastal Protection Act",
+    "title": "Coastal Protection Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -5788,24 +4856,24 @@
     "kind": "see-reference"
    },
    {
-    "title": "Compensation for Victims of Crime Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Confederation Centenary Celebration Act (1961, c. 2) (not consolidated)",
     "reason": "listed as not consolidated; the source serves no consolidation",
     "kind": "not-consolidated"
    },
    {
-    "title": "Conservation Officer Service Act",
+    "title": "Conservation Officer Service Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Counselling Therapists Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
+    "title": "Corporations Tax Act (R.S. 1967, c. 61) (extant provisions inoperative by virtue of Chapter 458 of the Revised Statutes, 1989, the Tax Collection Agreement (1961) Act )",
+    "reason": "listed in the index with no HTML or PDF link",
+    "kind": "no-link"
+   },
+   {
+    "title": "Cost of Living Bonus to Certain Annuitants and Pensioners, An Act to Provide for the Payment of a (1948, c. 6) (not consolidated)",
+    "reason": "listed as not consolidated; the source serves no consolidation",
+    "kind": "not-consolidated"
    },
    {
     "title": "Day Care Act (see Early Learning and Child Care Act )",
@@ -5853,11 +4921,6 @@
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Elevators and Lifts Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Emergency Measures Act (see Emergency Management Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
@@ -5873,7 +4936,7 @@
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Entertainment Licensing and Classification Act",
+    "title": "Entertainment Licensing and Classification Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -5893,17 +4956,12 @@
     "kind": "see-reference"
    },
    {
-    "title": "F\u00eate provinciale des Acadiens et des Acadiennes, Loi sur la",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
     "title": "Film Nova Scotia Act (see Film and Creative Industries Nova Scotia Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
    },
    {
-    "title": "Freedom of Information and Protection of Privacy Act",
+    "title": "Freedom of Information and Protection of Privacy Act * ( in force April 1, 2027 )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -5953,14 +5011,9 @@
     "kind": "see-reference"
    },
    {
-    "title": "Health Professional Associations Continuation Act",
+    "title": "Health Professional Associations Continuation Act * ( Sch. B in force January 5, 2027 )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
-   },
-   {
-    "title": "Homeowner Protection Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
    },
    {
     "title": "Hospitality Institute of Nova Scotia Act (1981, c. 6) ( not proclaimed in force )",
@@ -5974,11 +5027,6 @@
    },
    {
     "title": "Insurance (Temporary Provisions) Act, 1932 (1932, c. 4) ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Insured Health Services Act * ( not proclaimed in force ) amended 2014, c. 32 *, ss. 133, 134 amended 2023, c. 15 *, s. 212(a) amended 2023, c. 15 *, s. 212(b)",
     "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
     "kind": "not-proclaimed"
    },
@@ -6018,32 +5066,12 @@
     "kind": "not-consolidated"
    },
    {
-    "title": "Kings Regional Rehabilitation Centre Act ( not repealed )",
-    "reason": "listed as repealed; no consolidated text served",
-    "kind": "repealed-listing"
-   },
-   {
-    "title": "Legislative Council, Abolition of",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Licences, Permits, Registrations and Certifications Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Liens Act * ( not proclaimed in force ) amended 2003, c. 13 *, s. 7",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Liverpool Agreement Act, Town of (1961, c. 11) (not consolidated)",
     "reason": "listed as not consolidated; the source serves no consolidation",
     "kind": "not-consolidated"
    },
    {
-    "title": "Livestock Health Services Act",
+    "title": "Livestock Health Services Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6068,11 +5096,6 @@
     "kind": "see-reference"
    },
    {
-    "title": "Medical Professional Corporations Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Medical Society Act (see Doctors Nova Scotia Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
@@ -6091,11 +5114,6 @@
     "title": "Non-resident Deed Transfer and Property Taxes Act (see Non-resident Deed Transfer Tax Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
-   },
-   {
-    "title": "Nova Scotia Association of Health Organizations, An Act to Incorporate",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
    },
    {
     "title": "Nova Scotia Development Limited, An Act to Incorporate (1957, c. 5) (not consolidated) ( not proclaimed in force )",
@@ -6123,17 +5141,17 @@
     "kind": "not-consolidated"
    },
    {
-    "title": "Office for Children and Youth Act",
+    "title": "Office for Children and Youth Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
    {
     "title": "Offshore Petroleum Resources Act (1987, c. 8) ( not proclaimed in force ) amended",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
+    "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
+    "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Offshore Renewable Energy Revenue Act",
+    "title": "Offshore Renewable Energy Revenue Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6144,11 +5162,11 @@
    },
    {
     "title": "Oil and Gas Operations (Nova Scotia) Act (1987, c. 10) ( not proclaimed in force ) amended",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
+    "reason": "the index lists the same source file (including page anchor) under a second title (cross-listing); parsed once under the first listing",
+    "kind": "duplicate-listing"
    },
    {
-    "title": "Optometrists Association Act",
+    "title": "Optometrists Association Act * ( in force January 5, 2027 )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6156,11 +5174,6 @@
     "title": "Otter Lake Landfill Act",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
-   },
-   {
-    "title": "Partnerships and Business Names Registration Act",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
    },
    {
     "title": "Pension Plan Registration Act (1968, c. 11) ( not proclaimed in force )",
@@ -6213,27 +5226,12 @@
     "kind": "see-reference"
    },
    {
-    "title": "Private Investigators and Private Guards Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Protecting Nova Scotians Act",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
    {
-    "title": "Protection from Illegal Drugs Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Provincial Exhibition Association Act, The (1923, c. 6) ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Provincial Sport Act * ( not proclaimed in force )",
     "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
     "kind": "not-proclaimed"
    },
@@ -6249,11 +5247,6 @@
    },
    {
     "title": "Queen's Printer Act (1978-79, c. 6) ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Regional Community Development Act ( repealed; repeal not proclaimed in force )",
     "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
     "kind": "not-proclaimed"
    },
@@ -6288,19 +5281,9 @@
     "kind": "see-reference"
    },
    {
-    "title": "Riverport Electric Light Act for Polling District No. 2, in the County of Lunenburg, The",
+    "title": "Riverport Electric Light Act for Polling District No. 2, in the County of Lunenburg, The (consolidated to March 31, 2025) amended 2024, c. 2 *, s. 100",
     "reason": "PDF text extraction yielded fewer than 2 recognisable sections; structure not reliable",
     "kind": "pdf-unparsed"
-   },
-   {
-    "title": "Safe Collection of Scrap Metal Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Security and Investigative Services Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
    },
    {
     "title": "Service Efficiency Act",
@@ -6313,7 +5296,7 @@
     "kind": "see-reference"
    },
    {
-    "title": "Social Insurance Number Protection Act",
+    "title": "Social Insurance Number Protection Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6353,7 +5336,7 @@
     "kind": "not-consolidated"
    },
    {
-    "title": "Subsurface Energy Resource Extraction Act",
+    "title": "Subsurface Energy Resource Extraction Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6363,22 +5346,12 @@
     "kind": "not-consolidated"
    },
    {
-    "title": "Supreme and Exchequer Courts of Canada",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
     "title": "Surveys Act (1970-71, c. 20) ( not proclaimed in force )",
     "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
     "kind": "not-proclaimed"
    },
    {
-    "title": "Sydney Steel Corporation Act ( repealed; repeal not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
-    "title": "Temporary Access to Land Act",
+    "title": "Temporary Access to Land Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6388,7 +5361,7 @@
     "kind": "see-reference"
    },
    {
-    "title": "Traffic Safety Act",
+    "title": "Traffic Safety Act * 2018, c. 29 ( not proclaimed in force ) amended 2023, c. 15 *, s. 238(a) amended 2023, c. 15 *, s. 238(b)",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6398,12 +5371,7 @@
     "kind": "see-reference"
    },
    {
-    "title": "Universit\u00e9 Sainte-Anne - Coll\u00e8ge de l'Acadie Act",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "University Board Governance Act",
+    "title": "University Board Governance Act * ( not proclaimed in force )",
     "reason": "PDF-only annual-statute chapter: a sessional chapter, not a consolidation of this Act. PDF text extraction was attempted (pdftotext) and rejected for this class: the chapter's sections amend other Acts, so its numbering and its section references belong to the amended instruments, not to a consolidated Act of this name.",
     "kind": "pdf-annual-chapter"
    },
@@ -6418,16 +5386,6 @@
     "kind": "not-consolidated"
    },
    {
-    "title": "Victims' Rights and Services Act",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Voluntary Carbon Emissions Offset Fund Act * ( not proclaimed in force )",
-    "reason": "listed as not proclaimed in force (or repeal not proclaimed); no consolidated text served",
-    "kind": "not-proclaimed"
-   },
-   {
     "title": "Volunteer Fire Services Act (see Volunteer Fire and Ground Search and Rescue Services Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
@@ -6436,792 +5394,28 @@
     "title": "Weed Control Act (see Agricultural Weed Control Act )",
     "reason": "cross-reference entry in the index (see another title); no instrument of its own",
     "kind": "see-reference"
-   },
-   {
-    "title": "Home",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Business Debates (Hansard) Hansard Index",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "House Rules Archive (1868-Present)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislation Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Consolidated Public Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Statutes in French",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Table of Public Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Index of Private and Local Acts",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Proclamations",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Annual Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Revised Statutes 1851-2023",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Dates of Assemblies, Sessions and Sittings",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Official Version of Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Citation of Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Budget Budget Process",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Archive (1995-2013)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Archive (2014-Present)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Committees Standing Committees Assembly Matters",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Community Services",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Health",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Human Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Internal Affairs",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Law Amendments",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Natural Resources and Economic Development",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Private & Local Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Public Accounts",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Public Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Veterans Affairs",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Committees of the Whole House Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Supply",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Supply Subcommittee",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Select Committees Select Committee on Establishing an Electoral Boundaries Commission (2025)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Special Committee to Review the Estimates of the Auditor General and the Chief Electoral Officer",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Select Committee on Establishing an Electoral Boundaries Commission (2018)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Former Standing Committees Economic Development",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Journals Historical Journals",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative TV Broadcast Archive",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "CART (Communication Access Realtime Translation)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Throne Speech Archive (1990-Present)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Daily Business Order Papers (2001-Present)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Members MLAs Contact an MLA",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Cabinet",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Membership in the House",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Seating Plan",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "MLA Biographies (1758 - Present)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Speaker History of the Speaker",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Governance and Accountability House of Assembly Management Commission House of Assembly Policies & Publications",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Expenses Archived Reports",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Compensation",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Pension",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Disclosure Statements",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Barrier-free Constituency Offices",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Accountability Travel and Hospitality Expenses",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Honours Executive Council of Nova Scotia (ECNS)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Ordre de la Pl\u00e9iade",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "About the Legislature Supporting Offices Clerk History of the Clerk",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Hansard Reporting Services History of Hansard",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "House Operations",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Committees History of Legislative Committees",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Counsel History of the Legislative Counsel",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Library History of the Legislative Library",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative TV Services History of Legislative TV Services",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Sergeant-at-Arms History of Sergeant-at-Arms",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Speaker's Administration Office",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Auditor General",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Conflict of Interest Commissioner",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Elections Nova Scotia",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Ombudsman",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Photo Galleries Province House",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Speakers",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Premiers",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Portraits and Artifacts",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Events",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Symbols",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "All Photos",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Library Services Search Library Catalogue",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Library Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Library Mission",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Ceremonies and Events Opening of the Legislature",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Swearing-in",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Election of the Speaker",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Events",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Province House 200 Events",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "How the Legislature Works Branches of Government",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Lieutenant Governor",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "How a Bill Becomes Law",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Procedures and Rules",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Progress of Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "News and Notices RSS Feeds",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "History Province House",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Historical Timeline",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Electoral Districts",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Election and Dissolution Dates",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Premiers",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Women in Nova Scotia Politics",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "History of the Vote",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Joseph Howe Indictment",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Libelous Letter",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Libel Defence Libel Defence",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Libel Defence",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Responsible Government",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Letter to the Electors (1851)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Letter to the Electors (1857)",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Council",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Responsible Government First Responsible Executive Council Biographies",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Responsible Government Timeline",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Constitutional Timeline",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Statute of Westminster",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Publications Monthly Publications",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Educational Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Get Involved Visit Province House Location and Hours",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Plan Your Visit",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Security",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Accessibility",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Tours",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Observances",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Job Opportunities Pages",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Social Media Social Media Guidelines",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Calendar iCalendar Subscription",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Democratic Participation How to be an MLA",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Presenting to Committees",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Petitions",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Bills",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Consolidated Public Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Statutes in French",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Table of Public Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Index of Private and Local Acts",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Proclamations",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Annual Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Revised Statutes 1851-2023",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Dates of Assemblies, Sessions and Sittings",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Official Version of Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Citation of Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Help",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "FAQs",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Glossary",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Search",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Library Catalogue",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislative Resources",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Publications",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Calendar",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Legislation",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Consolidated Public Statutes",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Facebook",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "YouTube",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "RSS Feeds",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Email",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Instagram",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "\u00a9 2025",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Privacy Policy",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
-   },
-   {
-    "title": "Disclaimer",
-    "reason": "listed in the index with no HTML or PDF link",
-    "kind": "no-link"
    }
   ],
-  "exclusion_count": 303
+  "exclusion_count": 123,
+  "range_end_faults": 41
  },
  "regulations": {
-  "instruments_parsed": 893,
-  "instruments_from_html": 856,
+  "instruments_parsed": 894,
+  "instruments_from_html": 857,
   "instruments_from_pdf": 37,
   "index_listed_total": 1483,
-  "sections": 16379,
-  "subdivisions": 86064,
-  "defined_terms": 6865,
-  "internal_refs": 13963,
-  "external_refs": 9358,
+  "sections": 16775,
+  "subdivisions": 85735,
+  "defined_terms": 6851,
+  "internal_refs": 12943,
+  "external_refs": 9881,
   "def_refs": 106,
-  "federal_refs_counted_not_checked": 52,
-  "table_refs_counted_separately": 629,
-  "internal_faults": 2185,
-  "external_faults": 1451,
+  "federal_refs_counted_not_checked": 495,
+  "table_refs_counted_separately": 630,
+  "internal_faults": 1735,
+  "external_faults": 923,
   "defref_faults": 76,
-  "named_not_in_index": 1451,
+  "named_not_in_index": 923,
   "chapters_unresolved": 0,
   "exclusions": [
    {
@@ -8231,13 +6425,6 @@
     "kind": "no-numbered-sections",
     "enabling_act": "Housing in the Halifax Regional Municipality Act",
     "designation": "N.S. Reg. 126/2023"
-   },
-   {
-    "title": "Bedford West 10 Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order",
-    "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
-    "kind": "no-numbered-sections",
-    "enabling_act": "Housing in the Halifax Regional Municipality Act",
-    "designation": "N.S. Reg. 203/2023"
    },
    {
     "title": "Indigo Shores Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order",
@@ -11355,6 +9542,10 @@
     "designation": "N.S. Reg. 93/2003"
    }
   ],
-  "exclusion_count": 590
- }
+  "exclusion_count": 589,
+  "range_end_faults": 95
+ },
+ "range_end_faults": 136,
+ "rules_refs_counted_not_checked": 111,
+ "known_index_refs_counted_not_checked": 1
 }

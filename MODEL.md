@@ -44,7 +44,19 @@ are the ones below.
 - Combined and ranged labels are split into single sections
   before any comparison (federal lesson 2). A reference written
   "Sections 5 to 9" is recorded as two references, one to section
-  5 and one to section 9. A reference "subsection 4(2)" is a
+  5 and one to section 9. Section labels follow the widened
+  grammar: digits, up to three suffix letters, and an optional
+  decimal part (for example 60SA, 135AB, 12ZAA, 202AA, 118.2);
+  tabs and other whitespace inside a bold label are normalised
+  before matching. Range rule (fix run, Dec 15, 2026): both ends
+  are recorded, and a fault on a range end is reported separately
+  as a range-end fault in
+  results/internal-range-end-faults.csv, not in the direct
+  internal fault lists. A range whose far end is a repealed
+  section but whose interior is in live use as a group name
+  (Labour Standards Code "Sections 60L to 60S") therefore shows
+  up as a range-end fault, which is a statement about the range
+  name, not about a direct citation. A reference "subsection 4(2)" is a
   reference to section 4. A reference "subsection (2)" with no
   section number is a reference to the citing section itself.
 - Subdivisions: a section-start label "3 (1)" records subsection
@@ -61,7 +73,12 @@ are the ones below.
 - A section shown only as repealed is not a section (the pilot
   rule, adopted here). A numbered paragraph whose whole content
   after the label is a repeal note is skipped and counted in the
-  parse block statistics.
+  parse block statistics. A section whose first chunk repeals
+  only some subsections is a live section: "51 (1) to (3)
+  repealed ..." leaves Companies Act section 51 in force with
+  its remaining subsections. A section whose whole text is one
+  bold sentence (for example a final repeal section, the
+  Accessibility Act section 72 class) is a section.
 - Marginal notes (the bold heading paragraphs the source prints
   before sections) are not sections and carry no references.
 - The publisher's NOTE banner on each page is ignored.
@@ -76,16 +93,27 @@ source serves untagged HTML. Three classes, matching the kernel:
   that names a schedule ("section 3 of Schedule B") targets that
   schedule's context; one that names a part ("section 3 of
   Part II") targets that part's context; any other internal
-  reference targets the citing section's own context first.
-  If the number does not exist in the citing context, the
-  reference is read against the body, then against any other
-  context in document order, and the context it resolves to is
-  recorded explicitly in the target (for example "body:21").
+  reference targets the citing section's own context. Cross-context
+  re-reading is restricted to references with no current section
+  (the "frontmatter" site, which means "no current section", not
+  only text before the first section): only those are read
+  against the body, then against any other context in document
+  order, with the resolved context recorded explicitly in the
+  target (for example "body:21"). A reference inside a schedule
+  that does not resolve in that schedule is a fault, never
+  silently re-homed to the body.
   A reference written "Section 12 of Chapter 30" or "Section 12
   of the Municipal Government Act" names a section of another
-  instrument: it is not an internal reference and is masked out
-  of the internal patterns (the italicised name, when present,
-  is captured as an external reference).
+  instrument: it is not an internal reference. Masking runs
+  before every internal pattern, ranges and schedule/part hints
+  included, and covers any "section/subsection <label> ... of
+  the <named> Act / Criminal Code / Excise Tax Act (Canada) /
+  Federal Act / federal Act / that Act" span, including list
+  forms ("section 83.13, 462.331 or 490.81 of the Criminal Code
+  (Canada)") and forms where the instrument is named before the
+  numbers ("provisions of the Criminal Code (Canada): section
+  153.1, ..."). A masked reference whose instrument is named is
+  recorded as an external reference to that instrument.
 - External: names in italics (<em> or <i>) that end in Act, Code,
   Charter, Constitution, Rules or Convention, resolved against
   the full Nova Scotia instrument index by normalised title.
@@ -98,32 +126,59 @@ source serves untagged HTML. Three classes, matching the kernel:
   design: the check is local scope.
 
 Federal references: a name followed by or carrying "(Canada)",
-and a short explicit list of federal instruments (the Canadian
-Charter of Rights and Freedoms, the Criminal Code, the
-Constitution Acts), are counted in
+and the explicit federal set in tools/parse.py (the audit's
+Item 3 list: Excise Tax Act, Impact Assessment Act, Bankruptcy
+and Insolvency Act, Indian Act, Bank Act, Divorce Act, Youth
+Criminal Justice Act and the former Young Offenders Act,
+Personal Information Protection and Electronic Documents Act,
+Old Age Security Act, Controlled Drugs and Substances Act,
+Employment Insurance Act, Fisheries Act, Canada Petroleum
+Resources Act, and more), are counted in
 federal_refs_counted_not_checked and never checked against the
-Nova Scotia index.
+Nova Scotia index. Court Rules (Civil Procedure Rules, Nova
+Scotia Civil Procedure Rules, Family Court Rules) are a separate
+counted-not-checked class (rules_refs_counted_not_checked):
+rules are not statutes and never appear in a statute index.
+External resolution runs against the full index, statutes plus
+regulations plus the inventory itself: a former name that the
+index's own see-reference entries point at a current instrument
+resolves to that instrument, and any other name that is itself
+an inventory entry (repealed, not consolidated, or not
+proclaimed) is counted as known-not-checked
+(known_index_refs_counted_not_checked), not as a fault.
 
 Table references are classed separately (federal lesson 3).
 References inside <table> blocks are counted in
 results/table-refs.json and never mixed into the three main
-classes.
+classes. The table count includes provision-column patterns
+(a bare provision number, with subsection and clause markers,
+printed after an instrument name in a table's provision column,
+for example "Beaches Act - 8(1)(f)"), not only the words
+"Section <label>" and "subsection".
 
 ## Block attribution (federal lesson 1)
 
 The Nova Scotia HTML consolidations do not carry the federal
-source's tagged related-provisions, amendments-not-in-force, or
-historical-note blocks as separate marked structures. What the
-pages do carry is: the amendment citation footnote printed after
-many sections (for example "2017, c. 2, s. 1."), which is stripped
-before extraction because it uses the abbreviation "s." and names
-no Act; and ordinary body text. The rule applied: a reference
-belongs to the instrument whose page it appears on, attributed to
-the section it appears in, or to "frontmatter" before the first
-section. No block in this source names a different instrument as
-its subject in a marked block, so no per-block reattribution
-arises. If a later audit finds such a block type, this rule must
-be revisited before the counts are trusted.
+source's tagged related-provisions or historical-note blocks as
+separate marked structures; a hand-read sample of 10 Acts in the
+Dec 15, 2026 model audit confirmed that. Three marked block
+types do exist and are recorded in the parse block statistics:
+the amendment-history banner at the head of every Act (stripped
+before extraction and counted, not read as frontmatter text);
+not-proclaimed ranges and subsections (flagged in block
+statistics, not silently normalised); and range-repeal blocks
+("154 to 166 repealed ...", counted in block statistics).
+Schedules that carry another instrument's text (Commercial
+Arbitration Act Schedules A to C) keep their own contexts, and
+references inside them are checked in that context. The rule
+applied: a reference belongs to the instrument whose page it
+appears on, attributed to the section it appears in, or to
+"frontmatter" when there is no current section. Marginal notes
+(the bold heading paragraphs) and repealed-section chunks carry
+no references. The amendment citation footnote printed after
+many sections (for example "2017, c. 2, s. 1.") is stripped
+before extraction because it uses the abbreviation "s." and
+names no Act.
 
 ## Exclusions
 
@@ -133,9 +188,13 @@ be revisited before the counts are trusted.
   with its reason.
 - PDF-only entries split into two classes. Consolidation PDFs
   served from the statutes folder (no HTML version exists) are
-  parsed from pdftotext output with a conservative line parser
-  that accepts a numbered line as a new section only when its
-  number is the expected next integer in sequence. A PDF whose
+  parsed from pdftotext output with a tolerant line parser that
+  accepts letter-suffixed sections in any position, treats a
+  repealed line as a skipped section that does not stall the
+  parse, and tolerates numbering restarts. (The former sequence
+  guard, which accepted only the expected next integer, halted
+  whole instruments: the Health Services and Insurance Act
+  stopped at section 8 because section 9 is a repealed line.) A PDF whose
   text yields fewer than two recognisable sections is excluded
   with that reason. Annual-statute chapter PDFs (the "annual
   statutes" folder) are excluded as a class: a sessional chapter
@@ -150,12 +209,24 @@ be revisited before the counts are trusted.
 ## French
 
 Most Nova Scotia consolidated statutes are published in English
-only. The index page offers a French version of the index itself;
-the statute entries in this inventory do not list separate French
-consolidations. Where the inventory data shows a French version
-it is recorded; otherwise the French gap is: no French statute
-text is served per instrument by this source, so no English and
-French comparison is possible in this build.
+only, but a small set is bilingual, and the earlier statement
+that no French text is served per instrument was wrong for that
+set. The Conseil scolaire acadien provincial Act page is
+bilingual with the English and French texts interleaved section
+by section; the French-language Services Act and the Provincial
+Acadian Day Act also carry French text, and the French-language
+Services Act exists both as an HTML instrument and as the PDF
+Loi sur les services en francais with the same designation
+(2004, c. 26). Ruling: a bilingual page is parsed once, for the
+English copy; a repeated (context, label) identity in the same
+instrument is the second language copy and is skipped and
+counted in the block statistics, so sections, subdivisions and
+references are not double-counted. The combined amendment stub
+in the CSAP Act ("69 to 121 amendments") is split into single
+sections. The existence of a French copy is recorded per
+instrument (french_html_url, and the bilingual block
+statistics). No English and French comparison is attempted in
+this build.
 
 ## Precision
 
@@ -215,8 +286,8 @@ unchanged.
   paragraph whose text starts with its label. Because numbering
   is the only signal, a numbered paragraph is accepted as a new
   section only when its integer part is the next expected integer
-  in its context, or 1 (a restart). This is the same conservative
-  sequence guard as the PDF statutes parser, applied to HTML.
+  in its context, or 1 (a restart). This sequence guard remains
+  for regulation HTML only; the PDF parsers no longer use it.
 - Older pages from the Registry of Regulations put the marginal
   note, a line break, and then the section number inside one
   paragraph, and lay some pages out inside a table. Rulings:
@@ -241,8 +312,13 @@ unchanged.
 ### References in regulations
 
 - Internal: "Section 12", "Regulation 12" and the other statutes
-  patterns. In a regulation, "regulation N" is the standard
-  self-reference and is classed internal.
+  patterns, with the same other-instrument masking applied first.
+  In a regulation, "regulation N" is the standard
+  self-reference and is classed internal. A regulation's
+  unqualified "section N" that its text ties to the enabling Act
+  (the "made under Section N of the <enabling Act>" authority
+  line, and "section/subsection N ... of the Act" in the body)
+  is an external reference to that Act, not an internal one.
 - External: the statutes classes, plus two regulation-specific
   ones. "Section 12 of the Act" (and the subsection forms) names
   the enabling Act recorded in the inventory, and is an external
@@ -255,8 +331,9 @@ unchanged.
   Section N of the <enabling Act>". That citation names a
   section of the enabling Act, not of the regulation. Ruling:
   internal-pattern extraction is suppressed inside a front-matter
-  "made under ..." block; the italicised Act name in the block
-  is still captured as an external reference. On old-format pages
+  "made under ..." block, and the block is recorded as an external
+  reference to the enabling Act; the italicised Act name in the
+  block is also captured as an external reference. On old-format pages
   the Act name sits in the following paragraph, so the external
   capture can be missed there; the number is not counted either
   way.

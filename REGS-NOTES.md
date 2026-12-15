@@ -143,3 +143,77 @@ Modeling rules are in MODEL.md, regulations section.
    layout-table ruling; a fee schedule built from paragraphs
    rather than a table would be missed, as in the statutes
    build.
+
+## Fix run (Dec 15, 2026): model audit fixes applied to regulations
+
+Same fix run as GENERATOR-NOTES.md. Before (1326bb5) and after:
+
+- Instruments parsed: 893 -> 894 (one PDF regulation now yields
+  at least two sections under the tolerant PDF parser)
+- Sections: 16,379 -> 16,775
+- Subdivisions: 86,064 -> 85,735 (the tied-to-enabling-Act rule
+  moved some front-matter material out of sections; marker census
+  change from the roman-kind fix is also in this number)
+- Internal references: 13,963 -> 12,943
+- Internal faults: 2,185 -> 1,735 direct, plus 95 range-end
+  faults reported separately
+- External references: 9,358 -> 9,881 (made-under authority lines
+  and "of the Act" citations now recorded as external, including
+  old-format pages where the Act name sits in the next chunk)
+- External faults: 1,451 -> 923
+- Federal refs counted not checked: 52 -> 495 (full federal set,
+  plus federal regulations such as the Hazardous Products
+  Regulations and Income Tax Regulations)
+- Table references: 629 -> 630
+- Golden case 5 (ACSW Regulations) passes: 5 sections, 5 defined
+  terms, external refs to the enabling Act from the authority
+  line (s. 7) and from s. 3(3)(a) to s. 4(1) of the Act.
+
+Remaining regulations internal faults (1,735), clustered, with
+evidence:
+- Canada-Nova Scotia Offshore Area Petroleum Operations Framework
+  Regulations 140: sites sit in part contexts (part5, part6, ...);
+  the citations run across parts and to the federal counterpart
+  framework, whose numbering this instrument mirrors. The part
+  contexts are real, so these are cross-part and counterpart
+  citations, not body faults.
+- Instruments that are not ordinary regulations 227 in total:
+  IWK Health Centre bylaws 81, Municipal Elections Act Forms 63,
+  Financial Reporting and Accounting Manual 52, and similar.
+  Their numbered items are bylaw articles, form items and manual
+  paragraphs; their references run to the enabling Act, to other
+  manuals and to form numbers that are not sections of the same
+  instrument. This class should be modelled separately in a later
+  run; it is named here, not hidden.
+- Pension and teachers' pension regulations 120 in total
+  (Pension Benefits 56, Teachers' Pension Plan 64): citations to
+  the pension Acts' sections and to federal tax registration
+  numbers (targets such as 8500 are registration-plan numbers in
+  the source text, read as section labels by the pattern).
+- Front-matter sites 256 of 1,735: title-block and
+  table-of-contents material outside any "made under" block.
+- Part, form and schedule sites 567 of 1,735 (including the
+  Offshore cluster above): heading detection on Word-export HTML
+  remains heuristic; a missed heading folds a schedule's
+  references into the citing context, where some fault.
+- The rest is spread over several hundred regulations at 1 to 30
+  each, dominated by bare citations to the enabling Act in chunks
+  that do not name it: the tied-chunk rule only reclasses a bare
+  reference when its own chunk ties it to the Act, per the audit's
+  ruling, so untied bare citations stay internal by design.
+The gap against a pilot-style count is therefore composition, not
+a single bug: roughly 570 in non-regulation instruments and
+cross-part citations, roughly 380 in pension/tax and front-matter
+material, and the remainder untied bare enabling-Act citations
+that the model deliberately does not reclass without a textual
+tie.
+
+Remaining regulations external faults (923), clustered by name:
+Utility and Review Board Act 28 (a current Act cited by short
+form; its index title differs), Medical Imaging and Radiation
+Therapy Professionals Act 18, Farm Income Protection Act 16,
+National Plumbing Code 15 and other codes that are not statutes,
+Pharmacy Act 15 (former name), garbled captures ("Part IV of the
+Act" 15, "Workplace Health and Safety Regulations made under the
+Act" 12), federal Acts under former names (Bankruptcy Act 12,
+Health of Animals Act 13, Explosives Act 8), and a long tail.
