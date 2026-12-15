@@ -1,0 +1,44 @@
+# CI for lean-nova-scotia-law.
+#
+# What a green run proves:
+#   - the hand-written library (NsLaw) builds under the pinned toolchain;
+#   - no banned construct appears in NsLaw/ or Gen/;
+#   - every shard in Gen/ kernel-checks, one at a time, when shards exist.
+#
+# What a green run does NOT prove: it is not a full-corpus proof on
+# its own. The full shard verification is the recorded local run in
+# results/build-log.txt.
+
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the hand-written library
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "NsLaw"
+      - name: No banned constructs
+        run: |
+          if grep -rnE 'sorry|native_decide' NsLaw/ Gen/ 2>/dev/null; then
+            echo "banned construct found" >&2
+            exit 1
+          fi
+      - name: Kernel-check shards
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          shopt -s nullglob
+          shards=(Gen/*.lean)
+          if [ ${#shards[@]} -eq 0 ]; then echo "no shards yet"; exit 0; fi
+          for f in "${shards[@]}"; do
+            echo "checking $f"
+            lake env lean "$f"
+          done
