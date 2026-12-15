@@ -1,0 +1,20 @@
+build log Tue Dec 15 20:19:12 UTC 2026
+⚠ [2/5] Replayed NsLaw.Basic
+warning: NsLaw/Basic.lean:119:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: NsLaw/Basic.lean:132:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: NsLaw/Basic.lean:142:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+✔ [3/5] Built NsLaw.Index (865ms)
+✔ [4/5] Built NsLaw (295ms)
+Build completed successfully (5 jobs).
+NsLaw: PASS
+Gen/Shard01.lean: PASS
+Gen/Shard02.lean: PASS
+Gen/Shard03.lean: PASS
+Gen/Shard04.lean: PASS
+Gen/Shard05.lean: PASS
+Gen/Shard06.lean: PASS
+Gen/Shard07.lean: PASS
+Gen/Shard08.lean: PASS
+Gen/Shard09.lean: PASS
+Gen/Shard10.lean: PASS
+Gen/Shard11.lean: PASS

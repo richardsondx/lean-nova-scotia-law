@@ -1,0 +1,7 @@
+{
+ "table_refs_total": 2,
+ "note": "References inside <table> blocks, counted separately and never mixed into the internal/external/defRef classes.",
+ "per_instrument": {
+  "Pooled Registered Pension Plans Act": 2
+ }
+}
