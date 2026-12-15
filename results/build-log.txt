@@ -18,3 +18,34 @@ Gen/Shard08.lean: PASS
 Gen/Shard09.lean: PASS
 Gen/Shard10.lean: PASS
 Gen/Shard11.lean: PASS
+regulations build extension Tue Dec 15 22:44:07 UTC 2026
+⚠ [2/5] Replayed NsLaw.Basic
+warning: NsLaw/Basic.lean:119:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: NsLaw/Basic.lean:132:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: NsLaw/Basic.lean:142:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+✔ [3/5] Built NsLaw.Index (8.6s)
+✔ [4/5] Built NsLaw (292ms)
+Build completed successfully (5 jobs).
+NsLaw (with extended index): PASS
+Gen/Shard01.lean: PASS
+Gen/Shard02.lean: PASS
+Gen/Shard03.lean: PASS
+Gen/Shard04.lean: PASS
+Gen/Shard05.lean: PASS
+Gen/Shard06.lean: PASS
+Gen/Shard07.lean: PASS
+Gen/Shard08.lean: PASS
+Gen/Shard09.lean: PASS
+Gen/Shard10.lean: PASS
+Gen/Shard11.lean: PASS
+Gen/Shard12.lean: PASS
+Gen/Shard13.lean: PASS
+Gen/Shard14.lean: PASS
+Gen/Shard15.lean: PASS
+Gen/Shard16.lean: PASS
+Gen/Shard17.lean: PASS
+Gen/Shard18.lean: PASS
+Gen/Shard19.lean: PASS
+Gen/Shard20.lean: PASS
+Gen/Shard21.lean: PASS
+Gen/Shard22.lean: PASS

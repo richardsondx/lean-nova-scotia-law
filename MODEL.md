@@ -162,3 +162,149 @@ French comparison is possible in this build.
 Extraction precision is measured separately (see the charter);
 the generator does not claim a precision number it has not
 measured.
+
+## Regulations (added Dec 15, 2026, regulations build)
+
+Everything above applies to regulations with the changes and
+additions in this section. The statutes sections above are
+unchanged.
+
+### Source and inventory
+
+- Regulations: Consolidated Regulations, Office of the Registrar
+  of Regulations, index at
+  https://novascotia.ca/just/regulations/regsbyact.htm
+  ("Regulations Listed by Act"). Each regulation is listed under
+  its enabling Act; the inventory records title, the N.S. Reg.
+  designation printed beneath the title (the first, original
+  number where the listing also names later amendments), the
+  enabling Act, and the page URL. The companion index
+  regsbydept.htm links back to anchors on regsbyact.htm and adds
+  no regulation pages of its own (verified by the fetcher, which
+  records the count in src-data/regs-inventory.json).
+- novascotia.ca robots.txt states no crawl-delay for this host;
+  the fetcher still waited at least 2 seconds between requests.
+  Raw pages are cached locally in src-data/regs/ and never
+  committed. Fetch transport is curl, for the same proxy reason
+  as the statutes build.
+- The Lean index entry for a regulation is its designation as
+  printed on the index page, for example "N.S. Reg. 177/2003".
+  Where the index page prints no designation, the first
+  designation printed on the regulation's own page is used.
+  Regulations are appended to NsLaw/Index.lean after the
+  statutes, in regulations-index order; the statutes entries keep
+  their order and positions, so every statutes external-reference
+  position is unchanged.
+
+### Instruments and identity
+
+- One regulation is one listing with a page on the regulations
+  index. A listing whose URL repeats an earlier listing's URL is
+  parsed once, under the first listing, and recorded as a
+  duplicate-listing exclusion.
+- Section identity is context plus label, as for statutes.
+  Contexts: "body", "part<X>", "sch<X>" for schedules, and
+  "form<X>" for forms. A form is a context of its own because
+  form numbering restarts and a form's numbered paragraphs are
+  not sections of the body. The part-context folding rule is the
+  statutes rule, applied over body and part contexts (schedule
+  and form contexts never fold).
+- Regulation pages are Microsoft Word or WordPerfect export
+  HTML. Structure is carried by paragraph elements, not by the
+  bold labels of the statute pages: a section begins at a
+  paragraph whose text starts with its label. Because numbering
+  is the only signal, a numbered paragraph is accepted as a new
+  section only when its integer part is the next expected integer
+  in its context, or 1 (a restart). This is the same conservative
+  sequence guard as the PDF statutes parser, applied to HTML.
+- Older pages from the Registry of Regulations put the marginal
+  note, a line break, and then the section number inside one
+  paragraph, and lay some pages out inside a table. Rulings:
+  a line break is a paragraph boundary for chunking; a table
+  whose text carries the citation clause ("may be cited as") or
+  the "made under" title block is a layout table and its content
+  is parsed as ordinary text, while any other table is a data
+  table whose references are counted separately, as for
+  statutes.
+- The end matter printed after the regulation text (the
+  "Legislative History" and "Reference Tables" blocks compiled by
+  the Registrar's office, which the pages state do not form part
+  of the regulations) is cut off before extraction, as are the
+  disclaimer and citation-table blocks.
+- A section shown only as repealed is not a section, as for
+  statutes. Combined and ranged labels are split, as for
+  statutes. Subdivision kinds are the kernel kinds, assigned by
+  the statutes marker rule; curly quotation marks are normalised
+  to straight ones before definition detection, because the Word
+  exports print defined terms in curly quotes.
+
+### References in regulations
+
+- Internal: "Section 12", "Regulation 12" and the other statutes
+  patterns. In a regulation, "regulation N" is the standard
+  self-reference and is classed internal.
+- External: the statutes classes, plus two regulation-specific
+  ones. "Section 12 of the Act" (and the subsection forms) names
+  the enabling Act recorded in the inventory, and is an external
+  reference resolved against the full index. An italicised name
+  ending in Regulations, Regulation or By-laws is also an
+  external candidate, because regulations cite other regulations
+  by name. Resolution is against the full index (statutes plus
+  regulations) by normalised title, as for statutes.
+- The title block of every regulation reads "made under
+  Section N of the <enabling Act>". That citation names a
+  section of the enabling Act, not of the regulation. Ruling:
+  internal-pattern extraction is suppressed inside a front-matter
+  "made under ..." block; the italicised Act name in the block
+  is still captured as an external reference. On old-format pages
+  the Act name sits in the following paragraph, so the external
+  capture can be missed there; the number is not counted either
+  way.
+- Definition references are checked against the regulation's own
+  defined terms only, exactly as for statutes. A term defined in
+  the enabling Act and used in the regulation is therefore a
+  defRef fault here by design: the check is local scope.
+- References inside forms are classed by the same rules as body
+  references, with the form context in the site and target. A
+  form printed as a data table falls under the table rule
+  instead: its references are counted in table-refs.json only.
+- Federal references are counted, not checked, as for statutes.
+
+### Regulation exclusions
+
+- Listings with the note "(no text)": the Registrar serves no
+  text for the regulation. Recorded with kind "no-text".
+- Listings with no page link at all (including new regulations
+  whose text is not yet posted). Kind "no-link".
+- Pages with no numbered sections: a large class of
+  single-purpose designation, appointment and area orders
+  (beaches, provincial parks, nature reserves, wilderness areas,
+  watershed and sanctuary designations) is written as one
+  unnumbered order in prose. There are no sections to model, so
+  the instrument is excluded and counted, kind
+  "no-numbered-sections". This is a property of the source, not
+  a parse failure: the class was verified against hand-read
+  pages.
+- PDF-only regulations are parsed from pdftotext output with
+  the statutes PDF parser. A PDF yielding fewer than two
+  recognisable sections is excluded, kind "pdf-unparsed"; the
+  failure classes found are named in REGS-NOTES.md (scanned
+  image PDFs, certified Order in Council copies, price
+  schedules, and one municipal planning document adopted by
+  order).
+- Dead links (the server returns its File Not Found page with
+  HTTP 200 headers on some paths; the fetcher records the 404
+  status from the redirect chain) are recorded with kind
+  "dead-link".
+
+### Counts
+
+results/counts.json keeps the statutes counts and the
+regulations counts in separate "statutes" and "regulations"
+objects and gives combined totals at the top level. Regulation
+faults are in separate CSVs (internal-faults-regs.csv,
+external-faults-regs.csv, defref-faults-regs.csv,
+named-not-in-index-regs.csv) so the statutes fault CSVs stay
+byte-identical to the statutes-only build; results/duplicates.csv
+and results/table-refs.json cover both, with the table file
+keeping separate totals per kind.
