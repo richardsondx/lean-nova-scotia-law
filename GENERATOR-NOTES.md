@@ -373,3 +373,132 @@ labels 1 to 13 occur twice, two model-article sets in one part
 context; disclosed, not split, in this run). Duplicate rows
 combined: 359 -> 360 (the Insured Health printed-22 duplicate
 is one new row).
+
+## Fix run 3 (Dec 15, 2026): verifier findings F-2 to F-5 applied
+
+The independent verifier (~/workspace/nova-scotia-law-run/audit/
+VERIFICATION.md, commit 7cfe5f5) returned PASS WITH FINDINGS:
+two High findings (statutes masking of "the federal Act";
+regulations parser missing sections) and two Moderate findings
+("(Canada)" outside the italics faulting; other-instrument spans
+recorded as internal references). All four were fixed in
+tools/parse.py and tools/parse_regs.py, both corpora were
+regenerated, the golden corpus stays 6 of 6, and the shard
+results are in results/build-log.txt under "fix run 3". The
+verifier's precision files are copied into results/
+(precision.json, precision-sample.csv); they describe the
+PRE-FIX build, and results/precision-note.md records which
+sampled rows these fixes address.
+
+Before (7cfe5f5) and after, combined:
+
+- Instruments: 1,534 -> 1,532 (statutes 640 unchanged;
+  regulations 894 -> 892, see REGS-NOTES for the two lost
+  listings, both false sections).
+- Sections: 38,819 -> 40,370 (statutes 22,044 unchanged;
+  regulations 16,775 -> 18,326).
+- Federal counted-not-checked: 1,232 -> 1,945 (statutes
+  677 -> 1,069; regulations 555 -> 876).
+- Internal faults, headline: 804 -> 196 (statutes 92 -> 73;
+  regulations 712 -> 123), plus range-end faults 81 -> 44,
+  cross-context 220 -> 221, non-regulation-instrument 68 -> 6.
+- External faults: 1,374 -> 1,410 (statutes 652 -> 629;
+  regulations 722 -> 781; the regulations rise is new fault
+  rows from sections Fix B parsed for the first time, against
+  231 removed rows).
+- Duplicate rows: 360 -> 381 (the newly parsed sections carry
+  new duplicate identities, mostly in the bylaws instruments).
+
+Fix A (High, F-2): the mask step emitted every "the federal
+Act" / "the Federal Act" reference under the name "Income Tax
+Act", so it resolved against the Nova Scotia Income Tax Act.
+Rule now, stated in MODEL.md: a generic federal reference is
+never assigned a specific instrument name; it is emitted under
+the generic label "Federal Act" and classed federal
+counted-not-checked. 270 references now carry that label
+(242 statutes, 28 regulations). References resolving to the
+Nova Scotia Income Tax Act (R.S., c. 217) fell from 481 to 260
+across both corpora (statutes 142 -> 39, regulations
+339 -> 221; the movement also includes Fix C and Fix D effects
+on genuine "Income Tax Act (Canada)" mentions). The Pooled
+Registered Pension Plans Act, the verifier's proven case,
+carries zero references to R.S., c. 217 after the fix (20
+before, in an Act whose cached page has zero occurrences of
+the word income). Masking-table audit for the same kind of
+assignment: "that Act", "former Act" and (new) "said Act" are
+masked with no emitted name; "the Charter" -> "Canadian
+Charter of Rights and Freedoms" is the only other
+generic-to-specific mapping and is kept because that name is
+itself federal counted-not-checked, never checked against the
+Nova Scotia index. No other generic-to-specific assignment
+exists in the table.
+
+Fix C (Moderate, F-3): an italicised federal name with
+"(Canada)" printed outside the italic tags now keeps its
+"(Canada)": the capture appends a "(Canada)" that immediately
+follows the closing tag, and the name-suffix test allows a
+trailing "(Canada)" (before this fix, "(Canada)"-carrying
+names were dropped by the suffix test entirely, and
+outside-italics cases faulted under the bare name). The three
+sampled names (Canadian and British Insurance Companies Act,
+Canada Pension Plan Act, Canada Shipping Act) were also added
+to the federal set for their plain, unmarked mentions. Fault
+rows that left the external lists: statutes 101 removed
+against 78 added (652 -> 629 net); the removed rows are
+dominated by federal names of this class (National Housing
+Act 6, Veterans' Land Act 5, Safe Food for Canadians Act 5,
+Canada Shipping Act 4, Canadian and British Insurance
+Companies Act 3, and a long tail of federal Acts), plus the
+4 garbled "Province in accordance with the Civil Service
+Act" rows removed by the Fix D garble split. Regulations:
+231 removed against 290 added (722 -> 781 net; additions are
+mostly names cited by sections Fix B parsed for the first
+time).
+
+Fix D (Moderate, F-5): the mask now covers the span shapes
+the judged wrong-class rows showed: Regulations names,
+"federal <Name>" forms, ranges and lists ending in "that
+Act" / "the said Act", ranges with a trailing list element,
+the nested "subsection (1) of Section M of the X Act" form,
+"and (N)" subsection continuations, chapter spans stripped
+before the range rule, "articles of association" spans, and
+amendment notes ("Section 2A added: O.I.C. ..."), which are
+not references. The PDF text parser previously had no
+other-instrument masking at all and now applies the same
+mask. Effect on the statutes corpus (sites are stable there):
+47 internal references left the internal class, and internal
+faults fell 92 -> 73. On the regulations side the same
+extensions apply, but the class movement is confounded with
+Fix B's site changes (1,565 internal references removed and
+1,504 added as sites moved to newly parsed sections), so no
+single Fix D number is claimed for regulations; the combined
+regulations internal fault movement is in REGS-NOTES.
+
+Composition of the remaining internal fault lists, clustered:
+
+- Statutes, 73 direct faults in results/internal-faults.csv:
+  body sites 65, partIV sites 5, schedule sites 2, frontmatter
+  1. Largest instruments: Municipal Fiscal Year Act 7 (the
+  verifier judged these real: its commencement list cites
+  sections of the original 1990 chapter that are not in the
+  consolidation), Companies Act 5, Assessment Act 4, Petroleum
+  Resources Removal Permit Act 4, Securities Act 4 (the
+  verifier judged the sampled rows in these instruments real
+  dangling references: repealed-only or absent sections), then
+  a tail at 3 or fewer per instrument. Range-end faults are
+  separate: 16 statutes rows in
+  results/internal-range-end-faults.csv.
+- Regulations, 123 direct faults in
+  results/internal-faults-regs.csv: body sites 79, frontmatter
+  30, schedule sites 12, form sites 2. Largest instruments:
+  Nova Scotia Building Code Regulations 19 (amendment
+  instructions adding numbered sections to the National
+  Building Code, another instrument, recorded at frontmatter
+  and body sites), Fire Safety Regulations 13, Solid
+  Waste-Resource Management Regulations 11, then a tail at 5
+  or fewer. Separate classes: cross-context 221 (Offshore
+  Framework Regulations 132, Teachers' Pension Plan
+  Regulations 55, Pension Benefits Regulations 20, the rest a
+  tail), non-regulation instruments 6 (Financial Reporting
+  and Accounting Manual 4, IWK medical bylaws 2), range-end
+  28 regulations rows.

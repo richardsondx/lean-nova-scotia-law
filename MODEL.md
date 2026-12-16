@@ -114,6 +114,25 @@ source serves untagged HTML. Three classes, matching the kernel:
   numbers ("provisions of the Criminal Code (Canada): section
   153.1, ..."). A masked reference whose instrument is named is
   recorded as an external reference to that instrument.
+  Fix run 3 extended the mask to the span shapes the verifier's
+  precision sample showed failing: names ending in Regulations
+  or Regulation ("subsection 12(2) of the General Regulations",
+  "subsection 8506(8) of the federal Income Tax Regulations"),
+  "federal <Name>" forms capitalised or not ("Section 351 of
+  the federal organic products regulations"), ranges and lists
+  ending in "that Act" / "the said Act", ranges with a trailing
+  list element ("Sections 69 to 72 and 74 of the Public Service
+  Superannuation Act"), the nested form ("Section 90 and
+  subsection (1) of Section 91 of the Income Tax Act"),
+  subsection continuations with "and" ("subsections 79(1) and
+  (2) of the National Housing Act (Canada)"), chapter spans
+  stripped before the range rule ("Sections 9A to 9D of Chapter
+  359"), and "of the articles of association" spans (a corporate
+  document, masked with no emitted name). Amendment notes
+  ("Section 2A added: O.I.C. ...") are not references and are
+  stripped before extraction. The PDF text parser, which
+  previously had no other-instrument masking at all, now applies
+  the same mask.
 - External: names in italics (<em> or <i>) that end in Act, Code,
   Charter, Constitution, Rules or Convention, resolved against
   the full Nova Scotia instrument index by normalised title.
@@ -125,7 +144,30 @@ source serves untagged HTML. Three classes, matching the kernel:
   only. A term defined in another instrument is a fault here by
   design: the check is local scope.
 
+Generic federal references (fix run 3, Dec 15, 2026): a reference
+to "the federal Act" / "the Federal Act" (and the same generic
+forms in range and list spans) names no specific instrument. It
+is NEVER assigned a specific instrument name: it is emitted under
+the generic label "Federal Act" and classed as a federal
+counted-not-checked reference. (Before this fix the masking step
+emitted such references under the name "Income Tax Act", so they
+resolved against the Nova Scotia Income Tax Act; the verifier's
+Pooled Registered Pension Plans Act case, 20 references in an Act
+whose page never mentions income, was the proven instance.) The
+other generic forms, "that Act", "the former Act" and "the said
+Act", are masked without an emitted name, as before. The masking
+table was audited for other generic-to-specific assignments of
+the same kind in this fix run: the only other generic mapping is
+"the Charter" -> "Canadian Charter of Rights and Freedoms", which
+is kept because that name is itself classed federal
+counted-not-checked and is never checked against the Nova Scotia
+index; no other generic form is assigned a specific name.
+
 Federal references: a name followed by or carrying "(Canada)",
+inside or outside the italic span that prints the name (fix
+run 3: a "(Canada)" printed immediately after the closing italic
+tag belongs to the name, and a trailing "(Canada)" does not stop
+a name from being recognised as a name),
 and the explicit federal set in tools/parse.py (the audit's
 Item 3 list: Excise Tax Act, Impact Assessment Act, Bankruptcy
 and Insolvency Act, Indian Act, Bank Act, Divorce Act, Youth
@@ -285,9 +327,26 @@ unchanged.
   bold labels of the statute pages: a section begins at a
   paragraph whose text starts with its label. Because numbering
   is the only signal, a numbered paragraph is accepted as a new
-  section only when its integer part is the next expected integer
-  in its context, or 1 (a restart). This sequence guard remains
-  for regulation HTML only; the PDF parsers no longer use it.
+  section under a sequence guard. Fix run 3 (Dec 15, 2026)
+  replaced the original guard, which tracked only the next
+  expected integer and stalled permanently at the first gap,
+  letter-suffixed section, decimal section, or stale part
+  context: the Workplace Health and Safety Regulations parsed
+  only the first section of most Parts (28 sections against a
+  source running to Part 31). The guard now tracks the last
+  accepted label per context, with labels ordered as (integer,
+  suffix letters, decimal part), and accepts a later label when
+  it is at most one number past the last accepted integer, or
+  the first label after a repealed-range note ending one number
+  earlier, or the first label under a fresh part, schedule or
+  form heading (a heading clears the tracked label for its
+  context, so a table-of-contents Part heading cannot poison
+  the real Part's sequence). A label whose integer part exceeds
+  999 is not a section (street addresses match the shape), and a
+  candidate whose text after the label starts with a digit is a
+  table row flattened into the paragraph flow, not a section.
+  This sequence guard remains for regulation HTML only; the PDF
+  parsers do not use it.
 - Older pages from the Registry of Regulations put the marginal
   note, a line break, and then the section number inside one
   paragraph, and lay some pages out inside a table. Rulings:

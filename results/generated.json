@@ -750,7 +750,6 @@
   "N.S. Reg. 68/2020",
   "N.S. Reg. 103/1975",
   "N.S. Reg. 70/1989",
-  "N.S. Reg. 164/1989",
   "N.S. Reg. 319/2007",
   "N.S. Reg. 19/2019",
   "N.S. Reg. 212/2026",
@@ -1074,7 +1073,6 @@
   "N.S. Reg. 115/2022",
   "N.S. Reg. 121/2022",
   "N.S. Reg. 171/2026",
-  "N.S. Reg. 153/2024",
   "N.S. Reg. 61/2023",
   "N.S. Reg. 60/2023",
   "N.S. Reg. 64/2024",
@@ -1536,24 +1534,24 @@
   "N.S. Reg. 191/2003"
  ],
  "counts": {
-  "instruments_parsed": 1534,
-  "instruments_from_html": 1488,
+  "instruments_parsed": 1532,
+  "instruments_from_html": 1486,
   "instruments_from_pdf": 46,
-  "index_entries": 1534,
+  "index_entries": 1532,
   "index_listed_total": 2246,
-  "sections": 38819,
-  "subdivisions": 179725,
-  "defined_terms": 13358,
-  "internal_refs": 32804,
-  "external_refs": 17556,
+  "sections": 40370,
+  "subdivisions": 182570,
+  "defined_terms": 13499,
+  "internal_refs": 32696,
+  "external_refs": 17042,
   "def_refs": 197,
-  "federal_refs_counted_not_checked": 1232,
+  "federal_refs_counted_not_checked": 1945,
   "table_refs_counted_separately": 801,
-  "internal_faults": 804,
-  "external_faults": 1374,
+  "internal_faults": 196,
+  "external_faults": 1410,
   "defref_faults": 105,
-  "named_not_in_index": 1374,
-  "duplicate_rows": 360,
+  "named_not_in_index": 1410,
+  "duplicate_rows": 381,
   "chapters_unresolved": 2,
   "instruments_with_french_version_listed": 6,
   "exclusions": [
@@ -2789,6 +2787,13 @@
     "designation": "N.S. Reg. 164/1985"
    },
    {
+    "title": "Queensport Beach",
+    "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
+    "kind": "no-numbered-sections",
+    "enabling_act": "Beaches Act",
+    "designation": "N.S. Reg. 164/1989"
+   },
+   {
     "title": "Ragged Harbour Beach",
     "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
     "kind": "no-numbered-sections",
@@ -3193,6 +3198,13 @@
     "kind": "pdf-unparsed",
     "enabling_act": "Housing in the Halifax Regional Municipality Act",
     "designation": "N.S. Reg. 22/2023"
+   },
+   {
+    "title": "1226 Cole Harbour Road Special Planning Area Order",
+    "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
+    "kind": "no-numbered-sections",
+    "enabling_act": "Housing in the Halifax Regional Municipality Act",
+    "designation": "N.S. Reg. 153/2024"
    },
    {
     "title": "Bedford West 1 and 12 Special Planning Area Order",
@@ -6296,7 +6308,7 @@
     "designation": "N.S. Reg. 93/2003"
    }
   ],
-  "exclusion_count": 712,
+  "exclusion_count": 714,
   "shards": 22,
   "statutes": {
    "instruments_parsed": 640,
@@ -6306,15 +6318,15 @@
    "sections": 22044,
    "subdivisions": 93990,
    "defined_terms": 6507,
-   "internal_refs": 20677,
-   "external_refs": 7078,
+   "internal_refs": 20630,
+   "external_refs": 6961,
    "def_refs": 91,
-   "federal_refs_counted_not_checked": 677,
+   "federal_refs_counted_not_checked": 1069,
    "table_refs_counted_separately": 171,
-   "internal_faults": 92,
-   "external_faults": 652,
+   "internal_faults": 73,
+   "external_faults": 629,
    "defref_faults": 29,
-   "named_not_in_index": 652,
+   "named_not_in_index": 629,
    "chapters_unresolved": 2,
    "exclusions": [
     {
@@ -6934,28 +6946,28 @@
     }
    ],
    "exclusion_count": 123,
-   "range_end_faults": 20,
+   "range_end_faults": 16,
    "known_index_refs_counted_not_checked": 1,
-   "garble_filtered_external_captures": 196,
-   "self_references_resolved": 11100
+   "garble_filtered_external_captures": 192,
+   "self_references_resolved": 11095
   },
   "regulations": {
-   "instruments_parsed": 894,
-   "instruments_from_html": 857,
+   "instruments_parsed": 892,
+   "instruments_from_html": 855,
    "instruments_from_pdf": 37,
    "index_listed_total": 1483,
-   "sections": 16775,
-   "subdivisions": 85735,
-   "defined_terms": 6851,
-   "internal_refs": 12127,
-   "external_refs": 10478,
+   "sections": 18326,
+   "subdivisions": 88580,
+   "defined_terms": 6992,
+   "internal_refs": 12066,
+   "external_refs": 10081,
    "def_refs": 106,
-   "federal_refs_counted_not_checked": 555,
+   "federal_refs_counted_not_checked": 876,
    "table_refs_counted_separately": 630,
-   "internal_faults": 712,
-   "external_faults": 722,
+   "internal_faults": 123,
+   "external_faults": 781,
    "defref_faults": 76,
-   "named_not_in_index": 722,
+   "named_not_in_index": 781,
    "chapters_unresolved": 0,
    "exclusions": [
     {
@@ -7575,6 +7587,13 @@
      "designation": "N.S. Reg. 164/1985"
     },
     {
+     "title": "Queensport Beach",
+     "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
+     "kind": "no-numbered-sections",
+     "enabling_act": "Beaches Act",
+     "designation": "N.S. Reg. 164/1989"
+    },
+    {
      "title": "Ragged Harbour Beach",
      "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
      "kind": "no-numbered-sections",
@@ -7979,6 +7998,13 @@
      "kind": "pdf-unparsed",
      "enabling_act": "Housing in the Halifax Regional Municipality Act",
      "designation": "N.S. Reg. 22/2023"
+    },
+    {
+     "title": "1226 Cole Harbour Road Special Planning Area Order",
+     "reason": "page contains no numbered sections: a single-purpose designation, appointment or area order written in unnumbered prose, so there are no sections to model",
+     "kind": "no-numbered-sections",
+     "enabling_act": "Housing in the Halifax Regional Municipality Act",
+     "designation": "N.S. Reg. 153/2024"
     },
     {
      "title": "Bedford West 1 and 12 Special Planning Area Order",
@@ -11082,13 +11108,13 @@
      "designation": "N.S. Reg. 93/2003"
     }
    ],
-   "exclusion_count": 589,
-   "range_end_faults": 61,
+   "exclusion_count": 591,
+   "range_end_faults": 28,
    "known_index_refs_counted_not_checked": 8,
-   "garble_filtered_external_captures": 300,
-   "enabling_act_reclassified_refs": 560,
-   "cross_context_faults": 220,
-   "non_regulation_instrument_faults": 68,
+   "garble_filtered_external_captures": 301,
+   "enabling_act_reclassified_refs": 313,
+   "cross_context_faults": 221,
+   "non_regulation_instrument_faults": 6,
    "non_regulation_instruments": {
     "class": "non-regulation instruments: health-authority bylaws, Municipal Elections Act Forms, Financial Reporting and Accounting Manual",
     "instruments": [
@@ -11099,19 +11125,19 @@
      "Nova Scotia Health Authority Corporate Bylaws",
      "Nova Scotia Health Authority Medical Staff Bylaws"
     ],
-    "faults": 68,
+    "faults": 6,
     "file": "results/internal-faults-regs-nonreg.csv"
    },
-   "self_references_resolved": 5945
+   "self_references_resolved": 6059
   },
-  "range_end_faults": 81,
+  "range_end_faults": 44,
   "rules_refs_counted_not_checked": 111,
   "known_index_refs_counted_not_checked": 9,
-  "garble_filtered_external_captures": 496,
-  "enabling_act_reclassified_refs": 560,
-  "cross_context_faults": 220,
-  "non_regulation_instrument_faults": 68,
-  "self_references_resolved": 17045,
+  "garble_filtered_external_captures": 493,
+  "enabling_act_reclassified_refs": 313,
+  "cross_context_faults": 221,
+  "non_regulation_instrument_faults": 6,
+  "self_references_resolved": 17154,
   "duplicates_disclosure": {
    "resolution_rule": "a reference to a duplicated (context, label) identity resolves to the first occurrence in the instrument",
    "companies_act_tables_b_and_c": "Companies Act partVIII labels 1 to 13 each occur twice: Tables B and C of the model articles are two separate numbered sets printed in one part context. Disclosed here instead of split into two contexts in this run; references to those identities resolve to the first occurrence (Table B).",
@@ -11129,11 +11155,11 @@
     "Duties of the Chief Judge and Administrator of the Provincial Court Regulations",
     "Environmental Emergency Regulations",
     "General Crop Insurance Plans Regulations",
-    "General Wildlife Regulations",
     "Greenhouse Vegetable Marketing Plan",
     "Halifax Regional Municipality Charter",
     "Hog Carcass Grading Regulations",
     "Hospital Insurance Regulations",
+    "Hospitals Regulations",
     "IWK Health Centre Medical, Dental and Affiliated Staff Bylaws",
     "Indian Lands Act",
     "Insured Health Services Act",
@@ -11321,7 +11347,7 @@
    "sections": 23,
    "subdivisions": 54,
    "internal_refs": 8,
-   "external_refs": 11,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -11497,7 +11523,7 @@
    "sections": 45,
    "subdivisions": 371,
    "internal_refs": 85,
-   "external_refs": 17,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -11552,7 +11578,7 @@
    "sections": 21,
    "subdivisions": 76,
    "internal_refs": 10,
-   "external_refs": 17,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -11585,7 +11611,7 @@
    "sections": 22,
    "subdivisions": 48,
    "internal_refs": 10,
-   "external_refs": 6,
+   "external_refs": 7,
    "def_refs": 1
   },
   {
@@ -11596,7 +11622,7 @@
    "sections": 118,
    "subdivisions": 512,
    "internal_refs": 164,
-   "external_refs": 43,
+   "external_refs": 41,
    "def_refs": 1
   },
   {
@@ -11629,7 +11655,7 @@
    "sections": 29,
    "subdivisions": 140,
    "internal_refs": 17,
-   "external_refs": 17,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -11706,7 +11732,7 @@
    "sections": 11,
    "subdivisions": 19,
    "internal_refs": 6,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -11794,7 +11820,7 @@
    "sections": 42,
    "subdivisions": 78,
    "internal_refs": 5,
-   "external_refs": 20,
+   "external_refs": 21,
    "def_refs": 1
   },
   {
@@ -11870,8 +11896,8 @@
    "kind": "statute",
    "sections": 452,
    "subdivisions": 2228,
-   "internal_refs": 1513,
-   "external_refs": 67,
+   "internal_refs": 1507,
+   "external_refs": 57,
    "def_refs": 6
   },
   {
@@ -11893,7 +11919,7 @@
    "sections": 9,
    "subdivisions": 16,
    "internal_refs": 1,
-   "external_refs": 3,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -11948,7 +11974,7 @@
    "sections": 48,
    "subdivisions": 162,
    "internal_refs": 39,
-   "external_refs": 17,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -12058,7 +12084,7 @@
    "sections": 8,
    "subdivisions": 17,
    "internal_refs": 20,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -12135,7 +12161,7 @@
    "sections": 82,
    "subdivisions": 622,
    "internal_refs": 140,
-   "external_refs": 38,
+   "external_refs": 36,
    "def_refs": 0
   },
   {
@@ -12146,7 +12172,7 @@
    "sections": 45,
    "subdivisions": 115,
    "internal_refs": 17,
-   "external_refs": 12,
+   "external_refs": 11,
    "def_refs": 1
   },
   {
@@ -12234,7 +12260,7 @@
    "sections": 146,
    "subdivisions": 286,
    "internal_refs": 71,
-   "external_refs": 8,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -12278,7 +12304,7 @@
    "sections": 56,
    "subdivisions": 304,
    "internal_refs": 53,
-   "external_refs": 56,
+   "external_refs": 55,
    "def_refs": 0
   },
   {
@@ -12311,7 +12337,7 @@
    "sections": 29,
    "subdivisions": 199,
    "internal_refs": 46,
-   "external_refs": 39,
+   "external_refs": 38,
    "def_refs": 1
   },
   {
@@ -12344,7 +12370,7 @@
    "sections": 225,
    "subdivisions": 1072,
    "internal_refs": 281,
-   "external_refs": 39,
+   "external_refs": 35,
    "def_refs": 0
   },
   {
@@ -12388,7 +12414,7 @@
    "sections": 47,
    "subdivisions": 211,
    "internal_refs": 31,
-   "external_refs": 14,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -12564,7 +12590,7 @@
    "sections": 61,
    "subdivisions": 313,
    "internal_refs": 68,
-   "external_refs": 13,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -12597,7 +12623,7 @@
    "sections": 98,
    "subdivisions": 292,
    "internal_refs": 39,
-   "external_refs": 17,
+   "external_refs": 15,
    "def_refs": 1
   },
   {
@@ -12630,7 +12656,7 @@
    "sections": 22,
    "subdivisions": 49,
    "internal_refs": 7,
-   "external_refs": 14,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -12674,7 +12700,7 @@
    "sections": 13,
    "subdivisions": 21,
    "internal_refs": 5,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -12729,7 +12755,7 @@
    "sections": 274,
    "subdivisions": 1150,
    "internal_refs": 282,
-   "external_refs": 17,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -12762,7 +12788,7 @@
    "sections": 14,
    "subdivisions": 66,
    "internal_refs": 6,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -12816,8 +12842,8 @@
    "kind": "statute",
    "sections": 23,
    "subdivisions": 65,
-   "internal_refs": 13,
-   "external_refs": 36,
+   "internal_refs": 11,
+   "external_refs": 44,
    "def_refs": 0
   },
   {
@@ -12828,7 +12854,7 @@
    "sections": 17,
    "subdivisions": 70,
    "internal_refs": 16,
-   "external_refs": 8,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -12872,7 +12898,7 @@
    "sections": 9,
    "subdivisions": 11,
    "internal_refs": 0,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -12949,7 +12975,7 @@
    "sections": 22,
    "subdivisions": 103,
    "internal_refs": 9,
-   "external_refs": 7,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -12993,7 +13019,7 @@
    "sections": 143,
    "subdivisions": 521,
    "internal_refs": 48,
-   "external_refs": 28,
+   "external_refs": 27,
    "def_refs": 0
   },
   {
@@ -13015,7 +13041,7 @@
    "sections": 407,
    "subdivisions": 2078,
    "internal_refs": 526,
-   "external_refs": 58,
+   "external_refs": 60,
    "def_refs": 2
   },
   {
@@ -13048,7 +13074,7 @@
    "sections": 44,
    "subdivisions": 324,
    "internal_refs": 71,
-   "external_refs": 36,
+   "external_refs": 37,
    "def_refs": 0
   },
   {
@@ -13179,7 +13205,7 @@
    "kind": "statute",
    "sections": 30,
    "subdivisions": 182,
-   "internal_refs": 50,
+   "internal_refs": 48,
    "external_refs": 16,
    "def_refs": 0
   },
@@ -13267,8 +13293,8 @@
    "kind": "statute",
    "sections": 205,
    "subdivisions": 1259,
-   "internal_refs": 217,
-   "external_refs": 63,
+   "internal_refs": 215,
+   "external_refs": 62,
    "def_refs": 2
   },
   {
@@ -13290,7 +13316,7 @@
    "sections": 36,
    "subdivisions": 210,
    "internal_refs": 60,
-   "external_refs": 43,
+   "external_refs": 28,
    "def_refs": 0
   },
   {
@@ -13389,7 +13415,7 @@
    "sections": 34,
    "subdivisions": 219,
    "internal_refs": 23,
-   "external_refs": 6,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -13444,7 +13470,7 @@
    "sections": 11,
    "subdivisions": 47,
    "internal_refs": 10,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -13553,8 +13579,8 @@
    "kind": "statute",
    "sections": 24,
    "subdivisions": 70,
-   "internal_refs": 2,
-   "external_refs": 0,
+   "internal_refs": 1,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -13576,7 +13602,7 @@
    "sections": 60,
    "subdivisions": 560,
    "internal_refs": 147,
-   "external_refs": 41,
+   "external_refs": 46,
    "def_refs": 0
   },
   {
@@ -13608,7 +13634,7 @@
    "kind": "statute",
    "sections": 22,
    "subdivisions": 72,
-   "internal_refs": 12,
+   "internal_refs": 11,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -13718,8 +13744,8 @@
    "kind": "statute",
    "sections": 72,
    "subdivisions": 583,
-   "internal_refs": 154,
-   "external_refs": 69,
+   "internal_refs": 153,
+   "external_refs": 73,
    "def_refs": 0
   },
   {
@@ -13829,7 +13855,7 @@
    "sections": 3,
    "subdivisions": 0,
    "internal_refs": 0,
-   "external_refs": 3,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -13850,8 +13876,8 @@
    "kind": "statute",
    "sections": 24,
    "subdivisions": 66,
-   "internal_refs": 11,
-   "external_refs": 15,
+   "internal_refs": 10,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -13939,7 +13965,7 @@
    "sections": 450,
    "subdivisions": 2752,
    "internal_refs": 320,
-   "external_refs": 195,
+   "external_refs": 190,
    "def_refs": 2
   },
   {
@@ -13993,8 +14019,8 @@
    "kind": "statute",
    "sections": 36,
    "subdivisions": 189,
-   "internal_refs": 12,
-   "external_refs": 0,
+   "internal_refs": 11,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -14136,8 +14162,8 @@
    "kind": "statute",
    "sections": 64,
    "subdivisions": 234,
-   "internal_refs": 63,
-   "external_refs": 21,
+   "internal_refs": 62,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -14169,8 +14195,8 @@
    "kind": "statute",
    "sections": 5,
    "subdivisions": 0,
-   "internal_refs": 2,
-   "external_refs": 3,
+   "internal_refs": 1,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -14236,7 +14262,7 @@
    "sections": 130,
    "subdivisions": 1292,
    "internal_refs": 277,
-   "external_refs": 42,
+   "external_refs": 38,
    "def_refs": 2
   },
   {
@@ -14302,7 +14328,7 @@
    "sections": 460,
    "subdivisions": 1685,
    "internal_refs": 496,
-   "external_refs": 52,
+   "external_refs": 43,
    "def_refs": 0
   },
   {
@@ -14412,7 +14438,7 @@
    "sections": 25,
    "subdivisions": 232,
    "internal_refs": 16,
-   "external_refs": 21,
+   "external_refs": 23,
    "def_refs": 1
   },
   {
@@ -14511,7 +14537,7 @@
    "sections": 47,
    "subdivisions": 96,
    "internal_refs": 8,
-   "external_refs": 23,
+   "external_refs": 24,
    "def_refs": 1
   },
   {
@@ -14610,7 +14636,7 @@
    "sections": 33,
    "subdivisions": 82,
    "internal_refs": 20,
-   "external_refs": 24,
+   "external_refs": 26,
    "def_refs": 0
   },
   {
@@ -14621,7 +14647,7 @@
    "sections": 176,
    "subdivisions": 930,
    "internal_refs": 587,
-   "external_refs": 32,
+   "external_refs": 28,
    "def_refs": 4
   },
   {
@@ -14698,7 +14724,7 @@
    "sections": 89,
    "subdivisions": 715,
    "internal_refs": 121,
-   "external_refs": 23,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -14763,7 +14789,7 @@
    "kind": "statute",
    "sections": 29,
    "subdivisions": 134,
-   "internal_refs": 32,
+   "internal_refs": 31,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -14873,7 +14899,7 @@
    "kind": "statute",
    "sections": 85,
    "subdivisions": 448,
-   "internal_refs": 138,
+   "internal_refs": 137,
    "external_refs": 39,
    "def_refs": 1
   },
@@ -14895,8 +14921,8 @@
    "kind": "statute",
    "sections": 85,
    "subdivisions": 606,
-   "internal_refs": 128,
-   "external_refs": 45,
+   "internal_refs": 126,
+   "external_refs": 49,
    "def_refs": 1
   },
   {
@@ -14940,7 +14966,7 @@
    "sections": 19,
    "subdivisions": 104,
    "internal_refs": 19,
-   "external_refs": 6,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -15006,7 +15032,7 @@
    "sections": 32,
    "subdivisions": 104,
    "internal_refs": 9,
-   "external_refs": 12,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -15028,7 +15054,7 @@
    "sections": 72,
    "subdivisions": 406,
    "internal_refs": 4,
-   "external_refs": 0,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -15082,8 +15108,8 @@
    "kind": "statute",
    "sections": 42,
    "subdivisions": 207,
-   "internal_refs": 104,
-   "external_refs": 28,
+   "internal_refs": 102,
+   "external_refs": 29,
    "def_refs": 0
   },
   {
@@ -15171,7 +15197,7 @@
    "sections": 7,
    "subdivisions": 16,
    "internal_refs": 18,
-   "external_refs": 7,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -15182,7 +15208,7 @@
    "sections": 106,
    "subdivisions": 390,
    "internal_refs": 84,
-   "external_refs": 46,
+   "external_refs": 49,
    "def_refs": 0
   },
   {
@@ -15204,7 +15230,7 @@
    "sections": 41,
    "subdivisions": 137,
    "internal_refs": 37,
-   "external_refs": 24,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -15259,7 +15285,7 @@
    "sections": 21,
    "subdivisions": 36,
    "internal_refs": 5,
-   "external_refs": 15,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -15280,8 +15306,8 @@
    "kind": "statute",
    "sections": 639,
    "subdivisions": 3714,
-   "internal_refs": 324,
-   "external_refs": 263,
+   "internal_refs": 323,
+   "external_refs": 260,
    "def_refs": 3
   },
   {
@@ -15325,7 +15351,7 @@
    "sections": 92,
    "subdivisions": 99,
    "internal_refs": 12,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -15346,8 +15372,8 @@
    "kind": "statute",
    "sections": 14,
    "subdivisions": 116,
-   "internal_refs": 27,
-   "external_refs": 16,
+   "internal_refs": 25,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -15457,7 +15483,7 @@
    "sections": 46,
    "subdivisions": 133,
    "internal_refs": 23,
-   "external_refs": 25,
+   "external_refs": 26,
    "def_refs": 0
   },
   {
@@ -15479,7 +15505,7 @@
    "sections": 38,
    "subdivisions": 170,
    "internal_refs": 43,
-   "external_refs": 36,
+   "external_refs": 34,
    "def_refs": 0
   },
   {
@@ -15489,7 +15515,7 @@
    "kind": "statute",
    "sections": 9,
    "subdivisions": 7,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 13,
    "def_refs": 0
   },
@@ -15501,7 +15527,7 @@
    "sections": 11,
    "subdivisions": 9,
    "internal_refs": 7,
-   "external_refs": 3,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -15589,7 +15615,7 @@
    "sections": 24,
    "subdivisions": 62,
    "internal_refs": 26,
-   "external_refs": 3,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -15621,7 +15647,7 @@
    "kind": "statute",
    "sections": 16,
    "subdivisions": 210,
-   "internal_refs": 42,
+   "internal_refs": 41,
    "external_refs": 23,
    "def_refs": 1
   },
@@ -15798,7 +15824,7 @@
    "sections": 150,
    "subdivisions": 1070,
    "internal_refs": 357,
-   "external_refs": 45,
+   "external_refs": 35,
    "def_refs": 2
   },
   {
@@ -15819,7 +15845,7 @@
    "kind": "statute",
    "sections": 8,
    "subdivisions": 27,
-   "internal_refs": 5,
+   "internal_refs": 3,
    "external_refs": 16,
    "def_refs": 1
   },
@@ -15853,7 +15879,7 @@
    "sections": 115,
    "subdivisions": 600,
    "internal_refs": 91,
-   "external_refs": 38,
+   "external_refs": 36,
    "def_refs": 1
   },
   {
@@ -15874,8 +15900,8 @@
    "kind": "statute",
    "sections": 103,
    "subdivisions": 1130,
-   "internal_refs": 376,
-   "external_refs": 94,
+   "internal_refs": 374,
+   "external_refs": 91,
    "def_refs": 0
   },
   {
@@ -15919,7 +15945,7 @@
    "sections": 45,
    "subdivisions": 153,
    "internal_refs": 18,
-   "external_refs": 20,
+   "external_refs": 19,
    "def_refs": 0
   },
   {
@@ -15952,7 +15978,7 @@
    "sections": 115,
    "subdivisions": 453,
    "internal_refs": 81,
-   "external_refs": 12,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -15996,7 +16022,7 @@
    "sections": 26,
    "subdivisions": 188,
    "internal_refs": 28,
-   "external_refs": 30,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -16094,7 +16120,7 @@
    "kind": "statute",
    "sections": 13,
    "subdivisions": 45,
-   "internal_refs": 7,
+   "internal_refs": 6,
    "external_refs": 0,
    "def_refs": 0
   },
@@ -16160,7 +16186,7 @@
    "kind": "statute",
    "sections": 110,
    "subdivisions": 331,
-   "internal_refs": 89,
+   "internal_refs": 87,
    "external_refs": 32,
    "def_refs": 0
   },
@@ -16194,7 +16220,7 @@
    "sections": 54,
    "subdivisions": 153,
    "internal_refs": 24,
-   "external_refs": 44,
+   "external_refs": 45,
    "def_refs": 1
   },
   {
@@ -16546,7 +16572,7 @@
    "sections": 94,
    "subdivisions": 463,
    "internal_refs": 153,
-   "external_refs": 26,
+   "external_refs": 15,
    "def_refs": 0
   },
   {
@@ -16557,7 +16583,7 @@
    "sections": 30,
    "subdivisions": 167,
    "internal_refs": 42,
-   "external_refs": 37,
+   "external_refs": 39,
    "def_refs": 0
   },
   {
@@ -16633,7 +16659,7 @@
    "kind": "statute",
    "sections": 26,
    "subdivisions": 64,
-   "internal_refs": 4,
+   "internal_refs": 3,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -16645,7 +16671,7 @@
    "sections": 53,
    "subdivisions": 147,
    "internal_refs": 22,
-   "external_refs": 14,
+   "external_refs": 13,
    "def_refs": 1
   },
   {
@@ -16887,7 +16913,7 @@
    "sections": 11,
    "subdivisions": 101,
    "internal_refs": 10,
-   "external_refs": 7,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -16908,8 +16934,8 @@
    "kind": "statute",
    "sections": 133,
    "subdivisions": 742,
-   "internal_refs": 163,
-   "external_refs": 42,
+   "internal_refs": 162,
+   "external_refs": 40,
    "def_refs": 0
   },
   {
@@ -16942,7 +16968,7 @@
    "sections": 7,
    "subdivisions": 16,
    "internal_refs": 19,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -17085,7 +17111,7 @@
    "sections": 196,
    "subdivisions": 1710,
    "internal_refs": 645,
-   "external_refs": 30,
+   "external_refs": 31,
    "def_refs": 1
   },
   {
@@ -17096,7 +17122,7 @@
    "sections": 109,
    "subdivisions": 516,
    "internal_refs": 130,
-   "external_refs": 16,
+   "external_refs": 13,
    "def_refs": 3
   },
   {
@@ -17195,7 +17221,7 @@
    "sections": 14,
    "subdivisions": 40,
    "internal_refs": 2,
-   "external_refs": 0,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -17382,7 +17408,7 @@
    "sections": 10,
    "subdivisions": 53,
    "internal_refs": 1,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -17448,7 +17474,7 @@
    "sections": 34,
    "subdivisions": 283,
    "internal_refs": 125,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -17557,7 +17583,7 @@
    "kind": "statute",
    "sections": 3,
    "subdivisions": 4,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 2,
    "def_refs": 0
   },
@@ -17569,7 +17595,7 @@
    "sections": 8,
    "subdivisions": 23,
    "internal_refs": 25,
-   "external_refs": 3,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -17591,7 +17617,7 @@
    "sections": 27,
    "subdivisions": 58,
    "internal_refs": 27,
-   "external_refs": 15,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -17601,8 +17627,8 @@
    "kind": "statute",
    "sections": 91,
    "subdivisions": 170,
-   "internal_refs": 2,
-   "external_refs": 0,
+   "internal_refs": 1,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -17734,7 +17760,7 @@
    "sections": 140,
    "subdivisions": 742,
    "internal_refs": 340,
-   "external_refs": 39,
+   "external_refs": 40,
    "def_refs": 0
   },
   {
@@ -17745,7 +17771,7 @@
    "sections": 378,
    "subdivisions": 1869,
    "internal_refs": 295,
-   "external_refs": 58,
+   "external_refs": 55,
    "def_refs": 5
   },
   {
@@ -17778,7 +17804,7 @@
    "sections": 282,
    "subdivisions": 1744,
    "internal_refs": 877,
-   "external_refs": 62,
+   "external_refs": 52,
    "def_refs": 0
   },
   {
@@ -17931,7 +17957,7 @@
    "kind": "statute",
    "sections": 30,
    "subdivisions": 221,
-   "internal_refs": 71,
+   "internal_refs": 67,
    "external_refs": 11,
    "def_refs": 0
   },
@@ -17987,7 +18013,7 @@
    "sections": 64,
    "subdivisions": 381,
    "internal_refs": 99,
-   "external_refs": 44,
+   "external_refs": 43,
    "def_refs": 0
   },
   {
@@ -18108,7 +18134,7 @@
    "sections": 121,
    "subdivisions": 528,
    "internal_refs": 56,
-   "external_refs": 21,
+   "external_refs": 20,
    "def_refs": 0
   },
   {
@@ -18173,8 +18199,8 @@
    "kind": "statute",
    "sections": 304,
    "subdivisions": 1554,
-   "internal_refs": 601,
-   "external_refs": 68,
+   "internal_refs": 599,
+   "external_refs": 66,
    "def_refs": 1
   },
   {
@@ -18215,9 +18241,9 @@
    "title": "Built Environment Accessibility Standard Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 24,
-   "subdivisions": 237,
-   "internal_refs": 6,
+   "sections": 30,
+   "subdivisions": 272,
+   "internal_refs": 11,
    "external_refs": 13,
    "def_refs": 0
   },
@@ -18237,10 +18263,10 @@
    "title": "Adult Capacity and Decision-making Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 44,
+   "sections": 45,
    "subdivisions": 260,
    "internal_refs": 37,
-   "external_refs": 29,
+   "external_refs": 27,
    "def_refs": 0
   },
   {
@@ -18482,7 +18508,7 @@
    "sections": 24,
    "subdivisions": 83,
    "internal_refs": 5,
-   "external_refs": 6,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -18512,9 +18538,9 @@
    "title": "Nova Scotia Fresh Fruit and Vegetable Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 34,
-   "subdivisions": 94,
-   "internal_refs": 24,
+   "sections": 37,
+   "subdivisions": 95,
+   "internal_refs": 22,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -18523,8 +18549,8 @@
    "title": "Nova Scotia Wine Standards Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 20,
-   "subdivisions": 255,
+   "sections": 21,
+   "subdivisions": 256,
    "internal_refs": 32,
    "external_refs": 6,
    "def_refs": 0
@@ -18536,8 +18562,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 14,
-   "internal_refs": 2,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -18556,7 +18582,7 @@
    "title": "Prevention and Control of Apple Maggot Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
+   "sections": 9,
    "subdivisions": 17,
    "internal_refs": 3,
    "external_refs": 4,
@@ -18600,8 +18626,8 @@
    "title": "Nova Scotia Farm Loan Board Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
-   "subdivisions": 103,
+   "sections": 19,
+   "subdivisions": 104,
    "internal_refs": 16,
    "external_refs": 5,
    "def_refs": 2
@@ -18679,8 +18705,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18690,8 +18716,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 35,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -18699,8 +18725,8 @@
    "title": "Apprenticeship and Trades Qualifications Act General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 53,
-   "subdivisions": 332,
+   "sections": 63,
+   "subdivisions": 338,
    "internal_refs": 71,
    "external_refs": 32,
    "def_refs": 0
@@ -18712,8 +18738,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 18,
-   "internal_refs": 2,
-   "external_refs": 4,
+   "internal_refs": 0,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18723,8 +18749,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -18734,8 +18760,8 @@
    "kind": "regulation",
    "sections": 11,
    "subdivisions": 38,
-   "internal_refs": 4,
-   "external_refs": 8,
+   "internal_refs": 2,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -18745,8 +18771,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18756,8 +18782,8 @@
    "kind": "regulation",
    "sections": 19,
    "subdivisions": 60,
-   "internal_refs": 7,
-   "external_refs": 12,
+   "internal_refs": 3,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -18767,8 +18793,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 18,
-   "internal_refs": 3,
-   "external_refs": 5,
+   "internal_refs": 1,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -18778,8 +18804,8 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 39,
-   "internal_refs": 6,
-   "external_refs": 14,
+   "internal_refs": 2,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -18789,8 +18815,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 25,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -18800,8 +18826,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 22,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 1
   },
   {
@@ -18811,8 +18837,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 25,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -18822,8 +18848,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -18833,8 +18859,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 20,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18844,8 +18870,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -18855,8 +18881,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 18,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18866,8 +18892,8 @@
    "kind": "regulation",
    "sections": 12,
    "subdivisions": 37,
-   "internal_refs": 8,
-   "external_refs": 22,
+   "internal_refs": 3,
+   "external_refs": 27,
    "def_refs": 0
   },
   {
@@ -18877,8 +18903,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 20,
-   "internal_refs": 3,
-   "external_refs": 5,
+   "internal_refs": 2,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18888,8 +18914,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 24,
-   "internal_refs": 2,
-   "external_refs": 4,
+   "internal_refs": 0,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18899,8 +18925,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18910,8 +18936,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 14,
-   "internal_refs": 2,
-   "external_refs": 5,
+   "internal_refs": 0,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -18921,8 +18947,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 14,
-   "internal_refs": 2,
-   "external_refs": 4,
+   "internal_refs": 0,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18932,8 +18958,8 @@
    "kind": "regulation",
    "sections": 13,
    "subdivisions": 62,
-   "internal_refs": 2,
-   "external_refs": 9,
+   "internal_refs": 0,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -18943,8 +18969,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18954,8 +18980,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 21,
-   "internal_refs": 6,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -18965,8 +18991,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18976,8 +19002,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 14,
-   "internal_refs": 2,
-   "external_refs": 4,
+   "internal_refs": 0,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18987,8 +19013,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 17,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -18998,8 +19024,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19009,8 +19035,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 16,
-   "internal_refs": 2,
-   "external_refs": 5,
+   "internal_refs": 0,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -19020,8 +19046,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19031,8 +19057,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 22,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19042,8 +19068,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 17,
-   "internal_refs": 1,
-   "external_refs": 7,
+   "internal_refs": 0,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19053,8 +19079,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 19,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19064,8 +19090,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 33,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19075,8 +19101,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 21,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19086,8 +19112,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 28,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19097,8 +19123,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19108,8 +19134,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19119,8 +19145,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 21,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -19130,8 +19156,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 21,
-   "internal_refs": 4,
-   "external_refs": 8,
+   "internal_refs": 2,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -19141,8 +19167,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19152,8 +19178,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 15,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19163,8 +19189,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 25,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19174,8 +19200,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19185,8 +19211,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 24,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19196,8 +19222,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 14,
-   "internal_refs": 2,
-   "external_refs": 5,
+   "internal_refs": 0,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -19207,8 +19233,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 34,
-   "internal_refs": 4,
-   "external_refs": 9,
+   "internal_refs": 2,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19218,8 +19244,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19229,8 +19255,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 1,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19240,8 +19266,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 23,
-   "internal_refs": 4,
-   "external_refs": 9,
+   "internal_refs": 2,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19251,8 +19277,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 24,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19262,8 +19288,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 31,
-   "internal_refs": 3,
-   "external_refs": 9,
+   "internal_refs": 1,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19273,8 +19299,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 16,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -19295,8 +19321,8 @@
    "kind": "regulation",
    "sections": 11,
    "subdivisions": 20,
-   "internal_refs": 3,
-   "external_refs": 8,
+   "internal_refs": 1,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -19306,8 +19332,8 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 40,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -19315,10 +19341,10 @@
    "title": "Architects Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 34,
-   "subdivisions": 171,
-   "internal_refs": 17,
-   "external_refs": 27,
+   "sections": 49,
+   "subdivisions": 240,
+   "internal_refs": 28,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -19362,7 +19388,7 @@
    "sections": 8,
    "subdivisions": 28,
    "internal_refs": 4,
-   "external_refs": 5,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -19370,10 +19396,10 @@
    "title": "Residential and Resource Property Taxation Assessment Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 9,
-   "subdivisions": 37,
-   "internal_refs": 6,
-   "external_refs": 40,
+   "sections": 11,
+   "subdivisions": 39,
+   "internal_refs": 8,
+   "external_refs": 38,
    "def_refs": 0
   },
   {
@@ -19392,8 +19418,8 @@
    "title": "Atlantic Provinces Special Education Authority Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 20,
-   "subdivisions": 32,
+   "sections": 43,
+   "subdivisions": 37,
    "internal_refs": 12,
    "external_refs": 6,
    "def_refs": 0
@@ -19406,17 +19432,6 @@
    "sections": 14,
    "subdivisions": 25,
    "internal_refs": 4,
-   "external_refs": 2,
-   "def_refs": 0
-  },
-  {
-   "chapter": "N.S. Reg. 164/1989",
-   "title": "Queensport Beach",
-   "source": "html",
-   "kind": "regulation",
-   "sections": 1,
-   "subdivisions": 0,
-   "internal_refs": 0,
    "external_refs": 2,
    "def_refs": 0
   },
@@ -19469,10 +19484,10 @@
    "title": "Nova Scotia Building Code Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 61,
-   "subdivisions": 277,
-   "internal_refs": 51,
-   "external_refs": 112,
+   "sections": 80,
+   "subdivisions": 290,
+   "internal_refs": 49,
+   "external_refs": 108,
    "def_refs": 3
   },
   {
@@ -19482,7 +19497,7 @@
    "kind": "regulation",
    "sections": 4,
    "subdivisions": 0,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 0,
    "def_refs": 0
   },
@@ -19513,10 +19528,10 @@
    "title": "Canada-Nova Scotia Offshore Area Occupational Health and Safety Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 164,
-   "subdivisions": 1417,
-   "internal_refs": 71,
-   "external_refs": 14,
+   "sections": 174,
+   "subdivisions": 1575,
+   "internal_refs": 66,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -19526,8 +19541,8 @@
    "kind": "regulation",
    "sections": 335,
    "subdivisions": 1746,
-   "internal_refs": 319,
-   "external_refs": 8,
+   "internal_refs": 318,
+   "external_refs": 6,
    "def_refs": 1
   },
   {
@@ -19560,7 +19575,7 @@
    "sections": 6,
    "subdivisions": 33,
    "internal_refs": 1,
-   "external_refs": 5,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -19570,7 +19585,7 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 23,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -19604,7 +19619,7 @@
    "sections": 6,
    "subdivisions": 36,
    "internal_refs": 0,
-   "external_refs": 13,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -19623,7 +19638,7 @@
    "title": "Cannabis Control Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 3,
+   "sections": 4,
    "subdivisions": 17,
    "internal_refs": 2,
    "external_refs": 6,
@@ -19645,10 +19660,10 @@
    "title": "Cemetery and Funeral Services Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 38,
-   "subdivisions": 280,
-   "internal_refs": 33,
-   "external_refs": 22,
+   "sections": 48,
+   "subdivisions": 286,
+   "internal_refs": 34,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -19703,7 +19718,7 @@
    "sections": 63,
    "subdivisions": 264,
    "internal_refs": 28,
-   "external_refs": 79,
+   "external_refs": 78,
    "def_refs": 2
   },
   {
@@ -19722,10 +19737,10 @@
    "title": "General Civil Service Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 143,
-   "subdivisions": 665,
+   "sections": 158,
+   "subdivisions": 668,
    "internal_refs": 177,
-   "external_refs": 49,
+   "external_refs": 48,
    "def_refs": 0
   },
   {
@@ -19733,10 +19748,10 @@
    "title": "Kilometrage Rates, Monthly Allowances and Transportation Allowances Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 2,
-   "subdivisions": 32,
-   "internal_refs": 13,
-   "external_refs": 9,
+   "sections": 11,
+   "subdivisions": 38,
+   "internal_refs": 19,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -19755,8 +19770,8 @@
    "title": "Collection and Debt Management Agencies Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 29,
-   "subdivisions": 133,
+   "sections": 30,
+   "subdivisions": 134,
    "internal_refs": 14,
    "external_refs": 6,
    "def_refs": 0
@@ -19799,10 +19814,10 @@
    "title": "Royal Gazette Part II Establishment Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 4,
+   "sections": 5,
    "subdivisions": 0,
    "internal_refs": 0,
-   "external_refs": 2,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -19846,7 +19861,7 @@
    "sections": 6,
    "subdivisions": 24,
    "internal_refs": 3,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -19876,10 +19891,10 @@
    "title": "Condominium Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 57,
-   "subdivisions": 390,
+   "sections": 75,
+   "subdivisions": 403,
    "internal_refs": 65,
-   "external_refs": 160,
+   "external_refs": 152,
    "def_refs": 0
   },
   {
@@ -19986,10 +20001,10 @@
    "title": "Payday Lenders Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 23,
-   "subdivisions": 103,
-   "internal_refs": 14,
-   "external_refs": 24,
+   "sections": 27,
+   "subdivisions": 105,
+   "internal_refs": 10,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -20019,10 +20034,10 @@
    "title": "Co-operative Associations Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 11,
-   "subdivisions": 71,
-   "internal_refs": 3,
-   "external_refs": 23,
+   "sections": 26,
+   "subdivisions": 72,
+   "internal_refs": 5,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -20030,10 +20045,10 @@
    "title": "Corporation Capital Tax Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 2,
-   "subdivisions": 18,
+   "sections": 6,
+   "subdivisions": 20,
    "internal_refs": 7,
-   "external_refs": 13,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -20052,10 +20067,10 @@
    "title": "Correctional Services Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 32,
-   "subdivisions": 461,
-   "internal_refs": 38,
-   "external_refs": 78,
+   "sections": 117,
+   "subdivisions": 499,
+   "internal_refs": 51,
+   "external_refs": 58,
    "def_refs": 1
   },
   {
@@ -20066,7 +20081,7 @@
    "sections": 10,
    "subdivisions": 31,
    "internal_refs": 11,
-   "external_refs": 16,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -20217,8 +20232,8 @@
    "title": "Credit Union Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 32,
-   "subdivisions": 313,
+   "sections": 33,
+   "subdivisions": 314,
    "internal_refs": 35,
    "external_refs": 34,
    "def_refs": 0
@@ -20275,7 +20290,7 @@
    "sections": 19,
    "subdivisions": 46,
    "internal_refs": 12,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20286,7 +20301,7 @@
    "sections": 17,
    "subdivisions": 44,
    "internal_refs": 9,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20297,7 +20312,7 @@
    "sections": 25,
    "subdivisions": 85,
    "internal_refs": 30,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20308,7 +20323,7 @@
    "sections": 13,
    "subdivisions": 29,
    "internal_refs": 7,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20319,7 +20334,7 @@
    "sections": 16,
    "subdivisions": 48,
    "internal_refs": 13,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20330,7 +20345,7 @@
    "sections": 23,
    "subdivisions": 79,
    "internal_refs": 33,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20338,10 +20353,10 @@
    "title": "Crop Insurance Plan for Raspberries",
    "source": "html",
    "kind": "regulation",
-   "sections": 16,
-   "subdivisions": 37,
+   "sections": 17,
+   "subdivisions": 38,
    "internal_refs": 8,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20352,7 +20367,7 @@
    "sections": 25,
    "subdivisions": 76,
    "internal_refs": 30,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20360,10 +20375,10 @@
    "title": "Crop Insurance Plan for Spring Grain",
    "source": "html",
    "kind": "regulation",
-   "sections": 25,
-   "subdivisions": 82,
+   "sections": 26,
+   "subdivisions": 83,
    "internal_refs": 35,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20371,10 +20386,10 @@
    "title": "Crop Insurance Plan for Strawberries",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
-   "subdivisions": 47,
+   "sections": 20,
+   "subdivisions": 48,
    "internal_refs": 7,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -20385,7 +20400,7 @@
    "sections": 22,
    "subdivisions": 83,
    "internal_refs": 20,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20393,10 +20408,10 @@
    "title": "Crop Insurance Plan for Trees",
    "source": "html",
    "kind": "regulation",
-   "sections": 11,
+   "sections": 12,
    "subdivisions": 29,
    "internal_refs": 3,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20404,10 +20419,10 @@
    "title": "Crop Insurance Plan for Vegetables",
    "source": "html",
    "kind": "regulation",
-   "sections": 17,
-   "subdivisions": 50,
+   "sections": 19,
+   "subdivisions": 52,
    "internal_refs": 18,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20415,10 +20430,10 @@
    "title": "Crop Insurance Plan for Weather",
    "source": "html",
    "kind": "regulation",
-   "sections": 14,
-   "subdivisions": 49,
+   "sections": 15,
+   "subdivisions": 50,
    "internal_refs": 11,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20429,7 +20444,7 @@
    "sections": 24,
    "subdivisions": 74,
    "internal_refs": 27,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20440,7 +20455,7 @@
    "sections": 19,
    "subdivisions": 40,
    "internal_refs": 10,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -20470,7 +20485,7 @@
    "title": "Poultry Insurance Plan",
    "source": "html",
    "kind": "regulation",
-   "sections": 33,
+   "sections": 34,
    "subdivisions": 84,
    "internal_refs": 18,
    "external_refs": 11,
@@ -20505,7 +20520,7 @@
    "kind": "regulation",
    "sections": 21,
    "subdivisions": 93,
-   "internal_refs": 22,
+   "internal_refs": 21,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -20514,7 +20529,7 @@
    "title": "Bulk Haulage Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 9,
+   "sections": 11,
    "subdivisions": 26,
    "internal_refs": 2,
    "external_refs": 2,
@@ -20569,8 +20584,8 @@
    "title": "Fluid Dairy Pricing Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 5,
-   "subdivisions": 28,
+   "sections": 7,
+   "subdivisions": 30,
    "internal_refs": 3,
    "external_refs": 2,
    "def_refs": 0
@@ -20594,7 +20609,7 @@
    "sections": 7,
    "subdivisions": 13,
    "internal_refs": 3,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -20602,10 +20617,10 @@
    "title": "Milk Pricing Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 10,
-   "subdivisions": 42,
+   "sections": 13,
+   "subdivisions": 43,
    "internal_refs": 8,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -20613,9 +20628,9 @@
    "title": "Milk Producer Licensing Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 22,
-   "subdivisions": 90,
-   "internal_refs": 34,
+   "sections": 23,
+   "subdivisions": 91,
+   "internal_refs": 25,
    "external_refs": 20,
    "def_refs": 0
   },
@@ -20638,7 +20653,7 @@
    "sections": 12,
    "subdivisions": 54,
    "internal_refs": 4,
-   "external_refs": 12,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -20649,7 +20664,7 @@
    "sections": 106,
    "subdivisions": 645,
    "internal_refs": 137,
-   "external_refs": 13,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -20712,10 +20727,10 @@
    "title": "Total Production Quota Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 38,
-   "subdivisions": 292,
+   "sections": 42,
+   "subdivisions": 295,
    "internal_refs": 40,
-   "external_refs": 12,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -20725,8 +20740,8 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 4,
-   "internal_refs": 6,
-   "external_refs": 9,
+   "internal_refs": 3,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -20745,9 +20760,9 @@
    "title": "Direct Sellers Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 26,
-   "subdivisions": 120,
-   "internal_refs": 63,
+   "sections": 31,
+   "subdivisions": 122,
+   "internal_refs": 44,
    "external_refs": 23,
    "def_refs": 0
   },
@@ -20781,7 +20796,7 @@
    "sections": 18,
    "subdivisions": 69,
    "internal_refs": 10,
-   "external_refs": 17,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -20789,10 +20804,10 @@
    "title": "Early Learning and Child Care Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 51,
-   "subdivisions": 485,
+   "sections": 69,
+   "subdivisions": 494,
    "internal_refs": 59,
-   "external_refs": 23,
+   "external_refs": 22,
    "def_refs": 1
   },
   {
@@ -20833,10 +20848,10 @@
    "title": "Governor in Council Education Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 73,
-   "subdivisions": 432,
+   "sections": 77,
+   "subdivisions": 435,
    "internal_refs": 99,
-   "external_refs": 22,
+   "external_refs": 20,
    "def_refs": 0
   },
   {
@@ -20847,7 +20862,7 @@
    "sections": 86,
    "subdivisions": 394,
    "internal_refs": 84,
-   "external_refs": 25,
+   "external_refs": 24,
    "def_refs": 1
   },
   {
@@ -20877,8 +20892,8 @@
    "title": "Teacher Certification Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 60,
-   "subdivisions": 398,
+   "sections": 66,
+   "subdivisions": 399,
    "internal_refs": 99,
    "external_refs": 8,
    "def_refs": 0
@@ -20899,8 +20914,8 @@
    "title": "Electrical Code Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
-   "subdivisions": 55,
+   "sections": 17,
+   "subdivisions": 56,
    "internal_refs": 3,
    "external_refs": 19,
    "def_refs": 0
@@ -20943,8 +20958,8 @@
    "title": "Prescribed Generation Facilities and Energy-Storage Projects Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
-   "subdivisions": 123,
+   "sections": 10,
+   "subdivisions": 125,
    "internal_refs": 3,
    "external_refs": 18,
    "def_refs": 0
@@ -20954,10 +20969,10 @@
    "title": "Renewable Electricity Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 49,
-   "subdivisions": 475,
+   "sections": 67,
+   "subdivisions": 491,
    "internal_refs": 83,
-   "external_refs": 44,
+   "external_refs": 41,
    "def_refs": 3
   },
   {
@@ -20989,7 +21004,7 @@
    "kind": "regulation",
    "sections": 36,
    "subdivisions": 290,
-   "internal_refs": 38,
+   "internal_refs": 33,
    "external_refs": 16,
    "def_refs": 0
   },
@@ -20998,10 +21013,10 @@
    "title": "Embalmers and Funeral Directors Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 19,
-   "subdivisions": 203,
-   "internal_refs": 31,
-   "external_refs": 13,
+   "sections": 36,
+   "subdivisions": 227,
+   "internal_refs": 35,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -21099,7 +21114,7 @@
    "kind": "regulation",
    "sections": 15,
    "subdivisions": 64,
-   "internal_refs": 7,
+   "internal_refs": 6,
    "external_refs": 12,
    "def_refs": 0
   },
@@ -21108,10 +21123,10 @@
    "title": "Employment Support and Income Assistance Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 70,
-   "subdivisions": 371,
+   "sections": 71,
+   "subdivisions": 372,
    "internal_refs": 63,
-   "external_refs": 35,
+   "external_refs": 26,
    "def_refs": 4
   },
   {
@@ -21120,7 +21135,7 @@
    "source": "html",
    "kind": "regulation",
    "sections": 21,
-   "subdivisions": 159,
+   "subdivisions": 157,
    "internal_refs": 9,
    "external_refs": 11,
    "def_refs": 0
@@ -21130,8 +21145,8 @@
    "title": "Board Regulatory Rules",
    "source": "html",
    "kind": "regulation",
-   "sections": 34,
-   "subdivisions": 220,
+   "sections": 35,
+   "subdivisions": 221,
    "internal_refs": 0,
    "external_refs": 18,
    "def_refs": 0
@@ -21165,7 +21180,7 @@
    "kind": "regulation",
    "sections": 17,
    "subdivisions": 49,
-   "internal_refs": 3,
+   "internal_refs": 2,
    "external_refs": 9,
    "def_refs": 1
   },
@@ -21196,8 +21211,8 @@
    "title": "Municipal Government Act Rules",
    "source": "html",
    "kind": "regulation",
-   "sections": 35,
-   "subdivisions": 241,
+   "sections": 36,
+   "subdivisions": 242,
    "internal_refs": 12,
    "external_refs": 29,
    "def_refs": 0
@@ -21251,8 +21266,8 @@
    "title": "Gas Plant Facility Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 25,
-   "subdivisions": 205,
+   "sections": 29,
+   "subdivisions": 208,
    "internal_refs": 36,
    "external_refs": 12,
    "def_refs": 0
@@ -21264,8 +21279,8 @@
    "kind": "regulation",
    "sections": 31,
    "subdivisions": 159,
-   "internal_refs": 26,
-   "external_refs": 21,
+   "internal_refs": 25,
+   "external_refs": 20,
    "def_refs": 0
   },
   {
@@ -21287,7 +21302,7 @@
    "sections": 9,
    "subdivisions": 40,
    "internal_refs": 2,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -21306,8 +21321,8 @@
    "title": "By-laws of the Association of Professional Engineers",
    "source": "html",
    "kind": "regulation",
-   "sections": 27,
-   "subdivisions": 152,
+   "sections": 31,
+   "subdivisions": 156,
    "internal_refs": 16,
    "external_refs": 4,
    "def_refs": 0
@@ -21317,9 +21332,9 @@
    "title": "Activities Designation Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 19,
-   "subdivisions": 232,
-   "internal_refs": 18,
+   "sections": 39,
+   "subdivisions": 290,
+   "internal_refs": 20,
    "external_refs": 31,
    "def_refs": 0
   },
@@ -21328,8 +21343,8 @@
    "title": "Air Quality Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 13,
-   "subdivisions": 138,
+   "sections": 20,
+   "subdivisions": 145,
    "internal_refs": 26,
    "external_refs": 9,
    "def_refs": 0
@@ -21353,7 +21368,7 @@
    "sections": 24,
    "subdivisions": 53,
    "internal_refs": 9,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -21396,8 +21411,8 @@
    "kind": "regulation",
    "sections": 13,
    "subdivisions": 75,
-   "internal_refs": 6,
-   "external_refs": 23,
+   "internal_refs": 5,
+   "external_refs": 15,
    "def_refs": 0
   },
   {
@@ -21405,8 +21420,8 @@
    "title": "Environmental Assessment Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 26,
-   "subdivisions": 199,
+   "sections": 27,
+   "subdivisions": 200,
    "internal_refs": 29,
    "external_refs": 21,
    "def_refs": 0
@@ -21419,7 +21434,7 @@
    "sections": 28,
    "subdivisions": 118,
    "internal_refs": 16,
-   "external_refs": 20,
+   "external_refs": 18,
    "def_refs": 1
   },
   {
@@ -21427,10 +21442,10 @@
    "title": "Environmental Emergency Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
+   "sections": 16,
    "subdivisions": 62,
    "internal_refs": 12,
-   "external_refs": 18,
+   "external_refs": 17,
    "def_refs": 0
   },
   {
@@ -21438,10 +21453,10 @@
    "title": "Extended Producer Responsibility for Packaging, Paper Products and Packaging-Like Products Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 33,
-   "subdivisions": 162,
-   "internal_refs": 25,
-   "external_refs": 9,
+   "sections": 36,
+   "subdivisions": 176,
+   "internal_refs": 27,
+   "external_refs": 6,
    "def_refs": 1
   },
   {
@@ -21449,10 +21464,10 @@
    "title": "Fees Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 6,
-   "subdivisions": 101,
-   "internal_refs": 18,
-   "external_refs": 29,
+   "sections": 28,
+   "subdivisions": 117,
+   "internal_refs": 23,
+   "external_refs": 28,
    "def_refs": 0
   },
   {
@@ -21495,7 +21510,7 @@
    "kind": "regulation",
    "sections": 22,
    "subdivisions": 137,
-   "internal_refs": 12,
+   "internal_refs": 11,
    "external_refs": 18,
    "def_refs": 1
   },
@@ -21570,10 +21585,10 @@
    "title": "Pesticide Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 31,
-   "subdivisions": 171,
+   "sections": 32,
+   "subdivisions": 173,
    "internal_refs": 19,
-   "external_refs": 9,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -21790,10 +21805,10 @@
    "title": "Solid Waste-Resource Management Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 26,
-   "subdivisions": 466,
-   "internal_refs": 95,
-   "external_refs": 29,
+   "sections": 75,
+   "subdivisions": 577,
+   "internal_refs": 108,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -21834,10 +21849,10 @@
    "title": "Water and Wastewater Facilities and Public Drinking Water Supplies Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 30,
-   "subdivisions": 154,
-   "internal_refs": 39,
-   "external_refs": 19,
+   "sections": 37,
+   "subdivisions": 206,
+   "internal_refs": 46,
+   "external_refs": 15,
    "def_refs": 0
   },
   {
@@ -21859,7 +21874,7 @@
    "sections": 18,
    "subdivisions": 148,
    "internal_refs": 19,
-   "external_refs": 29,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -21946,7 +21961,7 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 42,
-   "internal_refs": 19,
+   "internal_refs": 18,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -22012,8 +22027,8 @@
    "kind": "regulation",
    "sections": 17,
    "subdivisions": 63,
-   "internal_refs": 5,
-   "external_refs": 8,
+   "internal_refs": 4,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -22023,8 +22038,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 36,
-   "internal_refs": 3,
-   "external_refs": 12,
+   "internal_refs": 2,
+   "external_refs": 13,
    "def_refs": 1
   },
   {
@@ -22032,8 +22047,8 @@
    "title": "Fire Safety Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 29,
-   "subdivisions": 105,
+   "sections": 39,
+   "subdivisions": 106,
    "internal_refs": 28,
    "external_refs": 32,
    "def_refs": 1
@@ -22067,7 +22082,7 @@
    "kind": "regulation",
    "sections": 17,
    "subdivisions": 95,
-   "internal_refs": 12,
+   "internal_refs": 11,
    "external_refs": 14,
    "def_refs": 1
   },
@@ -22098,7 +22113,7 @@
    "title": "Aquaculture Management Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 44,
+   "sections": 45,
    "subdivisions": 202,
    "internal_refs": 40,
    "external_refs": 3,
@@ -22153,10 +22168,10 @@
    "title": "Rock Weed Harvesting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 17,
-   "subdivisions": 27,
-   "internal_refs": 6,
-   "external_refs": 9,
+   "sections": 21,
+   "subdivisions": 30,
+   "internal_refs": 8,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -22186,8 +22201,8 @@
    "title": "Forest Fire Protection Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
-   "subdivisions": 58,
+   "sections": 19,
+   "subdivisions": 59,
    "internal_refs": 9,
    "external_refs": 9,
    "def_refs": 0
@@ -22199,8 +22214,8 @@
    "kind": "regulation",
    "sections": 23,
    "subdivisions": 116,
-   "internal_refs": 38,
-   "external_refs": 20,
+   "internal_refs": 37,
+   "external_refs": 19,
    "def_refs": 0
   },
   {
@@ -22210,7 +22225,7 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 95,
-   "internal_refs": 20,
+   "internal_refs": 12,
    "external_refs": 12,
    "def_refs": 0
   },
@@ -22219,8 +22234,8 @@
    "title": "Timber Loan Board Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 19,
-   "subdivisions": 113,
+   "sections": 20,
+   "subdivisions": 114,
    "internal_refs": 15,
    "external_refs": 4,
    "def_refs": 0
@@ -22243,7 +22258,7 @@
    "kind": "regulation",
    "sections": 25,
    "subdivisions": 80,
-   "internal_refs": 24,
+   "internal_refs": 10,
    "external_refs": 42,
    "def_refs": 3
   },
@@ -22285,10 +22300,10 @@
    "title": "Atlantic Lottery Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 29,
-   "subdivisions": 162,
+   "sections": 40,
+   "subdivisions": 165,
    "internal_refs": 15,
-   "external_refs": 7,
+   "external_refs": 6,
    "def_refs": 2
   },
   {
@@ -22296,9 +22311,9 @@
    "title": "Bingo Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 30,
-   "subdivisions": 177,
-   "internal_refs": 28,
+   "sections": 32,
+   "subdivisions": 179,
+   "internal_refs": 27,
    "external_refs": 7,
    "def_refs": 1
   },
@@ -22329,8 +22344,8 @@
    "title": "Casino Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 139,
-   "subdivisions": 593,
+   "sections": 156,
+   "subdivisions": 602,
    "internal_refs": 97,
    "external_refs": 16,
    "def_refs": 4
@@ -22373,8 +22388,8 @@
    "title": "Video Lottery Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 21,
-   "subdivisions": 124,
+   "sections": 22,
+   "subdivisions": 125,
    "internal_refs": 7,
    "external_refs": 11,
    "def_refs": 0
@@ -22395,8 +22410,8 @@
    "title": "Board Gas Marketers Regulations (Nova Scotia)",
    "source": "html",
    "kind": "regulation",
-   "sections": 6,
-   "subdivisions": 15,
+   "sections": 10,
+   "subdivisions": 16,
    "internal_refs": 3,
    "external_refs": 7,
    "def_refs": 0
@@ -22406,10 +22421,10 @@
    "title": "Gas Distribution Regulations (Nova Scotia)",
    "source": "html",
    "kind": "regulation",
-   "sections": 16,
-   "subdivisions": 152,
-   "internal_refs": 21,
-   "external_refs": 31,
+   "sections": 41,
+   "subdivisions": 161,
+   "internal_refs": 27,
+   "external_refs": 22,
    "def_refs": 0
   },
   {
@@ -22450,8 +22465,8 @@
    "title": "Code of Conduct for Elected Officials Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 38,
-   "subdivisions": 158,
+   "sections": 39,
+   "subdivisions": 159,
    "internal_refs": 4,
    "external_refs": 16,
    "def_refs": 0
@@ -22505,8 +22520,8 @@
    "title": "Minimum Planning Requirements Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
-   "subdivisions": 115,
+   "sections": 16,
+   "subdivisions": 116,
    "internal_refs": 8,
    "external_refs": 5,
    "def_refs": 0
@@ -22562,7 +22577,7 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 6,
-   "internal_refs": 5,
+   "internal_refs": 0,
    "external_refs": 7,
    "def_refs": 0
   },
@@ -22571,10 +22586,10 @@
    "title": "Health Authorities Ministerial Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 4,
-   "subdivisions": 30,
-   "internal_refs": 4,
-   "external_refs": 7,
+   "sections": 8,
+   "subdivisions": 32,
+   "internal_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -22582,7 +22597,7 @@
    "title": "IWK Health Centre Corporate Bylaws",
    "source": "html",
    "kind": "regulation",
-   "sections": 24,
+   "sections": 100,
    "subdivisions": 0,
    "internal_refs": 1,
    "external_refs": 24,
@@ -22593,10 +22608,10 @@
    "title": "IWK Health Centre Medical, Dental and Affiliated Staff Bylaws",
    "source": "html",
    "kind": "regulation",
-   "sections": 42,
+   "sections": 178,
    "subdivisions": 1,
    "internal_refs": 70,
-   "external_refs": 44,
+   "external_refs": 42,
    "def_refs": 0
   },
   {
@@ -22604,7 +22619,7 @@
    "title": "Nova Scotia Health Authority Corporate Bylaws",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
+   "sections": 60,
    "subdivisions": 0,
    "internal_refs": 3,
    "external_refs": 4,
@@ -22618,7 +22633,7 @@
    "sections": 105,
    "subdivisions": 803,
    "internal_refs": 79,
-   "external_refs": 15,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -22628,7 +22643,7 @@
    "kind": "regulation",
    "sections": 14,
    "subdivisions": 33,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 7,
    "def_refs": 0
   },
@@ -22648,10 +22663,10 @@
    "title": "Food Safety Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 46,
-   "subdivisions": 262,
+   "sections": 50,
+   "subdivisions": 265,
    "internal_refs": 19,
-   "external_refs": 25,
+   "external_refs": 22,
    "def_refs": 0
   },
   {
@@ -22681,10 +22696,10 @@
    "title": "Milk Production, Transportation and Pasteurization Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 2,
-   "subdivisions": 104,
+   "sections": 4,
+   "subdivisions": 105,
    "internal_refs": 1,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -22747,10 +22762,10 @@
    "title": "Ambulance Fee Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 3,
-   "subdivisions": 41,
-   "internal_refs": 8,
-   "external_refs": 13,
+   "sections": 14,
+   "subdivisions": 48,
+   "internal_refs": 14,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -22761,7 +22776,7 @@
    "sections": 4,
    "subdivisions": 19,
    "internal_refs": 0,
-   "external_refs": 4,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -22769,7 +22784,7 @@
    "title": "Hospital Insurance Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 24,
+   "sections": 26,
    "subdivisions": 159,
    "internal_refs": 15,
    "external_refs": 5,
@@ -22857,8 +22872,8 @@
    "title": "Homes for Special Care Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 59,
-   "subdivisions": 265,
+   "sections": 72,
+   "subdivisions": 271,
    "internal_refs": 44,
    "external_refs": 37,
    "def_refs": 0
@@ -22879,8 +22894,8 @@
    "title": "Hospitals Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
-   "subdivisions": 113,
+   "sections": 20,
+   "subdivisions": 115,
    "internal_refs": 18,
    "external_refs": 32,
    "def_refs": 0
@@ -22890,10 +22905,10 @@
    "title": "House of Assembly Management Commission Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 57,
-   "subdivisions": 383,
+   "sections": 65,
+   "subdivisions": 388,
    "internal_refs": 109,
-   "external_refs": 14,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -22914,7 +22929,7 @@
    "kind": "regulation",
    "sections": 236,
    "subdivisions": 1439,
-   "internal_refs": 27,
+   "internal_refs": 23,
    "external_refs": 0,
    "def_refs": 0
   },
@@ -22934,7 +22949,7 @@
    "title": "Opportunity Site B Fall River Road Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order",
    "source": "html",
    "kind": "regulation",
-   "sections": 1,
+   "sections": 8,
    "subdivisions": 65,
    "internal_refs": 6,
    "external_refs": 3,
@@ -22971,17 +22986,6 @@
    "subdivisions": 12,
    "internal_refs": 0,
    "external_refs": 4,
-   "def_refs": 0
-  },
-  {
-   "chapter": "N.S. Reg. 153/2024",
-   "title": "1226 Cole Harbour Road Special Planning Area Order",
-   "source": "html",
-   "kind": "regulation",
-   "sections": 1,
-   "subdivisions": 0,
-   "internal_refs": 0,
-   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -23047,7 +23051,7 @@
    "sections": 3,
    "subdivisions": 4,
    "internal_refs": 0,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -23079,7 +23083,7 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 64,
-   "internal_refs": 40,
+   "internal_refs": 30,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -23091,7 +23095,7 @@
    "sections": 14,
    "subdivisions": 90,
    "internal_refs": 7,
-   "external_refs": 15,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -23102,7 +23106,7 @@
    "sections": 14,
    "subdivisions": 91,
    "internal_refs": 3,
-   "external_refs": 14,
+   "external_refs": 13,
    "def_refs": 2
   },
   {
@@ -23121,10 +23125,10 @@
    "title": "Film Industry Tax Credit Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 12,
-   "subdivisions": 104,
-   "internal_refs": 29,
-   "external_refs": 11,
+   "sections": 14,
+   "subdivisions": 105,
+   "internal_refs": 28,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -23154,10 +23158,10 @@
    "title": "Innovation Equity Tax Credit Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 26,
-   "subdivisions": 245,
+   "sections": 27,
+   "subdivisions": 246,
    "internal_refs": 14,
-   "external_refs": 41,
+   "external_refs": 31,
    "def_refs": 0
   },
   {
@@ -23179,7 +23183,7 @@
    "sections": 8,
    "subdivisions": 17,
    "internal_refs": 0,
-   "external_refs": 13,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -23200,7 +23204,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 6,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -23231,10 +23235,10 @@
    "title": "Nova Scotia Affordable Living Tax Credit Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 11,
+   "sections": 12,
    "subdivisions": 28,
-   "internal_refs": 8,
-   "external_refs": 17,
+   "internal_refs": 7,
+   "external_refs": 15,
    "def_refs": 4
   },
   {
@@ -23245,7 +23249,7 @@
    "sections": 13,
    "subdivisions": 45,
    "internal_refs": 6,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -23256,7 +23260,7 @@
    "sections": 4,
    "subdivisions": 2,
    "internal_refs": 0,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -23277,8 +23281,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 11,
-   "internal_refs": 1,
-   "external_refs": 12,
+   "internal_refs": 0,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -23289,7 +23293,7 @@
    "sections": 13,
    "subdivisions": 20,
    "internal_refs": 8,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -23300,7 +23304,7 @@
    "sections": 21,
    "subdivisions": 142,
    "internal_refs": 29,
-   "external_refs": 16,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -23311,7 +23315,7 @@
    "sections": 29,
    "subdivisions": 265,
    "internal_refs": 37,
-   "external_refs": 35,
+   "external_refs": 28,
    "def_refs": 0
   },
   {
@@ -23344,7 +23348,7 @@
    "sections": 36,
    "subdivisions": 223,
    "internal_refs": 48,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 1
   },
   {
@@ -23352,8 +23356,8 @@
    "title": "Automobile Insurance Contract Mandatory Conditions Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 17,
-   "subdivisions": 73,
+   "sections": 18,
+   "subdivisions": 74,
    "internal_refs": 0,
    "external_refs": 25,
    "def_refs": 0
@@ -23365,8 +23369,8 @@
    "kind": "regulation",
    "sections": 2,
    "subdivisions": 0,
-   "internal_refs": 1,
-   "external_refs": 0,
+   "internal_refs": 0,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -23398,8 +23402,8 @@
    "kind": "regulation",
    "sections": 2,
    "subdivisions": 11,
-   "internal_refs": 2,
-   "external_refs": 7,
+   "internal_refs": 1,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -23431,7 +23435,7 @@
    "kind": "regulation",
    "sections": 29,
    "subdivisions": 113,
-   "internal_refs": 40,
+   "internal_refs": 32,
    "external_refs": 7,
    "def_refs": 0
   },
@@ -23442,7 +23446,7 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 58,
-   "internal_refs": 10,
+   "internal_refs": 9,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -23462,9 +23466,9 @@
    "title": "Matters Considered in Automobile Insurance Rates and Risk-Classification Systems Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 63,
-   "internal_refs": 18,
+   "sections": 9,
+   "subdivisions": 64,
+   "internal_refs": 15,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -23564,7 +23568,7 @@
    "sections": 14,
    "subdivisions": 78,
    "internal_refs": 5,
-   "external_refs": 25,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -23630,7 +23634,7 @@
    "sections": 16,
    "subdivisions": 70,
    "internal_refs": 6,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -23638,8 +23642,8 @@
    "title": "Involuntary Psychiatric Treatment Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
-   "subdivisions": 74,
+   "sections": 13,
+   "subdivisions": 78,
    "internal_refs": 7,
    "external_refs": 157,
    "def_refs": 0
@@ -23660,10 +23664,10 @@
    "title": "Juries Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 1,
+   "sections": 4,
    "subdivisions": 6,
    "internal_refs": 0,
-   "external_refs": 7,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -23671,10 +23675,10 @@
    "title": "Justices of the Peace Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 9,
-   "subdivisions": 49,
-   "internal_refs": 8,
-   "external_refs": 18,
+   "sections": 11,
+   "subdivisions": 50,
+   "internal_refs": 5,
+   "external_refs": 17,
    "def_refs": 0
   },
   {
@@ -23682,8 +23686,8 @@
    "title": "Trade Union Procedures Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 27,
-   "subdivisions": 140,
+   "sections": 41,
+   "subdivisions": 180,
    "internal_refs": 29,
    "external_refs": 51,
    "def_refs": 0
@@ -23693,10 +23697,10 @@
    "title": "General Labour Standards Code Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 26,
-   "subdivisions": 462,
-   "internal_refs": 30,
-   "external_refs": 123,
+   "sections": 33,
+   "subdivisions": 469,
+   "internal_refs": 29,
+   "external_refs": 116,
    "def_refs": 2
   },
   {
@@ -23706,7 +23710,7 @@
    "kind": "regulation",
    "sections": 11,
    "subdivisions": 20,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -23715,10 +23719,10 @@
    "title": "General",
    "source": "html",
    "kind": "regulation",
-   "sections": 13,
-   "subdivisions": 38,
+   "sections": 14,
+   "subdivisions": 39,
    "internal_refs": 10,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -23726,10 +23730,10 @@
    "title": "Construction and Property Maintenance",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 28,
+   "sections": 9,
+   "subdivisions": 30,
    "internal_refs": 6,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -23737,10 +23741,10 @@
    "title": "Logging and Forest Operations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
-   "subdivisions": 33,
+   "sections": 9,
+   "subdivisions": 34,
    "internal_refs": 3,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -23750,8 +23754,8 @@
    "kind": "regulation",
    "sections": 32,
    "subdivisions": 352,
-   "internal_refs": 84,
-   "external_refs": 75,
+   "internal_refs": 83,
+   "external_refs": 73,
    "def_refs": 1
   },
   {
@@ -23759,9 +23763,9 @@
    "title": "Land Registration General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 13,
+   "sections": 14,
    "subdivisions": 33,
-   "internal_refs": 6,
+   "internal_refs": 5,
    "external_refs": 20,
    "def_refs": 0
   },
@@ -23770,9 +23774,9 @@
    "title": "Land Surveyors Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 70,
+   "sections": 72,
    "subdivisions": 410,
-   "internal_refs": 65,
+   "internal_refs": 63,
    "external_refs": 16,
    "def_refs": 0
   },
@@ -23781,8 +23785,8 @@
    "title": "Land Titles Initiative Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 20,
-   "subdivisions": 38,
+   "sections": 21,
+   "subdivisions": 39,
    "internal_refs": 6,
    "external_refs": 14,
    "def_refs": 0
@@ -23814,8 +23818,8 @@
    "title": "Legal Aid General Regulations and Tariff of Fees",
    "source": "html",
    "kind": "regulation",
-   "sections": 44,
-   "subdivisions": 26,
+   "sections": 46,
+   "subdivisions": 27,
    "internal_refs": 4,
    "external_refs": 5,
    "def_refs": 0
@@ -23861,7 +23865,7 @@
    "sections": 31,
    "subdivisions": 118,
    "internal_refs": 19,
-   "external_refs": 14,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -23880,10 +23884,10 @@
    "title": "Liquor Licensing Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 103,
-   "subdivisions": 731,
-   "internal_refs": 107,
-   "external_refs": 51,
+   "sections": 133,
+   "subdivisions": 747,
+   "internal_refs": 108,
+   "external_refs": 49,
    "def_refs": 0
   },
   {
@@ -23893,8 +23897,8 @@
    "kind": "regulation",
    "sections": 6,
    "subdivisions": 7,
-   "internal_refs": 6,
-   "external_refs": 0,
+   "internal_refs": 5,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -23957,10 +23961,10 @@
    "title": "Maintenance Enforcement Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 4,
-   "subdivisions": 90,
+   "sections": 16,
+   "subdivisions": 94,
    "internal_refs": 4,
-   "external_refs": 45,
+   "external_refs": 44,
    "def_refs": 1
   },
   {
@@ -23982,7 +23986,7 @@
    "sections": 4,
    "subdivisions": 23,
    "internal_refs": 0,
-   "external_refs": 15,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -23990,8 +23994,8 @@
    "title": "Marine Renewable-energy General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 29,
-   "subdivisions": 176,
+   "sections": 33,
+   "subdivisions": 179,
    "internal_refs": 11,
    "external_refs": 27,
    "def_refs": 1
@@ -24067,10 +24071,10 @@
    "title": "Meat Inspection Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 137,
+   "sections": 139,
    "subdivisions": 490,
    "internal_refs": 29,
-   "external_refs": 9,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -24089,8 +24093,8 @@
    "title": "Medical Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 139,
-   "subdivisions": 992,
+   "sections": 149,
+   "subdivisions": 998,
    "internal_refs": 132,
    "external_refs": 33,
    "def_refs": 0
@@ -24100,9 +24104,9 @@
    "title": "Medical Imaging and Radiation Therapy Professionals Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 25,
-   "subdivisions": 224,
-   "internal_refs": 54,
+   "sections": 90,
+   "subdivisions": 596,
+   "internal_refs": 81,
    "external_refs": 18,
    "def_refs": 0
   },
@@ -24136,7 +24140,7 @@
    "sections": 12,
    "subdivisions": 39,
    "internal_refs": 3,
-   "external_refs": 31,
+   "external_refs": 29,
    "def_refs": 0
   },
   {
@@ -24168,8 +24172,8 @@
    "kind": "regulation",
    "sections": 93,
    "subdivisions": 779,
-   "internal_refs": 54,
-   "external_refs": 71,
+   "internal_refs": 55,
+   "external_refs": 67,
    "def_refs": 1
   },
   {
@@ -24224,7 +24228,7 @@
    "sections": 26,
    "subdivisions": 205,
    "internal_refs": 38,
-   "external_refs": 9,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -24246,7 +24250,7 @@
    "sections": 2,
    "subdivisions": 0,
    "internal_refs": 6,
-   "external_refs": 39,
+   "external_refs": 36,
    "def_refs": 0
   },
   {
@@ -24279,7 +24283,7 @@
    "sections": 8,
    "subdivisions": 49,
    "internal_refs": 8,
-   "external_refs": 14,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -24290,7 +24294,7 @@
    "sections": 3,
    "subdivisions": 13,
    "internal_refs": 0,
-   "external_refs": 7,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -24334,7 +24338,7 @@
    "sections": 27,
    "subdivisions": 85,
    "internal_refs": 4,
-   "external_refs": 11,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -24377,7 +24381,7 @@
    "kind": "regulation",
    "sections": 39,
    "subdivisions": 324,
-   "internal_refs": 50,
+   "internal_refs": 49,
    "external_refs": 6,
    "def_refs": 0
   },
@@ -24386,10 +24390,10 @@
    "title": "Board Public Passenger Motor Carrier Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 78,
-   "subdivisions": 651,
+   "sections": 87,
+   "subdivisions": 658,
    "internal_refs": 50,
-   "external_refs": 60,
+   "external_refs": 57,
    "def_refs": 0
   },
   {
@@ -24399,7 +24403,7 @@
    "kind": "regulation",
    "sections": 36,
    "subdivisions": 283,
-   "internal_refs": 53,
+   "internal_refs": 52,
    "external_refs": 6,
    "def_refs": 0
   },
@@ -24408,10 +24412,10 @@
    "title": "Governor in Council Public Passenger Motor Carrier Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 28,
-   "subdivisions": 96,
-   "internal_refs": 25,
-   "external_refs": 16,
+   "sections": 31,
+   "subdivisions": 98,
+   "internal_refs": 20,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -24441,8 +24445,8 @@
    "title": "Code of Conduct for Municipal Elected Officials Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 38,
-   "subdivisions": 167,
+   "sections": 39,
+   "subdivisions": 168,
    "internal_refs": 4,
    "external_refs": 18,
    "def_refs": 0
@@ -24452,8 +24456,8 @@
    "title": "Code of Conduct for Village Elected Officials Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 38,
-   "subdivisions": 158,
+   "sections": 39,
+   "subdivisions": 159,
    "internal_refs": 4,
    "external_refs": 17,
    "def_refs": 0
@@ -24465,8 +24469,8 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 15,
-   "internal_refs": 2,
-   "external_refs": 5,
+   "internal_refs": 1,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -24498,8 +24502,8 @@
    "kind": "regulation",
    "sections": 16,
    "subdivisions": 304,
-   "internal_refs": 52,
-   "external_refs": 45,
+   "internal_refs": 48,
+   "external_refs": 49,
    "def_refs": 0
   },
   {
@@ -24518,8 +24522,8 @@
    "title": "Planning Commission Orders",
    "source": "html",
    "kind": "regulation",
-   "sections": 10,
-   "subdivisions": 16,
+   "sections": 11,
+   "subdivisions": 17,
    "internal_refs": 1,
    "external_refs": 4,
    "def_refs": 0
@@ -24529,9 +24533,9 @@
    "title": "Provincial Subdivision Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 85,
+   "sections": 89,
    "subdivisions": 327,
-   "internal_refs": 45,
+   "internal_refs": 44,
    "external_refs": 32,
    "def_refs": 1
   },
@@ -24587,7 +24591,7 @@
    "sections": 37,
    "subdivisions": 208,
    "internal_refs": 38,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -24606,9 +24610,9 @@
    "title": "Chicken Farmers of Nova Scotia Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 87,
-   "subdivisions": 516,
-   "internal_refs": 201,
+   "sections": 108,
+   "subdivisions": 537,
+   "internal_refs": 202,
    "external_refs": 11,
    "def_refs": 0
   },
@@ -24619,7 +24623,7 @@
    "kind": "regulation",
    "sections": 15,
    "subdivisions": 69,
-   "internal_refs": 14,
+   "internal_refs": 10,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -24697,7 +24701,7 @@
    "sections": 60,
    "subdivisions": 395,
    "internal_refs": 56,
-   "external_refs": 25,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -24716,10 +24720,10 @@
    "title": "Egg Farmers of Nova Scotia Marketing Plan",
    "source": "html",
    "kind": "regulation",
-   "sections": 36,
-   "subdivisions": 172,
+   "sections": 37,
+   "subdivisions": 173,
    "internal_refs": 20,
-   "external_refs": 15,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -24804,8 +24808,8 @@
    "title": "Pork Marketing Plan",
    "source": "html",
    "kind": "regulation",
-   "sections": 25,
-   "subdivisions": 131,
+   "sections": 33,
+   "subdivisions": 134,
    "internal_refs": 11,
    "external_refs": 4,
    "def_refs": 0
@@ -24828,7 +24832,7 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 9,
-   "internal_refs": 6,
+   "internal_refs": 3,
    "external_refs": 1,
    "def_refs": 0
   },
@@ -24839,7 +24843,7 @@
    "kind": "regulation",
    "sections": 14,
    "subdivisions": 12,
-   "internal_refs": 5,
+   "internal_refs": 4,
    "external_refs": 1,
    "def_refs": 0
   },
@@ -24850,7 +24854,7 @@
    "kind": "regulation",
    "sections": 22,
    "subdivisions": 82,
-   "internal_refs": 22,
+   "internal_refs": 19,
    "external_refs": 1,
    "def_refs": 0
   },
@@ -24883,8 +24887,8 @@
    "kind": "regulation",
    "sections": 16,
    "subdivisions": 79,
-   "internal_refs": 4,
-   "external_refs": 24,
+   "internal_refs": 3,
+   "external_refs": 23,
    "def_refs": 1
   },
   {
@@ -24917,7 +24921,7 @@
    "sections": 19,
    "subdivisions": 80,
    "internal_refs": 6,
-   "external_refs": 11,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -24925,7 +24929,7 @@
    "title": "North Queens Nursing Home By-laws",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
+   "sections": 36,
    "subdivisions": 0,
    "internal_refs": 0,
    "external_refs": 1,
@@ -24958,8 +24962,8 @@
    "title": "Occupational Safety General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 200,
-   "subdivisions": 1126,
+   "sections": 204,
+   "subdivisions": 1127,
    "internal_refs": 150,
    "external_refs": 38,
    "def_refs": 0
@@ -24971,7 +24975,7 @@
    "kind": "regulation",
    "sections": 554,
    "subdivisions": 3611,
-   "internal_refs": 498,
+   "internal_refs": 497,
    "external_refs": 35,
    "def_refs": 1
   },
@@ -24991,10 +24995,10 @@
    "title": "Workplace Health and Safety Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 28,
-   "subdivisions": 875,
-   "internal_refs": 131,
-   "external_refs": 59,
+   "sections": 152,
+   "subdivisions": 950,
+   "internal_refs": 129,
+   "external_refs": 55,
    "def_refs": 0
   },
   {
@@ -25016,7 +25020,7 @@
    "sections": 9,
    "subdivisions": 15,
    "internal_refs": 3,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -25035,10 +25039,10 @@
    "title": "Off-highway Vehicles Designated Trails and Trail Permits Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 17,
-   "subdivisions": 30,
-   "internal_refs": 1,
-   "external_refs": 13,
+   "sections": 19,
+   "subdivisions": 31,
+   "internal_refs": 2,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -25057,7 +25061,7 @@
    "title": "Off-highway Vehicles General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
+   "sections": 19,
    "subdivisions": 68,
    "internal_refs": 10,
    "external_refs": 14,
@@ -25068,9 +25072,9 @@
    "title": "Off-highway Vehicles Safety and Training Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 12,
-   "subdivisions": 95,
-   "internal_refs": 18,
+   "sections": 13,
+   "subdivisions": 96,
+   "internal_refs": 17,
    "external_refs": 21,
    "def_refs": 0
   },
@@ -25101,10 +25105,10 @@
    "title": "Offshore Petroleum Royalty Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 56,
-   "subdivisions": 530,
-   "internal_refs": 216,
-   "external_refs": 18,
+   "sections": 73,
+   "subdivisions": 751,
+   "internal_refs": 244,
+   "external_refs": 13,
    "def_refs": 5
   },
   {
@@ -25145,10 +25149,10 @@
    "title": "Optometry Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 33,
-   "subdivisions": 322,
+   "sections": 60,
+   "subdivisions": 337,
    "internal_refs": 43,
-   "external_refs": 10,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -25191,8 +25195,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 18,
-   "internal_refs": 13,
-   "external_refs": 25,
+   "internal_refs": 6,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -25203,7 +25207,7 @@
    "sections": 31,
    "subdivisions": 147,
    "internal_refs": 49,
-   "external_refs": 21,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -25214,7 +25218,7 @@
    "sections": 3,
    "subdivisions": 0,
    "internal_refs": 1,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -25268,7 +25272,7 @@
    "kind": "regulation",
    "sections": 7,
    "subdivisions": 10,
-   "internal_refs": 3,
+   "internal_refs": 0,
    "external_refs": 8,
    "def_refs": 0
   },
@@ -25299,10 +25303,10 @@
    "title": "Pension Benefits Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 334,
-   "subdivisions": 2552,
-   "internal_refs": 661,
-   "external_refs": 534,
+   "sections": 366,
+   "subdivisions": 2569,
+   "internal_refs": 652,
+   "external_refs": 509,
    "def_refs": 5
   },
   {
@@ -25310,8 +25314,8 @@
    "title": "Personal Directives Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 6,
-   "subdivisions": 29,
+   "sections": 10,
+   "subdivisions": 30,
    "internal_refs": 3,
    "external_refs": 25,
    "def_refs": 0
@@ -25324,7 +25328,7 @@
    "sections": 11,
    "subdivisions": 50,
    "internal_refs": 7,
-   "external_refs": 17,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -25332,7 +25336,7 @@
    "title": "Personal Health Information Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 17,
+   "sections": 19,
    "subdivisions": 105,
    "internal_refs": 8,
    "external_refs": 25,
@@ -25356,8 +25360,8 @@
    "kind": "regulation",
    "sections": 86,
    "subdivisions": 394,
-   "internal_refs": 123,
-   "external_refs": 69,
+   "internal_refs": 122,
+   "external_refs": 67,
    "def_refs": 0
   },
   {
@@ -25365,10 +25369,10 @@
    "title": "Petroleum Products Pricing Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 32,
-   "subdivisions": 244,
+   "sections": 38,
+   "subdivisions": 251,
    "internal_refs": 50,
-   "external_refs": 42,
+   "external_refs": 31,
    "def_refs": 0
   },
   {
@@ -25390,7 +25394,7 @@
    "sections": 43,
    "subdivisions": 263,
    "internal_refs": 31,
-   "external_refs": 18,
+   "external_refs": 16,
    "def_refs": 0
   },
   {
@@ -25398,10 +25402,10 @@
    "title": "Petroleum Resources Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 104,
-   "subdivisions": 354,
+   "sections": 107,
+   "subdivisions": 355,
    "internal_refs": 51,
-   "external_refs": 48,
+   "external_refs": 42,
    "def_refs": 0
   },
   {
@@ -25453,8 +25457,8 @@
    "title": "Pipeline Regulations (Nova Scotia)",
    "source": "html",
    "kind": "regulation",
-   "sections": 60,
-   "subdivisions": 374,
+   "sections": 61,
+   "subdivisions": 375,
    "internal_refs": 61,
    "external_refs": 9,
    "def_refs": 0
@@ -25464,10 +25468,10 @@
    "title": "Police Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 84,
+   "sections": 85,
    "subdivisions": 411,
    "internal_refs": 50,
-   "external_refs": 56,
+   "external_refs": 51,
    "def_refs": 0
   },
   {
@@ -25475,8 +25479,8 @@
    "title": "Serious Incident Response Team Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 12,
-   "subdivisions": 79,
+   "sections": 14,
+   "subdivisions": 80,
    "internal_refs": 23,
    "external_refs": 14,
    "def_refs": 1
@@ -25497,9 +25501,9 @@
    "title": "Appointment of Provincial Civil Constables Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 9,
-   "internal_refs": 5,
+   "sections": 8,
+   "subdivisions": 10,
+   "internal_refs": 4,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -25510,8 +25514,8 @@
    "kind": "regulation",
    "sections": 19,
    "subdivisions": 94,
-   "internal_refs": 48,
-   "external_refs": 49,
+   "internal_refs": 44,
+   "external_refs": 41,
    "def_refs": 1
   },
   {
@@ -25576,7 +25580,7 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 15,
-   "internal_refs": 7,
+   "internal_refs": 5,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -25621,7 +25625,7 @@
    "sections": 16,
    "subdivisions": 25,
    "internal_refs": 8,
-   "external_refs": 6,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -25629,8 +25633,8 @@
    "title": "Private Career Colleges Operational Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 92,
-   "subdivisions": 623,
+   "sections": 94,
+   "subdivisions": 625,
    "internal_refs": 97,
    "external_refs": 35,
    "def_refs": 0
@@ -25643,7 +25647,7 @@
    "sections": 21,
    "subdivisions": 122,
    "internal_refs": 10,
-   "external_refs": 9,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -25665,7 +25669,7 @@
    "sections": 21,
    "subdivisions": 180,
    "internal_refs": 24,
-   "external_refs": 41,
+   "external_refs": 39,
    "def_refs": 0
   },
   {
@@ -25673,8 +25677,8 @@
    "title": "Probate Court Practice, Procedure and Forms Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 90,
-   "subdivisions": 486,
+   "sections": 91,
+   "subdivisions": 487,
    "internal_refs": 81,
    "external_refs": 141,
    "def_refs": 0
@@ -25728,10 +25732,10 @@
    "title": "Provincial Parks Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 40,
-   "subdivisions": 196,
-   "internal_refs": 34,
-   "external_refs": 15,
+   "sections": 41,
+   "subdivisions": 197,
+   "internal_refs": 35,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -25761,9 +25765,9 @@
    "title": "Advertising Signs Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 15,
+   "sections": 16,
    "subdivisions": 64,
-   "internal_refs": 8,
+   "internal_refs": 7,
    "external_refs": 6,
    "def_refs": 0
   },
@@ -25794,7 +25798,7 @@
    "title": "Spring Weight Restriction Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
+   "sections": 8,
    "subdivisions": 38,
    "internal_refs": 4,
    "external_refs": 9,
@@ -25816,8 +25820,8 @@
    "title": "Public School Administrators Employment Relations Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 27,
-   "subdivisions": 65,
+   "sections": 28,
+   "subdivisions": 66,
    "internal_refs": 11,
    "external_refs": 24,
    "def_refs": 0
@@ -25926,10 +25930,10 @@
    "title": "Early Retirement Incentive Program (1994-98) Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 20,
-   "subdivisions": 22,
-   "internal_refs": 28,
-   "external_refs": 11,
+   "sections": 25,
+   "subdivisions": 25,
+   "internal_refs": 23,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -25937,8 +25941,8 @@
    "title": "Personal Services Contract Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
-   "subdivisions": 30,
+   "sections": 9,
+   "subdivisions": 39,
    "internal_refs": 5,
    "external_refs": 13,
    "def_refs": 0
@@ -25951,7 +25955,7 @@
    "sections": 9,
    "subdivisions": 39,
    "internal_refs": 22,
-   "external_refs": 30,
+   "external_refs": 29,
    "def_refs": 0
   },
   {
@@ -26127,7 +26131,7 @@
    "sections": 18,
    "subdivisions": 66,
    "internal_refs": 11,
-   "external_refs": 5,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -26157,8 +26161,8 @@
    "title": "Civil Procedure Rules, Rule 81: Reciprocal Enforcement",
    "source": "html",
    "kind": "regulation",
-   "sections": 1,
-   "subdivisions": 15,
+   "sections": 5,
+   "subdivisions": 17,
    "internal_refs": 0,
    "external_refs": 7,
    "def_refs": 0
@@ -26182,7 +26186,7 @@
    "sections": 4,
    "subdivisions": 9,
    "internal_refs": 1,
-   "external_refs": 30,
+   "external_refs": 29,
    "def_refs": 0
   },
   {
@@ -26215,7 +26219,7 @@
    "sections": 29,
    "subdivisions": 210,
    "internal_refs": 23,
-   "external_refs": 28,
+   "external_refs": 27,
    "def_refs": 0
   },
   {
@@ -26226,7 +26230,7 @@
    "sections": 34,
    "subdivisions": 187,
    "internal_refs": 20,
-   "external_refs": 35,
+   "external_refs": 34,
    "def_refs": 0
   },
   {
@@ -26237,7 +26241,7 @@
    "sections": 28,
    "subdivisions": 166,
    "internal_refs": 17,
-   "external_refs": 27,
+   "external_refs": 26,
    "def_refs": 0
   },
   {
@@ -26248,7 +26252,7 @@
    "sections": 20,
    "subdivisions": 123,
    "internal_refs": 10,
-   "external_refs": 23,
+   "external_refs": 22,
    "def_refs": 0
   },
   {
@@ -26281,7 +26285,7 @@
    "sections": 29,
    "subdivisions": 178,
    "internal_refs": 17,
-   "external_refs": 31,
+   "external_refs": 30,
    "def_refs": 0
   },
   {
@@ -26302,7 +26306,7 @@
    "kind": "regulation",
    "sections": 25,
    "subdivisions": 128,
-   "internal_refs": 3,
+   "internal_refs": 2,
    "external_refs": 19,
    "def_refs": 0
   },
@@ -26314,7 +26318,7 @@
    "sections": 24,
    "subdivisions": 138,
    "internal_refs": 10,
-   "external_refs": 21,
+   "external_refs": 20,
    "def_refs": 0
   },
   {
@@ -26325,7 +26329,7 @@
    "sections": 43,
    "subdivisions": 280,
    "internal_refs": 22,
-   "external_refs": 25,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -26369,7 +26373,7 @@
    "sections": 21,
    "subdivisions": 113,
    "internal_refs": 11,
-   "external_refs": 24,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -26388,9 +26392,9 @@
    "title": "Regulated Health Professions Network Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 5,
+   "sections": 6,
    "subdivisions": 33,
-   "internal_refs": 6,
+   "internal_refs": 5,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -26402,7 +26406,7 @@
    "sections": 8,
    "subdivisions": 15,
    "internal_refs": 1,
-   "external_refs": 5,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -26432,10 +26436,10 @@
    "title": "Residential Tenancies Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 33,
-   "subdivisions": 133,
-   "internal_refs": 22,
-   "external_refs": 34,
+   "sections": 42,
+   "subdivisions": 212,
+   "internal_refs": 43,
+   "external_refs": 33,
    "def_refs": 0
   },
   {
@@ -26487,10 +26491,10 @@
    "title": "Revenue Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 30,
-   "subdivisions": 369,
-   "internal_refs": 62,
-   "external_refs": 138,
+   "sections": 113,
+   "subdivisions": 1090,
+   "internal_refs": 132,
+   "external_refs": 115,
    "def_refs": 0
   },
   {
@@ -26511,8 +26515,8 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 5,
-   "internal_refs": 1,
-   "external_refs": 14,
+   "internal_refs": 0,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -26523,7 +26527,7 @@
    "sections": 10,
    "subdivisions": 12,
    "internal_refs": 4,
-   "external_refs": 9,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -26553,9 +26557,9 @@
    "title": "Safer Communities and Neighbourhoods Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 12,
+   "sections": 13,
    "subdivisions": 54,
-   "internal_refs": 24,
+   "internal_refs": 19,
    "external_refs": 32,
    "def_refs": 0
   },
@@ -26586,10 +26590,10 @@
    "title": "Sales Tax Act Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 13,
-   "internal_refs": 30,
-   "external_refs": 16,
+   "sections": 41,
+   "subdivisions": 379,
+   "internal_refs": 77,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -26652,10 +26656,10 @@
    "title": "Small Claims Court Forms and Procedures Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 25,
-   "subdivisions": 60,
+   "sections": 26,
+   "subdivisions": 61,
    "internal_refs": 8,
-   "external_refs": 11,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -26665,8 +26669,8 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 12,
-   "internal_refs": 8,
-   "external_refs": 10,
+   "internal_refs": 5,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -26676,7 +26680,7 @@
    "kind": "regulation",
    "sections": 14,
    "subdivisions": 34,
-   "internal_refs": 6,
+   "internal_refs": 5,
    "external_refs": 2,
    "def_refs": 0
   },
@@ -26685,9 +26689,9 @@
    "title": "Smoke-free Places Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 63,
-   "internal_refs": 10,
+   "sections": 8,
+   "subdivisions": 64,
+   "internal_refs": 7,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -26707,8 +26711,8 @@
    "title": "Municipal Assistance Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 10,
-   "subdivisions": 122,
+   "sections": 11,
+   "subdivisions": 123,
    "internal_refs": 12,
    "external_refs": 15,
    "def_refs": 0
@@ -26786,7 +26790,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 0,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -26806,8 +26810,8 @@
    "title": "Summary Offence Tickets Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 18,
-   "subdivisions": 74,
+   "sections": 25,
+   "subdivisions": 80,
    "internal_refs": 23,
    "external_refs": 25,
    "def_refs": 0
@@ -26820,7 +26824,7 @@
    "sections": 4,
    "subdivisions": 4,
    "internal_refs": 0,
-   "external_refs": 2,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -26850,10 +26854,10 @@
    "title": "Nova Scotia Teachers' Early Retirement Program (1994-98) Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 14,
-   "subdivisions": 28,
+   "sections": 24,
+   "subdivisions": 30,
    "internal_refs": 23,
-   "external_refs": 15,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -26861,10 +26865,10 @@
    "title": "Teachers' Pension Plan Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 46,
-   "subdivisions": 501,
+   "sections": 50,
+   "subdivisions": 505,
    "internal_refs": 187,
-   "external_refs": 53,
+   "external_refs": 26,
    "def_refs": 0
   },
   {
@@ -26886,7 +26890,7 @@
    "sections": 79,
    "subdivisions": 406,
    "internal_refs": 46,
-   "external_refs": 31,
+   "external_refs": 30,
    "def_refs": 0
   },
   {
@@ -26897,7 +26901,7 @@
    "sections": 49,
    "subdivisions": 261,
    "internal_refs": 36,
-   "external_refs": 28,
+   "external_refs": 27,
    "def_refs": 0
   },
   {
@@ -26905,8 +26909,8 @@
    "title": "Fuel Safety Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 100,
-   "subdivisions": 458,
+   "sections": 101,
+   "subdivisions": 459,
    "internal_refs": 68,
    "external_refs": 57,
    "def_refs": 1
@@ -26919,7 +26923,7 @@
    "sections": 74,
    "subdivisions": 594,
    "internal_refs": 87,
-   "external_refs": 24,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -26960,7 +26964,7 @@
    "title": "Theatres and Amusements Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 34,
+   "sections": 35,
    "subdivisions": 89,
    "internal_refs": 9,
    "external_refs": 19,
@@ -26971,10 +26975,10 @@
    "title": "Tobacco Access Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 10,
-   "subdivisions": 119,
+   "sections": 16,
+   "subdivisions": 123,
    "internal_refs": 4,
-   "external_refs": 18,
+   "external_refs": 17,
    "def_refs": 0
   },
   {
@@ -26985,7 +26989,7 @@
    "sections": 1,
    "subdivisions": 6,
    "internal_refs": 0,
-   "external_refs": 3,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -27007,7 +27011,7 @@
    "sections": 3,
    "subdivisions": 4,
    "internal_refs": 0,
-   "external_refs": 12,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -27028,7 +27032,7 @@
    "kind": "regulation",
    "sections": 31,
    "subdivisions": 202,
-   "internal_refs": 30,
+   "internal_refs": 28,
    "external_refs": 5,
    "def_refs": 0
   },
@@ -27061,8 +27065,8 @@
    "kind": "regulation",
    "sections": 25,
    "subdivisions": 158,
-   "internal_refs": 28,
-   "external_refs": 4,
+   "internal_refs": 26,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -27083,7 +27087,7 @@
    "kind": "regulation",
    "sections": 45,
    "subdivisions": 651,
-   "internal_refs": 17,
+   "internal_refs": 15,
    "external_refs": 8,
    "def_refs": 0
   },
@@ -27095,7 +27099,7 @@
    "sections": 36,
    "subdivisions": 217,
    "internal_refs": 19,
-   "external_refs": 19,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -27127,7 +27131,7 @@
    "kind": "regulation",
    "sections": 126,
    "subdivisions": 868,
-   "internal_refs": 41,
+   "internal_refs": 40,
    "external_refs": 31,
    "def_refs": 0
   },
@@ -27161,7 +27165,7 @@
    "sections": 17,
    "subdivisions": 126,
    "internal_refs": 4,
-   "external_refs": 31,
+   "external_refs": 30,
    "def_refs": 0
   },
   {
@@ -27193,8 +27197,8 @@
    "kind": "regulation",
    "sections": 16,
    "subdivisions": 70,
-   "internal_refs": 6,
-   "external_refs": 0,
+   "internal_refs": 5,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -27237,8 +27241,8 @@
    "kind": "regulation",
    "sections": 17,
    "subdivisions": 236,
-   "internal_refs": 2,
-   "external_refs": 10,
+   "internal_refs": 1,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -27259,7 +27263,7 @@
    "kind": "regulation",
    "sections": 155,
    "subdivisions": 1071,
-   "internal_refs": 51,
+   "internal_refs": 50,
    "external_refs": 21,
    "def_refs": 0
   },
@@ -27270,8 +27274,8 @@
    "kind": "regulation",
    "sections": 117,
    "subdivisions": 933,
-   "internal_refs": 79,
-   "external_refs": 32,
+   "internal_refs": 76,
+   "external_refs": 35,
    "def_refs": 0
   },
   {
@@ -27334,9 +27338,9 @@
    "title": "Veterinary Medical Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 79,
-   "subdivisions": 355,
-   "internal_refs": 52,
+   "sections": 82,
+   "subdivisions": 358,
+   "internal_refs": 45,
    "external_refs": 17,
    "def_refs": 0
   },
@@ -27356,7 +27360,7 @@
    "title": "Criminal Injuries Counselling Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
+   "sections": 13,
    "subdivisions": 24,
    "internal_refs": 12,
    "external_refs": 12,
@@ -27468,7 +27472,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 6,
-   "internal_refs": 3,
+   "internal_refs": 2,
    "external_refs": 12,
    "def_refs": 0
   },
@@ -27491,7 +27495,7 @@
    "sections": 1,
    "subdivisions": 4,
    "internal_refs": 0,
-   "external_refs": 25,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -27499,8 +27503,8 @@
    "title": "Bear Harvesting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 14,
-   "subdivisions": 60,
+   "sections": 17,
+   "subdivisions": 61,
    "internal_refs": 4,
    "external_refs": 12,
    "def_refs": 0
@@ -27513,7 +27517,7 @@
    "sections": 32,
    "subdivisions": 162,
    "internal_refs": 7,
-   "external_refs": 6,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -27521,9 +27525,9 @@
    "title": "Deer Hunting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 35,
+   "sections": 36,
    "subdivisions": 176,
-   "internal_refs": 47,
+   "internal_refs": 45,
    "external_refs": 16,
    "def_refs": 0
   },
@@ -27532,10 +27536,10 @@
    "title": "Dog Hunting and Training Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 5,
-   "subdivisions": 36,
-   "internal_refs": 13,
-   "external_refs": 12,
+   "sections": 11,
+   "subdivisions": 39,
+   "internal_refs": 8,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -27576,10 +27580,10 @@
    "title": "Fur Harvesting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 4,
-   "subdivisions": 174,
-   "internal_refs": 9,
-   "external_refs": 10,
+   "sections": 15,
+   "subdivisions": 180,
+   "internal_refs": 10,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -27590,7 +27594,7 @@
    "sections": 29,
    "subdivisions": 112,
    "internal_refs": 4,
-   "external_refs": 7,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -27598,10 +27602,10 @@
    "title": "General Wildlife Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 50,
-   "subdivisions": 213,
+   "sections": 28,
+   "subdivisions": 220,
    "internal_refs": 18,
-   "external_refs": 39,
+   "external_refs": 37,
    "def_refs": 0
   },
   {
@@ -27620,10 +27624,10 @@
    "title": "Hunter Education, Safety, and Training Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 2,
-   "subdivisions": 65,
-   "internal_refs": 11,
-   "external_refs": 22,
+   "sections": 13,
+   "subdivisions": 70,
+   "internal_refs": 22,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -27642,8 +27646,8 @@
    "title": "Moose Hunting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 13,
-   "subdivisions": 86,
+   "sections": 16,
+   "subdivisions": 87,
    "internal_refs": 11,
    "external_refs": 12,
    "def_refs": 0
@@ -27664,10 +27668,10 @@
    "title": "Small Game Hunting Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 7,
-   "subdivisions": 50,
+   "sections": 14,
+   "subdivisions": 52,
    "internal_refs": 23,
-   "external_refs": 16,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -27689,7 +27693,7 @@
    "sections": 4,
    "subdivisions": 15,
    "internal_refs": 1,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -27699,8 +27703,8 @@
    "kind": "regulation",
    "sections": 4,
    "subdivisions": 17,
-   "internal_refs": 5,
-   "external_refs": 6,
+   "internal_refs": 4,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -27873,8 +27877,8 @@
    "title": "Manganese Mines Wildlife Management Area: Designation and Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 8,
-   "subdivisions": 14,
+   "sections": 12,
+   "subdivisions": 16,
    "internal_refs": 0,
    "external_refs": 5,
    "def_refs": 0
@@ -27942,7 +27946,7 @@
    "sections": 4,
    "subdivisions": 18,
    "internal_refs": 4,
-   "external_refs": 6,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -27964,7 +27968,7 @@
    "sections": 3,
    "subdivisions": 2,
    "internal_refs": 1,
-   "external_refs": 4,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -28016,10 +28020,10 @@
    "title": "Workers' Compensation General Regulations",
    "source": "html",
    "kind": "regulation",
-   "sections": 29,
-   "subdivisions": 123,
-   "internal_refs": 20,
-   "external_refs": 48,
+   "sections": 44,
+   "subdivisions": 127,
+   "internal_refs": 23,
+   "external_refs": 39,
    "def_refs": 2
   },
   {
@@ -28029,7 +28033,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 12,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 11,
    "def_refs": 0
   }

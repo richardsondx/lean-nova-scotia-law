@@ -291,3 +291,123 @@ Before (f9023cd) and after, regulations:
 - Site composition of the 1,000 post-reclass direct and split
   faults, for the corrected cluster table above: body 598,
   part 181, front-matter 115, schedule 75, form 31.
+
+## Fix run 3 (Dec 15, 2026): verifier findings applied to regulations
+
+Fix B (High, F-4): the regulations parser's sequence guard
+tracked only the next expected INTEGER for each context, so it
+stalled permanently at the first irregularity and every later
+section in the instrument was lost, with its references
+attributed to the last recognised section or to frontmatter.
+The stall shapes the verifier named, all confirmed in the
+chunks: a missing or repealed number (Atlantic Provinces
+Special Education Authority Regulations: no section 20 in the
+source, so 21 onward all failed the guard); letter-suffixed
+sections (Medical Imaging: 25A to 25K after 25); decimal
+sections whose integer part is the Part number (Workplace
+Health and Safety: 2.2, 2.3, ... after 2.1, in every Part);
+and a table-of-contents Part heading poisoning the expected
+value for the real Part (Medical Imaging Part 2: the TOC-era
+sections 1 to 3 set the expectation to 4, so sections 26 to
+79 all failed). The guard now tracks the last accepted label
+key per context, labels ordered as (integer, suffix letters,
+decimal part), and accepts a later label at most one number
+past the last accepted integer, or the first label after a
+repealed-range note ending one earlier (Casino Regulations
+"143-247 [repealed]" then 248), or the first label under a
+fresh part, schedule or form heading, which clears the
+tracked key for its context. Two false-section shapes are
+also rejected: labels over 999 (street addresses), and
+candidates whose following text starts with a digit (table
+rows flattened into the paragraph flow). The rule is stated
+in MODEL.md.
+
+Per-instrument results for the verifier's named instruments:
+
+- Workplace Health and Safety Regulations: 28 -> 152
+  sections. Sections now parse in every Part that has content,
+  running to Part 31 (22 sections in Part 31). Parts 5 to 16,
+  18, 19, 20, 25, 26, 28 and 29 carry no sections because the
+  source prints them as placeholder headings ("This heading
+  is here as a placeholder only. There is no content for this
+  Part yet."); 19 placeholder headings were counted in the
+  page.
+- Medical Imaging and Radiation Therapy Professionals
+  Regulations: 25 -> 90 (source runs to section 79 plus the
+  25A to 25K block).
+- Atlantic Provinces Special Education Authority
+  Regulations: 20 -> 43 (source runs to section 43).
+- Offshore Petroleum Royalty Regulations: 56 -> 73 (source
+  runs to section 73; the verifier counted at least 74
+  distinct labels including a repealed line the model does
+  not count as a section).
+- Chicken Farmers of Nova Scotia Regulations: 87 -> 108
+  (the 9A to 9I block is now parsed; the verifier's floor
+  was 108).
+- Casino Regulations: 139 -> 156 (the 248 to 256 block after
+  the repealed range is now parsed).
+- Also named in the verifier's fault sample: Trade Union
+  Procedures Regulations 27 -> 41 (2A and 32 now parsed),
+  Kilometrage Rates Regulations 2 -> 11 (section 4 now
+  parsed), Bear Harvesting Regulations 14 -> 17 (8A now
+  parsed), Early Learning and Child Care Regulations
+  51 -> 69 (30B now parsed), House of Assembly Management
+  Commission Regulations 57 -> 65 (19A now parsed).
+
+Corpus-wide: 171 regulation instruments changed section
+count; the regulations section total rose 16,775 -> 18,326
+(+1,551). The largest gains after Workplace are the two IWK
+Health Centre bylaws instruments (+136 and +76, numbered
+bylaw articles stalled by the same guard), Correctional
+Services Regulations 32 -> 117, Revenue Act Regulations
+30 -> 113, Nova Scotia Health Authority Corporate Bylaws
+15 -> 60, and Pension Benefits Regulations 334 -> 366. One
+clear decline: General Wildlife Regulations 50 -> 28. Its
+old count included the Schedule A sunrise and sunset tables,
+printed as numbered text rows, as body sections; those rows
+are table content, not sections, and are now rejected, while
+the genuine letter-suffixed sections (2A, 3A to 3D, 5A, 5B,
+6A, 6B, 10A, 15A, 15B) are now parsed. Two listings dropped
+out of the parsed set entirely, because their only parsed
+"section" was a false one: the 1226 Cole Harbour Road order
+(a street address number in its own title, "1226") and the
+Queensport Beach designation (a stray number in an
+unnumbered designation order). Both are now recorded as
+no-numbered-sections exclusions, which matches their form;
+regulations exclusions rose 589 -> 591 and parsed
+instruments fell 894 -> 892.
+
+Regulations faults, before and after:
+
+- Internal faults, headline: 712 -> 123. The verifier's
+  fault sample found 0 of 25 sampled regulations headline
+  faults were real dangling references; most were sections
+  the parser had missed, and those sections now exist.
+  Cross-context faults 220 -> 221, non-regulation-instrument
+  faults 68 -> 6, range-end faults 61 -> 28 (regulations
+  rows). Enabling-act-target reclassifications fell
+  560 -> 313, because targets that used to miss the
+  regulation now resolve inside it.
+- External faults: 722 -> 781 (231 rows removed, 290 added;
+  the additions are names cited by sections parsed for the
+  first time in this run, concentrated in the bylaws and
+  standards instruments). Federal counted-not-checked:
+  555 -> 876 (Fixes A, C and D on the regulations side).
+- Internal references: 12,127 -> 12,066; external
+  references: 10,478 -> 10,081. Sites moved in bulk to the
+  newly parsed sections (1,565 internal references removed
+  and 1,504 added at changed sites), which is why no
+  single Fix D class-change number is claimed for
+  regulations in this run.
+
+Remaining regulations internal faults (123 direct), clustered:
+body sites 79, frontmatter 30, schedule sites 12, form sites
+2. By instrument: Nova Scotia Building Code Regulations 19
+(amendment instructions adding sections to the National
+Building Code), Fire Safety Regulations 13, Solid
+Waste-Resource Management Regulations 11, Nova Scotia Wine
+Standards Regulations 5, Governor in Council Motor Carrier
+Act Hours of Service Regulations 5, then a tail at 4 or
+fewer across about 40 instruments, including two listings
+whose inventory titles are PDF link texts ("Click here for
+a PDF of N.S. Reg. 328/2026" and 329/2026, 4 each).

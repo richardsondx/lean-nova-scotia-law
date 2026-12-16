@@ -30,8 +30,14 @@ DATA = os.path.join(ROOT, "src-data")
 
 def clean_text_regs(raw):
     raw = re.sub(r'<font[^>]*size="-2"[^>]*>.*?</font>', " ", raw, flags=re.S | re.I)
-    italics = [htmllib.unescape(re.sub(r"<[^>]+>", "", m)).strip()
-               for m in re.findall(r"<(?:em|i)>(.*?)</(?:em|i)>", raw, flags=re.S | re.I)]
+    # Fix run 3 (Fix C): "(Canada)" immediately after the italic span,
+    # outside the tags, belongs to the name, as in parse.py.
+    italics = []
+    for m in re.finditer(r"<(?:em|i)>(.*?)</(?:em|i)>(\s*\(Canada\))?", raw, flags=re.S | re.I):
+        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        if m.group(2):
+            nm = nm + " (Canada)"
+        italics.append(nm)
     text = htmllib.unescape(re.sub(r"<[^>]+>", " ", raw))
     text = text.replace("\u201c", '"').replace("\u201d", '"').replace("\u2019", "'")
     text = re.sub(r"\s+", " ", text).strip()
@@ -118,7 +124,33 @@ def parse_reg_html(entry, raw):
         table_ref_count += len(re.findall(rf"\b[Rr]egulations?\s+{LABEL}\b", tt))
     ctx = "body"
     sch_n = 0
-    expected = {}  # ctx -> next expected integer part
+    # Fix run 3 (Fix B): the old guard tracked only the next expected
+    # INTEGER, so it stalled permanently at the first gap, letter-
+    # suffixed section (25A after 25), decimal section (2.2 after 2.1,
+    # whose integer part is the Part number), or stale part context
+    # (a table-of-contents Part heading polluting the expected value
+    # for the real Part). The guard now tracks the last accepted
+    # label key per context and accepts any later label in label
+    # order, plus a restart at 1. Label keys are (integer, suffix
+    # letters, decimal part), so 9A < 9B < 10 and 2.1 < 2.2 < 3.1.
+    # A label whose integer part exceeds 999 is not a section start
+    # (street addresses such as "5151 George St." match the shape).
+    # Acceptance of a forward jump is bounded: at most one missing
+    # number (+2 in the integer part, which also covers letter
+    # suffixes and decimal increments at the same integer), or the
+    # first label after a repealed-range note that ends one earlier
+    # (Casino Regulations "143-247 [repealed]" then 248), or the
+    # first label under a fresh part/schedule/form heading (the
+    # heading clears the tracked key for its context). A candidate
+    # whose text after the label starts with a digit is a table row
+    # flattened into the chunk flow (benefit-schedule rows such as
+    # "510 50011 999"), never a section.
+    last_key = {}  # ctx -> label key of last accepted section
+    repealed_range_end = {}  # ctx -> integer part ending a repealed range
+
+    def label_key(label):
+        m = re.match(r"(\d+)([A-Z]*)(?:\.(\d+))?$", label)
+        return (int(m.group(1)), m.group(2), int(m.group(3) or 0))
     cur = None
     block_stats = {}
     enabling = entry.get("enabling_act") or ""
@@ -149,6 +181,9 @@ def parse_reg_html(entry, raw):
         def _emit(name):
             raw_refs.append((s, "external-name", name, None)); named_here.append(name)
         text = mask_other_instruments(text, _emit, mask_state)  # Fix 3: mask before ranges
+        # Fix run 3 (Fix D): chapter spans stripped before the range
+        # rule, as in the statutes parser.
+        text = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Rr]egulations?)\s+{LABEL}(?:\s+to\s+{LABEL})?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", text)
         def rng(m):
             raw_refs.append((s, "internal", m.group(1), None))
             raw_refs.append((s, "internal", m.group(2), "range-end"))
@@ -231,28 +266,38 @@ def parse_reg_html(entry, raw):
         fm = re.match(r"^(?:FORM|Form)\s+([0-9]+[A-Za-z]?|[A-Z])\b\s*[-:.]?\s*(.*)$", text)
         if pm and len(text) <= 80 and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text) and len(text.split()) <= 12:
             ctx = "part" + pm.group(1); cur = None
+            last_key.pop(ctx, None)  # Fix B: fresh heading, fresh sequence
             block_stats["part_headings"] = block_stats.get("part_headings", 0) + 1
             continue
         if sm and len(text) <= 80 and (sm.group(1) or text.isupper()) and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text):
             sch_n += 1
             ctx = "sch" + (sm.group(1) if sm.group(1) else str(sch_n)); cur = None
+            last_key.pop(ctx, None)
             block_stats["schedule_headings"] = block_stats.get("schedule_headings", 0) + 1
             continue
         if fm and len(text) <= 80 and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text):
             ctx = "form" + fm.group(1); cur = None
+            last_key.pop(ctx, None)
             block_stats["form_headings"] = block_stats.get("form_headings", 0) + 1
             continue
+        rm = re.match(rf"^({LABEL})\s*(?:[-–]|\bto\b)\s*({LABEL})\s*\[?\s*repealed\b", text, flags=re.I)
+        if rm:
+            repealed_range_end[ctx] = int(re.match(r"\d+", rm.group(2)).group(0))
         sec_m = SEC_START.match(text) if not ch["in_ul"] else None
         if sec_m:
             label = sec_m.group(1)
             intpart = int(re.match(r"\d+", label).group(0))
-            exp = expected.get(ctx)
-            if exp is None or intpart == exp or intpart == 1:
+            key = label_key(label)
+            last = last_key.get(ctx)
+            jump_ok = last is None or intpart == 1 or (
+                key > last and (intpart - last[0] <= 2
+                                 or intpart == repealed_range_end.get(ctx, -1) + 1))
+            if intpart <= 999 and jump_ok and not sec_m.group(3)[:1].isdigit():
                 rest = sec_m.group(3)
                 if re.search(r"\brepealed\b", rest, flags=re.I) and len(rest) < 220 and not sec_m.group(2):
                     block_stats["repealed_sections_skipped"] = block_stats.get("repealed_sections_skipped", 0) + 1
                     cur = None
-                    expected[ctx] = intpart + 1
+                    last_key[ctx] = key
                     continue
                 # table-of-contents artefact: an earlier section with
                 # this identity, no subdivisions and almost no text is
@@ -264,7 +309,7 @@ def parse_reg_html(entry, raw):
                         break
                 cur = {"ctx": ctx, "label": label, "subs": [], "_chars": len(text)}
                 sections.append(cur)
-                expected[ctx] = intpart + 1
+                last_key[ctx] = key
                 if sec_m.group(2):
                     cur["subs"].append(f"ss:({sec_m.group(2)})")
                 add_refs(text, ch["italics"])
@@ -320,7 +365,9 @@ def parse_reg_html(entry, raw):
             "raw_refs": new_refs, "table_ref_count": table_ref_count,
             "block_stats": block_stats, "source": "html"}
 
-EXT_SUFFIX = re.compile(r"(Act|Code|Charter|Constitution|Rules|Convention|Regulations|Regulation|By-laws)$")
+# Fix run 3 (Fix C): a trailing "(Canada)" is part of the name, so
+# the suffix test allows it after the name word.
+EXT_SUFFIX = re.compile(r"(Act|Code|Charter|Constitution|Rules|Convention|Regulations|Regulation|By-laws)(?:\s*\(Canada\))?$")
 
 def main():
     inv = json.load(open(os.path.join(DATA, "regs-inventory.json")))["entries"]
@@ -462,7 +509,7 @@ def main():
             elif kind in ("external", "external-name"):
                 name = re.sub(r"\s+", " ", target).strip().strip(",;.")
                 name = re.sub(r"^the\s+", "", name, flags=re.I)
-                if not EXT_SUFFIX.search(name):
+                if not EXT_SUFFIX.search(name) and not name.lower().startswith("federal "):
                     continue
                 if len(name.split()) < 2:
                     continue
@@ -470,9 +517,9 @@ def main():
                 kept, garble = expand_external_name(name)
                 stats["garble_filtered"] = stats.get("garble_filtered", 0) + garble
                 for name in kept:
-                    if not EXT_SUFFIX.search(name):
+                    if not EXT_SUFFIX.search(name) and not name.lower().startswith("federal "):
                         continue
-                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
+                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or name.lower().startswith("federal ") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
                         stats["federal_refs"] += 1
                         continue
                     if name in RULES_NAMES:

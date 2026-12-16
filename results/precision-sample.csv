@@ -1,0 +1,121 @@
+sample_no,corpus,category,instrument,chapter,site,target,pos,verdict,note
+1,statutes,internal_resolved,Mineral Resources Act,"2016, c. 3",body:127,127,128,correct,Bare subsection (1)/(2) references in s.127 are self-references to s.127.
+2,statutes,internal_resolved,Compensation for Victims of Crime Act,"R.S., c. 83",body:12,10,9,correct,
+3,statutes,internal_resolved,Revenue Act,"1995, c. 17",body:25,25,27,correct,"s.25(2) ""exemptions referred to in subsection (1)"": bare subsection = self-reference."
+4,statutes,internal_resolved,Income Tax Act,"R.S., c. 217",body:42,42,63,correct,
+5,statutes,internal_resolved,Securities Act,"R.S., c. 418",body:146M,146N,172,correct,"Range ""Sections 146A to 146N"" in s.146M: range end 146N recorded, resolved."
+6,statutes,internal_resolved,Smoke-free Places Act,"2002, c. 12",body:11,11,10,correct,
+7,statutes,internal_resolved,Limitation of Actions Act,"2014, c. 35",body:16,8,7,correct,
+8,statutes,internal_resolved,Sydney Steel Corporation Act,"R.S., c. 456",body:16,15,14,correct,
+9,statutes,internal_resolved,Consumer Protection Act,"R.S., c. 92",body:34,21AF,59,correct,
+10,statutes,internal_resolved,Geoscience Profession Act,"2002, c. 7",body:10,10,9,correct,
+11,statutes,internal_resolved,Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act,"1987, c. 3",body:202BE,202AY,371,correct,
+12,statutes,internal_resolved,Trade Union Act,"R.S., c. 475",body:52B,35,41,correct,
+13,statutes,internal_resolved,Housing in the Halifax Regional Municipality Act,"2021, c. 21",body:21,15,15,correct,
+14,statutes,internal_resolved,Children and Family Services Act,"1990, c. 5",body:80,72,90,correct,
+15,statutes,internal_resolved,Teachers' Collective Bargaining Act,"R.S., c. 460",body:41,41,40,correct,
+16,statutes,internal_fault,Health Authorities Act,"2014, c. 32",body:81,87,129,correct,
+17,statutes,internal_fault,Assessment Act,"R.S., c. 23",body:29,27,118,correct,
+18,statutes,internal_fault,Health Act,"R.S., c. 195",body:2,3,11,correct,"Citing text is the repeal heading ""PARTS I to VI (Sections 3 to 100) repealed"" printed after s.2; range start 3 named in source at that position."
+19,statutes,internal_fault,Road Trails Act,"2023, c. 4",body:29,27,39,correct,
+20,statutes,internal_fault,Opioid Damages and Health-care Costs Recovery Act,"2020, c. 4",body:15,36,16,wrong_class,"Source text at the Schedule after s.15 is ""subsection 36(1) of the Narcotic Control Regulations (Canada)"": a federal regulation subsection, recorded as an internal reference to s.36 of this Act."
+21,statutes,internal_fault,Securities Act,"R.S., c. 418",body:70,42,196,correct,
+22,statutes,internal_fault,Companies Act,"R.S., c. 81",partIV:135A,1,225,wrong_target,"Source: ""The Third Schedule to this Act, except Sections 1, 11 and 13"" in s.135A (Part IV context). The sections are those of the Third Schedule; target was recorded in the citing Part IV context."
+23,statutes,internal_fault,Probate Act,"2000, c. 31",body:107,9A,110,wrong_class,"Source: ""Sections 9A to 9D of Chapter 359"" (the former Probate Act, R.S. 1989 c.359), not sections of this Act."
+24,statutes,internal_fault,Nova Scotia Power Reorganization (1998) Act,"1998, c. 19",body:8,172,9,wrong_class,"Source: ""Section 172(a) of the articles of association of Nova Scotia Power Incorporated"": a corporate document, not a section of this Act."
+25,statutes,internal_fault,Personal Property Security Act,"1995, c. 13",body:4,120,103,wrong_class,"Source: ""Sections 104 to 120 of that Act"" where that Act is the named Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation (Nova Scotia) Act; range end 120 recorded as internal."
+26,statutes,internal_fault,Tax Collection Agreement (1961) Act,"R.S., c. 458",body:3,5,3,wrong_class,"Source: ""Section 5 of the said Act"" = Chapter 7 of the Acts of 1957, not this Act."
+27,statutes,internal_fault,Sales Tax Act,"1996, c. 31",body:13,12ZB,43,correct,
+28,statutes,internal_fault,Members and Public Employees Disclosure Act,"1991, c. 4",body:3,14A,11,correct,
+29,statutes,internal_fault,Securities Act,"R.S., c. 418",body:153,115,196,correct,
+30,statutes,internal_fault,Municipal Fiscal Year Act,"1990, c. 19",body:114,78,22,correct,s.114 lists sections of the original 1990 chapter; s.78 is not a section of the consolidated Act as published. Extraction as written is correct; fault is real for the consolidation.
+31,statutes,external_resolved,Pooled Registered Pension Plans Act,"2014, c. 37",body:20,"R.S., c. 217",279,wrong_target,"No occurrence of ""income"" anywhere in the cached page. The s.20 mentions are ""section/subsection N of the federal Act"" (the federal Pooled Registered Pension Plans Act); the generator emits the name ""Income Tax Act"" for every ""federal Act"" mask (tools/parse.py) and it resolves to the Nova Scotia Income Tax Act, R.S., c. 217."
+32,statutes,external_resolved,Crown Lands Act,"R.S., c. 114",body:49,"R.S., c. 450",571,correct,
+33,statutes,external_resolved,Motor Carrier Act,"R.S., c. 292",body:25,"R.S., c. 231",285,correct,
+34,statutes,external_resolved,Housing Supply and Services Act,"2022, c. 36",body:46,"R.S., c. 360",455,correct,
+35,statutes,external_resolved,Victims' Rights and Services Act,"1989, c. 14",body:1,"1989, c. 14",618,correct,"Short-title self-citation in s.1 (""This Act may be cited as the Victims' Rights and Services Act""), recorded as an external reference to itself; name and resolution are as written in the source."
+36,statutes,external_resolved,Halifax Regional Municipality Charter,"2008, c. 39",body:98A,"R.S., c. 23",39,correct,
+37,statutes,external_resolved,Canadian Information Processing Society of Nova Scotia Act,"2002, c. 3",body:16,"R.S., c. 435",562,correct,
+38,statutes,external_resolved,Patients' Abandoned Property Act,"R.S., c. 336",body:2,"R.S., c. 203",266,correct,
+39,statutes,external_resolved,Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act,"1987, c. 3",body:199J,"R.S., c. 450",571,correct,
+40,statutes,external_resolved,Small Claims Court Act,"R.S., c. 430",body:18,"R.S., c. 335",413,correct,
+41,statutes,external_resolved,Private Sector Pension Plan Transfer Act,"2023, c. 12",sch1:2,"1993, c. 5",232,correct,"Name and resolution correct; the generator site context (sch1) could not be confirmed against the page, the mention sits in the s.2 definitions."
+42,statutes,external_resolved,Energy and Regulatory Boards Act,"2024, c. 2",schA:9,"R.S., c. 380",493,correct,
+43,statutes,external_resolved,Gaming Control Act,"1994, c. 4",body:37,"1998, c. 18",374,correct,
+44,statutes,external_resolved,Surplus Crown Property Disposal Act,"R.S., c. 452",body:2,"R.S., c. 376",488,correct,
+45,statutes,external_resolved,Municipal Government Act,"1998, c. 18",body:58,"R.S., c. 254",324,correct,
+46,statutes,external_fault,Municipal Government Act,"1998, c. 18",body:457,Public Accountants Act,640,correct,
+47,statutes,external_fault,Elections Act,"2011, c. 5",body:166,Public Accountants Act,640,correct,
+48,statutes,external_fault,Short-term Rentals Registration Act,"2019, c. 9",body:11,Tourist Accommodations Act,640,correct,
+49,statutes,external_fault,Parenting and Support Act,"R.S., c. 160",body:56,Wives' and Children's Maintenance Act,640,correct,
+50,statutes,external_fault,Mineral Resources Act,"2016, c. 3",body:2,Environmental Goals and Sustainable Prosperity Act,640,correct,
+51,statutes,external_fault,Community of Sackville Landfill Compensation Act,"1993, c. 71",body:4,Metropolitan Authority Act,640,correct,
+52,statutes,external_fault,Nova Scotia Power Privatization Act,"1992, c. 8",body:36,Rural Electrification Act,640,correct,
+53,statutes,external_fault,Religious Congregations and Societies Act,"R.S., c. 395",body:18,Anglican Church Act,640,correct,
+54,statutes,external_fault,Gaming Control Act,"1994, c. 4",body:19,Province in accordance with the Civil Service Act,640,wrong_target,"Source italic name is ""Civil Service Act"" only (""employee of the Province in accordance with the Civil Service Act""). The recorded target is the garbled long phrase ""Province in accordance with the Civil Service Act"", which fails to resolve; the correct target resolves to the Civil Service Act."
+55,statutes,external_fault,Registered Barbers Act,"R.S., c. 390",body:15,Trade Schools Regulation Act,640,correct,
+56,statutes,external_fault,Fisheries and Coastal Resources Act,"1996, c. 25",body:125,Nova Scotia Fish Inspection Act,640,correct,
+57,statutes,external_fault,Gaming Control Act,"1994, c. 4",body:127,Provincial Finance Act,640,correct,
+58,statutes,external_fault,Environment Act,"1994, c. 1",body:176,Youth Conservation Corps Act,640,correct,
+59,statutes,external_fault,Insurance Act,"R.S., c. 231",body:8,Canadian and British Insurance Companies Act,640,wrong_class,"Source: ""Canadian and British Insurance Companies Act (Canada)"" with ""(Canada)"" outside the italics; a federal Act recorded as an external fault against the Nova Scotia index instead of federal counted-not-checked."
+60,statutes,external_fault,Clean Nova Scotia Foundation Act,"R.S., c. 72",body:8,Public Accountants Act,640,correct,
+61,regulations,internal_resolved,Underground Mining Regulations,N.S. Reg. 296/2008,body:514,514,513,correct,
+62,regulations,internal_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,body:252,252,230,correct,
+63,regulations,internal_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,body:251,238,216,correct,
+64,regulations,internal_resolved,Raw Milk Production and Transportation Regulations,N.S. Reg. 132/2019,schC:100,101,100,correct,
+65,regulations,internal_resolved,Veterinary Technologists Regulations,N.S. Reg. 160/2014,body:18,18,17,correct,
+66,regulations,internal_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,body:102,102,96,correct,
+67,regulations,internal_resolved,Counselling Therapists Regulations,N.S. Reg. 287/2011,body:32,45,44,correct,
+68,regulations,internal_resolved,Renewable Electricity Regulations,N.S. Reg. 155/2010,body:43,43,42,correct,
+69,regulations,internal_resolved,Melbourne Lake Game Sanctuary: Designation and Regulations,N.S. Reg. 24/1963,body:3,3,2,correct,
+70,regulations,internal_resolved,Board Motor Carrier Act Hours of Service Regulations,N.S. Reg. 334/2022,sch2:11,6,5,correct,
+71,regulations,internal_resolved,Municipal Planning Strategy and Land Use By-law Amendment Orders,N.S. Reg. 204/2023,body:7.3,6.1,226,correct,
+72,regulations,internal_resolved,General Civil Service Regulations,N.S. Reg. 311/2009,schB:134,137,133,correct,"Reference is ""Sections 135 to 137"" in s.134A; generator folded 134A into site schB:134. Target and class correct."
+73,regulations,internal_resolved,Hospitals Regulations,N.S. Reg. 53/2015,formE:11,10,9,correct,
+74,regulations,internal_resolved,Crop Insurance Plan for Soybeans,N.S. Reg. 51/2003,body:24,29,24,correct,
+75,regulations,internal_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,body:233,233,211,correct,
+76,regulations,internal_fault,Liquor Licensing Regulations,N.S. Reg. 365/2007,body:43,58C,103,correct,"Reference ""Sections 58C and 58D"" sits in s.43A; generator folded 43A into site body:43. Target and class correct; 58C is absent from the instrument."
+77,regulations,internal_fault,Small Claims Court Forms and Procedures Regulations,N.S. Reg. 17/1993,body:4,2A,25,correct,
+78,regulations,internal_fault,Industrial Electrician Trade Regulations,N.S. Reg. 26/2020,body:3,12,7,wrong_class,"Source: ""subsection 12(2) of the General Regulations"" (the Apprenticeship and Trades Qualifications General Regulations, a different instrument), recorded as an internal reference."
+79,regulations,internal_fault,Pension Benefits Regulations,N.S. Reg. 200/2015,body:242,sch4A:12,334,correct,
+80,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,sch2:7,77,335,wrong_class,"Source is a numbered concordance table in Schedule 2 (""7 Subsection 77(1)""); a table entry recorded as an internal reference, contrary to the model rule that table references are classed separately."
+81,regulations,internal_fault,Atlantic Provinces Special Education Authority Regulations,N.S. Reg. 103/1975,body:19,32,20,correct,"Reference ""Section 32"" is real (at source s.33), but s.32 and sections 20-40+ exist in the source in heading-first format the generator did not parse (it parsed 19-20 sections and attributed all later references to s.19). Extraction of the reference is correct; the fault status is false."
+82,regulations,internal_fault,Pension Benefits Regulations,N.S. Reg. 200/2015,body:148,8506,334,wrong_class,"Source: ""subsection 8506(8) of the federal Income Tax Regulations"" at s.148, recorded as an internal reference to s.8506 of these regulations."
+83,regulations,internal_fault,Workers' Compensation General Regulations,N.S. Reg. 22/1996,body:30,4301,29,wrong_class,"Source: ""Sections 4301 and 4302 of the Income Tax Regulations (Canada)"" at source ss.38-39, recorded as an internal reference at site body:30."
+84,regulations,internal_fault,Medical Imaging and Radiation Therapy Professionals Regulations,N.S. Reg. 115/2020,frontmatter,69,25,correct,"References to Section 69 are real (at source ss.43, 70, 71), but the generator parsed only 25 sections of this instrument and recorded the reference at ""frontmatter""; s.69 exists in the source, so the fault status is false."
+85,regulations,internal_fault,House of Assembly Management Commission Regulations,N.S. Reg. 43/2013,body:20,19A,57,correct,"Source: ""permitted under Section 19A"" at s.20; s.19A exists in the source in heading-first format (""Barrier-free requirements 19A (1)..."") and was not parsed, so the fault status is false."
+86,regulations,internal_fault,Direct Sellers Regulations,N.S. Reg. 93/1976,body:2,2A,26,not_a_reference,"Only source occurrence at the site is the amendment note ""Section 2A added: O.I.C. 2016-277..."" following the s.2A content; s.2 itself contains no reference to s.2A."
+87,regulations,internal_fault,Early Retirement Incentive Program (1994-98) Regulations,N.S. Reg. 23/1994,body:8,8B,20,not_a_reference,"Only source occurrence is the amendment note ""Section 8B added: O.I.C. 96-259..."" after the s.8B text; s.8 contains no reference to s.8B."
+88,regulations,internal_fault,Municipal Planning Strategy and Land Use By-law Amendment Orders,N.S. Reg. 204/2023,body:26,239,236,wrong_class,"Source (PDF): ""Section 239 of the Charter"" (the Halifax Regional Municipality Charter), recorded as an internal reference."
+89,regulations,internal_fault,Workplace Health and Safety Regulations,N.S. Reg. 52/2013,body:3.1,3.16,28,correct,"References ""Sections 3.16 and 3.17"" are real internal references (at source ss.3.6, 3.10, 3.12); none was found in the s.3.1 definitions, so the recorded site is wrong, but target and class are as written."
+90,regulations,internal_fault,Air Quality Regulations,N.S. Reg. 28/2005,schB:2,7C,13,wrong_target,"Source mention is in the body s.2 definitions (""in accordance with Section 7C""); generator recorded it at site schB:2, so the target identity carries the wrong (Schedule B) context. Section 7C sits in the body."
+91,regulations,external_resolved,Maintenance Enforcement Regulations,N.S. Reg. 40/1996,frontmatter,"1994, c. 6",167,correct,
+92,regulations,external_resolved,Correctional Services Regulations,N.S. Reg. 99/2006,frontmatter,"2005, c. 37",130,correct,
+93,regulations,external_resolved,"Probate Court Practice, Procedure and Forms Regulations",N.S. Reg. 119/2001,body:59,"2000, c. 31",454,correct,"s.59 references are to sections ""of the Act"" (the Probate Act, per the s.2 definition); recorded as external references to the Probate Act, which is the enabling-act reclassification the model describes."
+94,regulations,external_resolved,Trade Names Equivalency Regulations,N.S. Reg. 113/1997,frontmatter,"2003, c. 1",30,correct,
+95,regulations,external_resolved,Logging and Forest Operations,N.S. Reg. 5/1999,body:2,"R.S., c. 246",314,correct,
+96,regulations,external_resolved,Elevators and Lifts General Regulations,N.S. Reg. 46/2003,schB:5,"2002, c. 4",175,correct,"Site context (schB) could not be confirmed; the s.5 mention is ""Section 3 of the Act"" and the Act is the Elevators and Lifts Act. Name, target and class correct."
+97,regulations,external_resolved,Sherbrooke Planning Area Designation and Regulations,N.S. Reg. 103/1985,frontmatter,"R.S., c. 425",552,correct,
+98,regulations,external_resolved,Prescription Monitoring Regulations,N.S. Reg. 132/2005,body:13,"R.S., c. 197",257,correct,
+99,regulations,external_resolved,Land Acquisition Regulations,N.S. Reg. 67/1998,frontmatter,"R.S., c. 345",432,correct,
+100,regulations,external_resolved,NewPage Port Hawkesbury Pension Plans Regulations,N.S. Reg. 134/2012,body:2,"2012, c. 12",380,correct,
+101,regulations,external_resolved,Nova Scotia Teachers' Early Retirement Program (1994-98) Regulations,N.S. Reg. 115/1994,body:4,"1998, c. 26",584,correct,"Frontmatter of the regulations cites the Teachers' Pension Act as R.S.N.S. 1989, c. 461; the current index chapter for that Act is 1998, c. 26, which is the recorded target."
+102,regulations,external_resolved,Fees and Allowances under Parts I and II of the Costs and Fees Act,N.S. Reg. 181/2026,form1:24,"R.S., c. 76",94,correct,
+103,regulations,external_resolved,Lake George Watershed: Regulations,N.S. Reg. 197/2006,frontmatter,"1994, c. 1",191,correct,
+104,regulations,external_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,body:82,"2011, c. 41",421,correct,
+105,regulations,external_resolved,Noxious Weeds Regulations,N.S. Reg. 215/2026,form4:8,"2025, c. 4",11,correct,
+106,regulations,external_fault,Provincial Subdivision Regulations,N.S. Reg. 38/1999,body:87,Canada Evidence Act,1534,correct,"Name as written in the source form (""by virtue of the Canada Evidence Act""); a federal Act name with no ""(Canada)"" marker in the text, recorded as named-not-in-index. Extraction correct; fault status follows the model."
+107,regulations,external_fault,Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partI:2,Canada Pension Plan Act,1534,wrong_class,"Source: ""Canada Pension Plan Act (Canada)"" with ""(Canada)"" outside the italics; a federal Act recorded as an external fault instead of federal counted-not-checked."
+108,regulations,external_fault,Canada-Nova Scotia Offshore Area Occupational Health and Safety Regulations,N.S. Reg. 167/2021,body:4,Nova Scotia Offshore Petroleum Installations Regulations,1534,correct,"Name as written at s.4; that regulation is not in the index, so the fault follows. Extraction correct."
+109,regulations,external_fault,Power Engineers Regulations,N.S. Reg. 12/2011,body:5,Canada Shipping Act,1534,wrong_class,"Source: ""Canada Shipping Act (Canada)"" with ""(Canada)"" outside the italics; federal Act recorded as an external fault instead of federal counted-not-checked."
+110,regulations,external_fault,Petroleum Management Regulations,N.S. Reg. 44/2002,body:19,Emergency Spill Regulations,1534,correct,
+111,regulations,external_fault,North Tyndal - Designation and Regulations,N.S. Reg. 200/1992,partII:7,Pest Control Products (Nova Scotia) Act,1534,correct,"Name as written at s.7 (R.S.N.S. 1989, c. 341, a former Act not in the index). Extraction correct."
+112,regulations,external_fault,Youth Justice Regulations,N.S. Reg. 191/2003,body:2,Justice of the Peace Act,1534,correct,
+113,regulations,external_fault,Boiler and Pressure Equipment Regulations,N.S. Reg. 10/2011,body:65,Steam Boiler and Pressure Vessel Regulations,1534,correct,
+114,regulations,external_fault,Section 77 Exemption Regulations,N.S. Reg. 154/2012,body:2,Nova Scotia Business Incorporated Act,1534,correct,"Name as written in the source (""Nova Scotia Business Incorporated Act""); not in the index under that name. Extraction correct as written."
+115,regulations,external_fault,Violence in the Workplace Regulations,N.S. Reg. 209/2007,body:4,Pharmacy Act,1534,correct,
+116,regulations,external_fault,Supplementary Pension Regulations,N.S. Reg. 421/2007,body:7,Public Service Superannuation Plan Regulations,1534,correct,
+117,regulations,external_fault,Utility and Review Board Regulations,N.S. Reg. 270/1992,body:3,Shopping Centre Development Act,1534,correct,
+118,regulations,external_fault,Margarine Regulations,N.S. Reg. 8/1949,frontmatter,Business Efficiency (1998) Act,1534,correct,Name sits in a bracketed editorial note in the front matter; the name itself is as written in the source.
+119,regulations,external_fault,Mortgage Insurance Regulations,N.S. Reg. 60/2023,body:9,Housing Act,1534,correct,
+120,regulations,external_fault,North Queens Nursing Home By-laws,N.S. Reg. 89/1991,frontmatter,North Queens Nursing Home Act,1534,correct,

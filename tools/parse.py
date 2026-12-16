@@ -27,8 +27,14 @@ ROMAN = {"i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii","xiii","x
 
 def clean_text(raw):
     raw = re.sub(r'<font[^>]*size="-2"[^>]*>.*?</font>', " ", raw, flags=re.S | re.I)
-    italics = [htmllib.unescape(re.sub(r"<[^>]+>", "", m)).strip()
-               for m in re.findall(r"<(?:em|i)>(.*?)</(?:em|i)>", raw, flags=re.S | re.I)]
+    # Fix run 3 (Fix C): a "(Canada)" printed immediately after the
+    # italic span, outside the tags, belongs to the name.
+    italics = []
+    for m in re.finditer(r"<(?:em|i)>(.*?)</(?:em|i)>(\s*\(Canada\))?", raw, flags=re.S | re.I):
+        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        if m.group(2):
+            nm = nm + " (Canada)"
+        italics.append(nm)
     bold = None
     bm = re.search(r"<b>(.*?)</b>", raw, flags=re.S | re.I)
     if bm:
@@ -96,14 +102,41 @@ def marker_sub(text, in_ul):
 DEF_PAT = re.compile(r'^(?:\((?:[a-z]+|[A-Z]+|\d+)\)\s*)?"([^"]{1,90})"\s+(means|includes|does not include)\b')
 
 
+# Fix run 3 (Fixes A and D): the name alternatives cover Regulations
+# names, "federal <Name>" forms (capitalised or not), and the generic
+# forms "said Act" alongside "that Act" / "former Act". A generic form
+# is never emitted under a specific name (see rep() below).
+_NAME_ALT = (r"(?:[A-Z][A-Za-z0-9'&\- ]{0,110}?(?:Act|Code|Charter|Regulations|Regulation)(?:\s*\(Canada\))?"
+             r"|federal\s+[A-Z][A-Za-z0-9'&\- ]{0,110}?(?:Act|Code|Charter|Regulations|Regulation)(?:\s*\(Canada\))?"
+             r"|federal\s+[a-z][A-Za-z0-9'&\- ]{0,110}?(?:regulations|regulation|Act|Code)"
+             r"|Federal Act|federal Act|that Act|former Act|said Act|Charter)")
 MASK_INSTR = re.compile(
     r"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+"
-    rf"(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?"
-    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?" r")*"
-    r"(?:\s+(?:and|or)\s+" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?" r")?"
+    rf"(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?"
+    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?" r")*"
+    r"(?:\s+(?:and|or)\s+" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?" r")?"
     r"\s+of\s+(?:the\s+|that\s+)?"
-    r"([A-Z][A-Za-z0-9'&\- ]{0,70}?(?:Act|Code|Charter)(?:\s*\(Canada\))?|Federal Act|federal Act|that Act|former Act|Charter)"
+    rf"({_NAME_ALT})"
     r"(?=[\s,.;:)\]]|$)")
+# Fix run 3 (Fix D): nested form "Section 90 and subsection (1) of
+# Section 91 of the Income Tax Act": the inner "of Section M" sits
+# inside the span before the instrument name.
+NESTED_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?"
+    rf"\s+and\s+[Ss]ubsection\s+\(\d+\)\s+of\s+(?:[Ss]ection\s+)?{LABEL}(?:\s*\(\d+\))?"
+    rf"\s+of\s+(?:the\s+)?({_NAME_ALT})(?=[\s,.;:)\]]|$)")
+# Fix run 3 (Fix D): amendment notes and corporate-document spans are
+# not references. "Section 2A added: O.I.C. ..." is an editorial note;
+# "Section 172(a) of the articles of association of X" names a
+# corporate document, not an instrument.
+AMEND_NOTE = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Rr]egulations?)\s+{LABEL}(?:\s*\([^)]*\))?"
+    rf"(?:\s*(?:,|and)\s+(?:[Ss]ections?\s+)?{LABEL}(?:\s*\([^)]*\))?)*"
+    r"\s+(?:added|repealed|substituted)\b\s*:?")
+ARTICLES_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+{LABEL}(?:\s*\([^)]*\))?"
+    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:{LABEL})(?:\s*\([^)]*\))?" r")*"
+    r"\s+of\s+the\s+articles of association\b")
 
 # Audit-2 Item 3 rule 2: list forms whose federal tie sits at the end of
 # the list ("sections 150, 150.1 and 151 and subsections 152(1) to (3.1)
@@ -116,8 +149,8 @@ LIST_MASK = re.compile(
 # ("Sections 231 to 231.5 of the Income Tax Act (Canada)",
 #  "Sections A to B of the X Charter", "Section 92 of the Charter").
 RANGE_MASK = re.compile(
-    rf"\b[Ss]ections?\s+{LABEL}\s+to\s+{LABEL}\s+of\s+(?:the\s+)?"
-    r"([A-Z][A-Za-z0-9'&\- ]{0,70}?(?:Act|Code|Charter)(?:\s*\(Canada\))?|Federal Act|Charter)(?=[\s,.;:)\]]|$)")
+    rf"\b[Ss]ections?\s+{LABEL}\s+to\s+{LABEL}(?:\s+and\s+{LABEL}(?:\s*\(\d+\))?)?\s+of\s+(?:the\s+)?"
+    rf"({_NAME_ALT})(?=[\s,.;:)\]]|$)")
 
 def mask_other_instruments(text, emit, state=None):
     """Fix 3: mask other-instrument spans BEFORE range/hint/plain rules.
@@ -135,16 +168,25 @@ def mask_other_instruments(text, emit, state=None):
         name = m.group(1).strip()
         if name in ("Act", "Code"):
             return m.group(0)  # bare "of the Act": caller's own-Act rule handles it
-        if name == "former Act":
-            return " "  # predecessor instrument: masked, not emitted
+        if name in ("former Act", "that Act", "said Act"):
+            return " "  # unnamed predecessor / antecedent: masked, not emitted
         if name == "Charter":
             emit("Canadian Charter of Rights and Freedoms")
-        elif name not in ("that Act",):
-            emit("Income Tax Act" if name.lower()=="federal act" else name)
+        elif name.lower() == "federal act":
+            # Fix run 3 (Fix A): a generic federal reference is NEVER
+            # assigned a specific instrument name. It is emitted under
+            # the generic label "Federal Act", which the resolution
+            # step classes as federal counted-not-checked.
+            emit("Federal Act")
+        else:
+            emit(name)
         return " "
     def list_rep(m):
         emit(m.group(1).strip())
         return " "
+    text = AMEND_NOTE.sub(" ", text)
+    text = ARTICLES_MASK.sub(" ", text)
+    text = NESTED_MASK.sub(rep, text)
     text = LIST_MASK.sub(list_rep, text)
     text = RANGE_MASK.sub(rep, text)
     text = MASK_INSTR.sub(rep, text)
@@ -209,6 +251,13 @@ def expand_external_name(name):
     """Split conjoined captures and drop garble fragments.
     Returns (kept_names, garble_count)."""
     kept, garble = [], 0
+    # Fix run 3: "Province in accordance with the Civil Service Act"
+    # (verifier sample 54): the instrument name is the tail after
+    # "in accordance with the", when the tail ends in a name word.
+    if " in accordance with the " in name:
+        tail = name.split(" in accordance with the ", 1)[1].strip()
+        if tail.split() and tail.split()[-1] in NAME_WORDS:
+            name = tail
     for part in split_conjoined(name):
         if is_garble_name(part):
             garble += 1
@@ -294,6 +343,10 @@ def parse_html_instrument(entry, raw):
             raw_refs.append((s, "external-name", re.sub(r"\s+", " ", name).strip(), None))
         # Fix 3: mask other-instrument references FIRST (before ranges/hints)
         text2 = mask_other_instruments(text, emit, mask_state)
+        # Fix run 3 (Fix D): "Sections 9A to 9D of Chapter 359" names
+        # another instrument by chapter; strip BEFORE the range rule
+        # can read the range as internal.
+        text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s+to\s+{LABEL})?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", text2)
         # ranges (Fix 8: range end marked as range-end class)
         def rng(m):
             raw_refs.append((s, "internal", m.group(1), None))
@@ -556,10 +609,15 @@ FEDERAL_NAMES = {"Canadian Charter of Rights and Freedoms", "Criminal Code",
                  "Canada Shipping Act, 2001", "Criminal Code of Canada", "Excise Act, 2001",
                  "Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation Act",
                  "Canada Nova Scotia Offshore Petroleum Resources Accord Implementation Act",
-                 "Federal Act", "Constitution Act",
+                 "Federal Act", "Constitution Act", "Income Tax Regulations",
                  # Audit-2 Item 5: current and former federal names the
                  # auditor found still faulting in the external lists
                  "Cannabis Act", "Canada Deposit Insurance Corporation Act",
+                 # Fix run 3 (Fix C): the verifier's three sampled
+                 # "(Canada)"-outside-italics names, also faulting in
+                 # plain form with no marker at other sites
+                 "Canada Pension Plan Act", "Canada Shipping Act",
+                 "Canadian and British Insurance Companies Act",
                  "Canada Student Loans Act", "Canadian Environmental Protection Act",
                  "Copyright Act", "Judges Act", "Bankruptcy Act",
                  "Unemployment Insurance Act", "Health of Animals Act",
@@ -627,6 +685,14 @@ def parse_pdf_text(entry, text):
                     raw_refs.append((site, "external-name", _en, None))
                     return " "
                 s = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s*,\s*(?:and\s+|or\s+)?(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)*(?:\s+(?:and|or)\s+(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)?\s+of\s+(?:the\s+)?(?:Act|Code)\b", _act, s)
+            # Fix run 3 (Fix D): PDF text had no other-instrument
+            # masking at all; named-Act spans in PDF instruments were
+            # read as internal references (verifier fault samples
+            # 22, 23, 24, 25 and precision sample 88).
+            def _emit_pdf(name, site=site):
+                raw_refs.append((site, "external-name", name, None))
+            s = mask_other_instruments(s, _emit_pdf)
+            s = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s+to\s+{LABEL})?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", s)
             for mm in re.finditer(rf"\b[Ss]ections?\s+({LABEL})(?:\s*\(\d+\))?", s):
                 raw_refs.append((site, "internal", mm.group(1), None))
     return {"title": entry["title"], "chapter": None, "sections": sections,
@@ -802,7 +868,10 @@ def main():
             elif kind in ("external", "external-name"):
                 name = re.sub(r"\s+", " ", target).strip().strip(",;.")
                 name = re.sub(r"^the\s+", "", name, flags=re.I)
-                if not re.search(r"(Act|Code|Charter|Constitution|Rules|Convention)$", name):
+                # Fix run 3 (Fix C): a trailing "(Canada)" is part of
+                # the name, so the suffix test allows it after the
+                # name word.
+                if not re.search(r"(Act|Code|Charter|Constitution|Rules|Convention|Regulations|Regulation)(?:\s*\(Canada\))?$", name) and not name.lower().startswith("federal "):
                     continue
                 if len(name.split()) < 2:
                     continue
@@ -810,7 +879,7 @@ def main():
                 kept, garble = expand_external_name(name)
                 stats["garble_filtered"] = stats.get("garble_filtered", 0) + garble
                 for name in kept:
-                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
+                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or name.lower().startswith("federal ") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
                         stats["federal_refs"] += 1
                         continue
                     if name in RULES_NAMES:

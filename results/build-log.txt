@@ -102,3 +102,30 @@ Gen/Shard20.lean: PASS
 Gen/Shard21.lean: PASS
 Gen/Shard22.lean: PASS
 shard check done
+
+fix run 3 Tue Dec 15, 2026 (verifier findings F-2 to F-5: generic federal mask, regulations section detection, (Canada) outside italics, other-instrument mask shapes)
+golden: 6/6 cases PASS
+NsLaw: PASS
+Shard01: PASS
+Shard02: PASS
+Shard03: PASS
+Shard04: PASS
+Shard05: PASS
+Shard06: PASS
+Shard07: PASS
+Shard08: PASS
+Shard09: PASS
+Shard10: PASS
+Shard11: PASS
+Shard12: PASS
+Shard13: PASS
+Shard14: PASS
+Shard15: PASS
+Shard16: PASS
+Shard17: PASS
+Shard18: PASS
+Shard19: PASS
+Shard20: PASS
+Shard21: PASS
+Shard22: PASS
+shard check done
