@@ -10,7 +10,7 @@
  "golden_corpus": "6 of 6 PASS (tools/check-golden.py)",
  "instruments_parsed": 1532,
  "internal_faults_headline": 127,
- "judge_verdict": "PENDING",
+ "judge_verdict": "COMPLETE WITH NAMED LIMITS (see VERIFICATION.md; licence basis holds for statutes and for regulations)",
  "jurisdiction": "nova-scotia",
  "lake_version": "5.0.0",
  "lean_version": "4.23.0",
@@ -22,6 +22,6 @@
  "shards": 22,
  "statutes_parsed": 640,
  "subdivisions": 182512,
- "updated_at": "2026-12-15T21:50:00Z",
+ "updated_at": "2026-12-15T21:55:00Z",
  "verifier_verdict": "PASS WITH FINDINGS (two independent passes; see VERIFICATION.md)"
 }

@@ -59,3 +59,18 @@ samples are in results/precision.json and results/precision-sample.csv (first pa
 - The regulations headline fault list after fix run 4 (see above).
 - Source drift after December 15, 2026. The corpus is a snapshot against
   statutes consolidated to November 17, 2026.
+
+## Judge ruling
+
+Overall verdict: COMPLETE WITH NAMED LIMITS. The licence basis holds
+for statutes and, with the note recorded in LICENSE-NOTE.md, for
+regulations; the statutes-only fallback was not triggered. Every open
+item in this record (the 8 named statute rows, the un-resampled
+regulations headline list, fault precision, the 4 unqualified
+"General Regulations" rows, the 2 chapter citations, and the
+Companies Act duplicate contexts) was ruled an acceptable limit
+because each is disclosed in plain words in the README. The judge's
+spot-check found one model-error row still in the regulations list
+(Solid Waste-Resource Management Regulations, s. 18Z citing 18AC,
+which exists in the source); it stands as part of the disclosed
+regulations-list limit.
