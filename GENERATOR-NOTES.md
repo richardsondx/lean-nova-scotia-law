@@ -502,3 +502,153 @@ Composition of the remaining internal fault lists, clustered:
   tail), non-regulation instruments 6 (Financial Reporting
   and Accounting Manual 4, IWK medical bylaws 2), range-end
   28 regulations rows.
+
+## Fix run 4 (Dec 15, 2026): verifier 2 findings F-1 to F-3 applied
+
+Verifier 2 (VERIFICATION-2.md, on commit c4c3c25) confirmed
+every count, golden 6/6, 22/22 shards and index integrity,
+with three findings. This run applies fixes for all three.
+Build order is now parse.py, parse_regs.py, parse.py,
+generate.py: the statutes parser loads the regulations
+titles on its second pass so statutes references to
+regulations resolve against the combined index. Sections
+unchanged: 22,044 statutes, 18,326 regulations, 40,370
+total. Golden 6/6 after regeneration.
+
+### Fix F (statutes internal residue, verifier F-2)
+
+Verifier 2 judged all 73 statutes internal faults: 37 real,
+36 model or extraction errors. The mask, tying and
+resolution handling was extended by span shape (MODEL.md,
+"Other-instrument reference shapes"), with no instrument
+names special-cased. Disposition of the 36 error rows: 23
+gone, 5 moved to the new statutes cross-context file, 8 left
+in the headline list with reasons.
+
+- Gone (23): Condominium Act 44D -> 17A (tied to the
+  Residential Tenancies Act named in the same section);
+  Dalhousie Merger Act 14 -> 39 (list segments repeating the
+  keyword); Film and Creative Industries Act (PDF) 15 -> 28
+  (PDF line-wrap name join, Bills of Sale Act); FOIPP Act
+  4A -> 121 and 4A -> 87 (the long offshore accord Act title,
+  matched whole by the Implementation title shape, resolving
+  to the accord Act itself); Halifax Public Gardens
+  Protection Act 6 -> 120 (nested named span); Income Tax Act
+  12B -> 118.2 and 15 -> 118.6 (list segments and tied bare
+  references to the Federal Act); Judicature Act 47 -> 65
+  (Revised Statutes apposition shape); Liens Act 24 -> 66,
+  67, 70 (colon list of provisions of the Personal Property
+  Security Act); Offshore Petroleum Royalty Act 21 -> 103
+  (Implementation title shape); Oil Refineries and L.N.G.
+  Plants Act 2 -> 80 (nested named span); Privacy Review
+  Officer Act (PDF) 2 -> 24, 2 -> 34, 6 -> 34 (PDF line-wrap
+  name joins, Freedom of Information and Protection of
+  Privacy Act and Ombudsman Act); Probate Act 107 -> 9A
+  ("Sections 9A to 9D, is repealed", a repeal instruction);
+  Richmond Port Hawkesbury Paper Act frontmatter -> 7
+  ("section 7 hereof", the schedule agreement's own section);
+  Sales Tax Act 12J -> 218.1 and 12L -> 218.1 (Division of
+  Part of the Excise Tax Act (Canada) shape); Workers'
+  Compensation Act 275 -> 38A, two rows (bare references
+  inside a quoted amendment of the former Act, Chapter 508).
+- Cross-context file (5): Companies Act partIV:80 -> 9,
+  partIV:133 -> 26, partIV:134 -> 2, partIV:134 -> 16,
+  partIV:135A -> 1. The target labels exist as sections of
+  the Companies Act under Part I; the citing sites are in
+  Part IV. New file results/internal-faults-cross-context.csv,
+  counted as statutes cross_context_faults, on the same
+  ruling as the regulations cross-context split.
+- Left in the headline list (8), with reasons: Community
+  Colleges Act body:50 -> 2 (section 2 sits in the printed
+  repealed range "PART I (Sections 2 to 49) repealed"; a
+  repealed section is not a section under MODEL.md, so the
+  reference is dangling by the stated rule); Electricity
+  Plan Implementation (2015) Act body:34 -> 31 and -> 32
+  (sections 22 to 28 and 29 to 33 are printed only as
+  combined amendment stubs; splitting combined stubs in
+  general was tried and reverted in this run, because it
+  added 538 sections and resolved Municipal Fiscal Year Act
+  references the verifier judged real); Members and Public
+  Employees Disclosure Act body:3 -> 14A (the range 14A to
+  14F sits inside the printed repealed range "8 to 21C
+  repealed"); Municipal Elections Act body:140A -> 81A,
+  three rows (the citing section says only "subsection (3)
+  of Section 81A" and never names the Elections Act in the
+  section; the shape is indistinguishable from an internal
+  reference); services en français, Loi sur les body:5 ->
+  30B (two-column bilingual PDF; the words "Public Service
+  Act" are interleaved into the French column away from
+  "Section 30B of the", so the line-wrap join cannot
+  reconstruct the name without column-aware extraction).
+
+All 37 verifier-real rows stay in the headline list, and no
+new headline rows appeared. Statutes headline internal
+faults: 73 -> 45 (37 real plus the 8 left above). Headline
+composition: body sites 43, schedule sites 2; largest
+instruments Municipal Fiscal Year Act 7, Assessment Act 4,
+Petroleum Resources Removal Permit Act 4, Securities Act 4,
+Health Authorities Act 3, Municipal Elections Act 3.
+
+### Fix G (short-name external resolution, verifier F-1)
+
+The rule is stated in MODEL.md ("Short-form and variant
+name resolution"): exact match, then variants, then a
+short-form match only with a context qualifier and exactly
+one candidate. 206 references resolved by variants and
+short forms in this run: "General Regulations" 199,
+"Proceedings Against against the Crown Act" 2 (the
+editorial-correction variant; the verifier's "Crown Act"
+garble family: all 4 baseline fault rows for that name
+family are gone), "Exemption Regulations" 2, "Atlantic
+Provinces Special Education Authority Act Regulations" 1,
+"Children and Family Service Act" 1, "Volunteer Service
+Act" 1. Fault rows leaving each external list by this fix
+and the cross-corpus index: statutes external faults
+629 -> 569 (51 rows were exact titles of regulations,
+largest Total Production Quota Regulations 8, Pension
+Benefits Regulations 8, General Civil Service Regulations
+7, Renewable Electricity Regulations 5, Petroleum Resources
+Regulations 4; plus the Crown Act family and single
+resolutions); regulations external faults 781 -> 596, of
+which "General Regulations" accounts for 186 rows leaving
+(190 baseline rows under that name, 4 remain, from citing
+instruments whose context supplies no matching qualifier).
+Names deliberately left unresolved under the tightened rule
+include "Housing Act", "Loan Companies Act", "Insurance
+Companies Act", "Coal Mines Regulation Act", "Halifax
+Regional Municipality Act" and "Peace Act": each is the
+tail of an in-index title, but the citing context shows the
+citations mean a former or federal instrument, so resolving
+them would have created false resolutions. Two widenings
+were tried and reverted in this run on fault-diff evidence:
+the general name grammar at 220 characters with brackets
+and parentheses (it captured form-template text and merged
+name pairs as names), and joining consecutive italic
+captures until a name word appears (it merged distinct
+names, "Minimum Wage Order (General) Labour Standards
+Code", 51 rows). The shipped italic fix joins spans only
+across an editorial bracket gap, at the raw level.
+
+### Other movements
+
+- Internal references: statutes 20,630 -> 20,540;
+  regulations 12,066 -> 12,038. External references:
+  statutes 6,961 -> 7,004; regulations 10,081 -> 10,090.
+- Range-end faults: 44 -> 43 (statutes rows 16 -> 15, the
+  Probate Act repeal-range row; regulations rows 28,
+  unchanged).
+- Federal counted-not-checked: 1,945 -> 1,970 (statutes
+  1,069 -> 1,076; regulations 876 -> 894). Three of the
+  regulations rise is the deliberate reclass of the Canadian
+  Aviation Regulations as a federal regulation (verifier
+  sample row 113); the rest tracks the capture repairs:
+  names that were split or garbled in the baseline now form
+  complete federal names that match the federal name lists.
+- Defref faults unchanged (29 statutes, 76 regulations);
+  duplicates unchanged (381).
+- Residual noise: the generalised masks emit a few new
+  garbled names into named-not-in-index (statutes 3 rows,
+  regulations 14 rows, largest "Health Services Tax Act" 2
+  and "Board Regulations" 2). They are recorded as
+  not-in-index, which is the honest class for them; the
+  garble tests do not catch these shapes yet.

@@ -411,3 +411,86 @@ Act Hours of Service Regulations 5, then a tail at 4 or
 fewer across about 40 instruments, including two listings
 whose inventory titles are PDF link texts ("Click here for
 a PDF of N.S. Reg. 328/2026" and 329/2026, 4 each).
+
+## Fix run 4 (Dec 15, 2026): verifier 2 findings applied to regulations
+
+### Fix E (amendment-instruction class, verifier F-3)
+
+Ruling in MODEL.md ("Amendment-instruction references").
+The instruments identified with evidence in their own text
+are the Nova Scotia Building Code Regulations (adopting the
+National Building Code of Canada, the National Energy Code
+of Canada for Buildings, the National Farm Building Code of
+Canada and the National Plumbing Code of Canada) and the
+Fire Safety Regulations (the National Fire Code and the
+National Building Code of Canada). No other regulation in
+the headline fault list showed the evidence pattern.
+Amendment-instruction references are split out of the
+headline list into
+results/internal-faults-regs-amendment-instruction.csv:
+31 rows (Building Code Regulations 19, all to the National
+Building Code of Canada; Fire Safety Regulations 12, all to
+the National Fire Code). The two instruments have zero rows
+left in the headline internal fault list (baseline 19 and
+13; one baseline Fire Safety row, the frontmatter
+"Section 2.8. of the National Fire Code", is now recorded as
+an external reference to the National Fire Code under the
+decimal-label mask shape, which is the class the ruling
+assigns it).
+
+Verifier seed-7 sample re-judgement (40 rows): the 11
+amendment-instruction rows (Building Code Regulations
+body:91 -> 9.30, frontmatter -> 9.38 twice, body:74 -> 3.8,
+body:2 -> 3.8, frontmatter -> 3.8, body:91 -> 9.5; Fire
+Safety Regulations frontmatter -> 2.16, body:31 -> 2.16,
+frontmatter -> 8.2, body:30C -> 2.14) are all in the
+amendment-instruction file and out of the headline list.
+The sample's one real row (Opportunity Site B Fall River
+Road, body:14G.3 -> 14G.2) stays in the headline list. Two
+further sample rows left the headline list through the
+other-instrument fixes (Canada-Nova Scotia Offshore Area
+Occupational Health and Safety Regulations body:156 -> 8.7;
+Governor in Council Public Passenger Motor Carrier Act
+Regulations schII:27 -> 41). The remaining 26 sample rows
+stay in the headline list.
+
+### Regulations fault lists, before and after
+
+- Internal faults, headline: 123 -> 82. Amendment-
+  instruction split: 31 (new file). Cross-context:
+  221 -> 222 (one row added, none removed: Children and
+  Family Services Regulations form8:540 -> 56, a reference
+  whose target now resolves to a same-instrument section
+  under another context after the capture repairs).
+  Non-regulation instruments: 6 -> 4 (the two removed rows
+  are Financial Reporting and Accounting Manual body:6 ->
+  65D and body:7 -> 65D, which no longer extract as
+  internal faults; the remaining 4: IWK Health Centre
+  bylaws 2, Financial Reporting and Accounting Manual 2).
+  Range-end faults: 28 regulations rows, unchanged.
+- Headline composition (82): body sites 56, frontmatter
+  14, schedule sites 10, form sites 2. Largest instruments:
+  Solid Waste-Resource Management Regulations 11, Nova
+  Scotia Wine Standards Regulations 5, Governor in Council
+  Motor Carrier Act Hours of Service Regulations 5,
+  Opportunity Site B Fall River Road Order 4, "Click here
+  for a PDF of N.S. Reg. 328/2026" 4, then a tail at 3 or
+  fewer. Building Code Regulations and Fire Safety
+  Regulations: 0.
+- External faults: 781 -> 596. "General Regulations"
+  accounts for 186 of the rows leaving (Fix G, qualifier
+  rule in MODEL.md; the citing instruments are trade
+  regulations whose enabling Act is the Apprenticeship and
+  Trades Qualifications Act, resolving to the Apprenticeship
+  and Trades Qualifications Act General Regulations).
+  4 "General Regulations" rows remain, from citing
+  instruments whose context supplies no matching qualifier.
+- Federal counted-not-checked: 876 -> 894 (Canadian
+  Aviation Regulations reclassed as federal, 3 references;
+  the rest from capture repairs forming complete federal
+  names).
+- Internal references 12,066 -> 12,038; external
+  references 10,081 -> 10,090; enabling-act-target
+  reclassifications 313 -> 274 (references that used to
+  reclass now resolve directly). Defref faults unchanged
+  at 76; duplicates unchanged.

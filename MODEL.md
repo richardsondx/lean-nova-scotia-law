@@ -444,3 +444,109 @@ named-not-in-index-regs.csv) so the statutes fault CSVs stay
 byte-identical to the statutes-only build; results/duplicates.csv
 and results/table-refs.json cover both, with the table file
 keeping separate totals per kind.
+
+## Fix run 4 rulings (Dec 15, 2026, verifier 2 findings F-1 to F-3)
+
+### Amendment-instruction references (regulations)
+
+Some regulations do not state their own law directly. Their
+operative text adopts a named code and instructs amendments to
+it: the Nova Scotia Building Code Regulations adopt the
+National Building Code of Canada and the other national codes
+and print the amendment text ("Section 9.30 is added",
+"Sentence 3.8 is replaced by the following"), and the Fire
+Safety Regulations do the same for the National Fire Code.
+Ruling: a reference inside an amendment-instruction chunk
+belongs to the named code, not to the regulation. The
+regulation parser identifies such instruments from evidence in
+their own text (a definition of the form '"X Code" means the
+<full code name>, as adopted', a heading "Amendments to ... of
+<named code>", or an adoption sentence for the named code),
+marks chunks that carry amendment instructions (amendment-list
+headings; a code unit such as Section, Sentence, Article or
+Clause tied to the named code with an amendment verb; a
+"Substituted Section N" line; a table-of-contents entry for a
+code section; and the text that follows such a trigger until
+the next section or heading, which is the code text being
+added or substituted). Internal references extracted from
+those chunks stay in the kernel computation and are also
+recorded per instrument as amendment-instruction references,
+naming the code. In the fault lists they are split out of the
+headline internal faults into
+results/internal-faults-regs-amendment-instruction.csv, with
+the count kept as amendment_instruction_refs in
+results/counts.json. The headline regulations internal fault
+list is direct internal faults only. Only the two instruments
+above showed the evidence pattern in this corpus; the rule is
+evidence-based, so a further instrument of the same kind is
+split only when its own text carries the same evidence.
+
+### Cross-context faults (statutes)
+
+The regulations cross-context split now applies to statutes
+too: an internal fault row whose target label exists as a
+section of the same instrument under another context (another
+Part, in the Companies Act cases) is a cross-context row, not
+a direct fault. Statutes cross-context rows go to
+results/internal-faults-cross-context.csv, counted as
+cross_context_faults. The headline statutes internal fault
+list is direct internal faults only.
+
+### Short-form and variant name resolution
+
+Before a cited name is recorded as not-in-index, resolution
+tries, in order: (a) an exact title match against the combined
+index (statutes plus regulations; the statutes parser loads
+the regulations titles as a second pass, so the build order
+is parse.py, parse_regs.py, parse.py, generate.py); (b) a
+variant match: Service/Services toggled, a redundant "Act"
+before "Regulations" dropped, or consecutive duplicate words
+removed (the editorial-correction form, "Proceedings Against
+[against] the Crown Act"); (c) a short-form match, only where
+a qualifier supplied by the citing instrument's context is
+the missing prefix of exactly one in-index title: for a
+regulation, its enabling Act first, then its own title; for a
+statute, its own title. A name that is merely the tail of
+exactly one in-index title does not resolve without the
+qualifier: "Housing Act" is the tail of the Preston Area
+Housing Act, but the citing Acts mean a former Housing Act;
+"Loan Companies Act" is the tail of the Trust and Loan
+Companies Act, but the citations mean the federal Act. Names
+that fail all three steps stay not-in-index, and garbled
+captures are rejected by the existing garble tests. Resolved
+counts are recorded per corpus as short_form_resolved_refs
+and short_form_resolved_names in the parser stats and in
+results/counts.json.
+
+### Other-instrument reference shapes
+
+Fix run 4 extended the other-instrument masking and tying by
+shape, with no instrument names special-cased. The shapes:
+reference lists whose segments repeat the unit keyword or are
+bare labels ("Section 39 and clause 40(b) of the X Act",
+"subsections 80(1), 530(4) or 530(4A) of the X Act",
+"Subsections 118.6(1) and (3) of the Federal Act"); a decimal
+label carrying its sentence period before "of"; titles of the
+form "<X> Act Implementation (<jurisdiction>) Act", matched
+whole; "Section N of the Revised Statutes, <year>, the <Act>";
+"Division ... of Part ... of the X Act"; "section N hereof"
+inside a schedule agreement (the agreement's own section);
+"Sections A to B, is repealed" (a repeal instruction, not a
+reference); a colon list of provisions of a named Act ("the
+following provisions of the X Act apply ...: (a) Section
+6 ..."), which sets the carried list name; and bare references
+tied to an instrument named earlier in the same chunk (a
+masked other-instrument span, or "that Act" anchored to the
+last instrument named before it), which resolve as internal
+only when the label exists in the citing instrument and as
+external references to the tied instrument otherwise. A
+reference followed by "of this Act" is never tied. Inside a
+quoted amendment of a former Act ("Chapter N of the Revised
+Statutes ... is amended by adding"), bare references are the
+former Act's and are stripped for the rest of that section.
+In PDF text, a line that ends mid-name (a function word, or
+"of the" plus capitals with no closing name word) joins the
+next line before extraction. In HTML, italic spans separated
+only by an editorial bracket join into one capture; ordinary
+adjacent italic spans stay separate, and struck-through text
+inside an italic capture is dropped.

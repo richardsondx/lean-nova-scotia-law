@@ -23,18 +23,22 @@ import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parse import (LABEL, ROMAN, marker_sub, DEF_PAT, FEDERAL_NAMES, RULES_NAMES, FORMER_NAMES,
                    norm_title, parse_pdf_text, mask_other_instruments, clean_title,
-                   expand_external_name)
+                   expand_external_name, extract_tied, _join_editorial_italics)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src-data")
 
 def clean_text_regs(raw):
     raw = re.sub(r'<font[^>]*size="-2"[^>]*>.*?</font>', " ", raw, flags=re.S | re.I)
+    raw = _join_editorial_italics(raw)  # Fix run 4: bracket-gap italic spans join, as in parse.py
     # Fix run 3 (Fix C): "(Canada)" immediately after the italic span,
     # outside the tags, belongs to the name, as in parse.py.
+    # Fix run 4: struck text inside an italic capture is dropped, as
+    # in parse.py (chunk text itself is not stripped).
     italics = []
     for m in re.finditer(r"<(?:em|i)>(.*?)</(?:em|i)>(\s*\(Canada\))?", raw, flags=re.S | re.I):
-        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        _inner = re.sub(r"<s>.*?</s>", " ", m.group(1), flags=re.S | re.I)
+        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", _inner)).strip()
         if m.group(2):
             nm = nm + " (Canada)"
         italics.append(nm)
@@ -116,6 +120,82 @@ def parse_reg_html(entry, raw):
     sections = []
     defs = []
     raw_refs = []
+    amendment_refs = []  # Fix run 4 (Fix E): [site, target, code name]
+    # Fix run 4 (Fix E): amendment-instruction instruments. An
+    # instrument belongs to this class when its own text states that
+    # it adopts a named code or amends a named code: a definition of
+    # the form '"X Code" means the <full name>, as adopted', a
+    # heading 'Amendments to ... of <named code>', or an adoption
+    # sentence 'The <named code> as modified in this Part is
+    # adopted'. Evidence found in this corpus: the Nova Scotia
+    # Building Code Regulations (definitions adopting the National
+    # Building Code of Canada, the National Energy Code of Canada
+    # for Buildings, the National Farm Building Code of Canada and
+    # the National Plumbing Code of Canada, plus 'Amendments to
+    # Part N of Division B of National Building Code' headings) and
+    # the Fire Safety Regulations ('The National Fire Code as
+    # modified in this Part is adopted ... as the Fire Code', plus a
+    # definition adopting the National Building Code of Canada).
+    _full = " ".join(c["text"] for c in chunks)
+    amend_codes = []
+    for m in re.finditer(r'means the ([A-Z][^,;]{3,90}?),\s+as adopted', _full):
+        if "Code" in m.group(1) and m.group(1).strip() not in amend_codes:
+            amend_codes.append(m.group(1).strip())
+    for m in re.finditer(r'Amendments to [^.]{0,120}?(National [A-Za-z ]*?Code)\b', _full):
+        if m.group(1).strip() not in amend_codes:
+            amend_codes.append(m.group(1).strip())
+    for m in re.finditer(r'The (National [A-Za-z ]*?Code) as modified in this Part is adopted', _full):
+        if m.group(1).strip() not in amend_codes:
+            amend_codes.append(m.group(1).strip())
+    _default_code = None
+    if amend_codes:
+        _default_code = amend_codes[0]
+        for _kw in ("Fire", "Building"):
+            if _kw in entry.get("title", ""):
+                for c in amend_codes:
+                    if _kw in c:
+                        _default_code = c; break
+    _AMEND_VERB = r"(?:added|replaced|repealed|amended|deleted|substituted)"
+    # amendment-instruction trigger: a code unit tied to the named
+    # code with an amendment verb ("Subsection 3.1.5. (Part 3 of
+    # Division B) of the National Building Code is amended by
+    # adding...", "Part 9 of Division B of the National Building
+    # Code is amended...", "Section 3.8. (Accessibility) of Division
+    # B of the National Building Code is replaced...")
+    AMEND_TRIGGER = re.compile(
+        rf"(?:Sections?|Subsections?|Articles?|Parts?|Divisions?|Tables?|Sentences?)\s+{LABEL}\.?\s*(?:\([^)]*\)\s*)?(?:of\s+Division\s+\S+\s+)?of\s+the\s+[^.]{{0,70}}?(?:Code|NBC|NFC)\b[^.]{{0,60}}?\b(?:is amended|is replaced|is repealed|amended by adding|replaced with)\b".replace("{{", "{").replace("}}", "}"))
+    amend_text = [False]  # amendment text state: chunks after a trigger, until the next section
+    def is_amend_chunk(t):
+        if not amend_codes:
+            return False
+        if amend_text[0]:
+            return True
+        if re.search(r"Amendments to [^.]{0,120}?Code\b", t):
+            return True
+        if re.search(rf"(?:Sections?|Subsections?|Articles?|Sentences?|Clauses?|Tables?)\s+{LABEL}\.?\s*(?:\([^)]*\)\s*)?(?:and\s+{LABEL}\.?\s*(?:\([^)]*\)\s*)?)?{_AMEND_VERB}\b", t):
+            return True
+        if AMEND_TRIGGER.search(t):
+            return True
+        if re.search(rf"Substituted Section\s+{LABEL}", t):
+            return True
+        # table-of-contents / list entry for a code unit: the whole
+        # chunk is 'Section <decimal label>. (<title>)' with no
+        # sentence of the regulation's own
+        m = re.match(rf"(?:Section|Article)\s+({LABEL})\.?\s+\(?[A-Z]", t)
+        if m and "." in m.group(1) and len(t) < 110:
+            return True
+        return False
+    def code_for_chunk(t):
+        for c in amend_codes:
+            if c in t:
+                return c
+        if "National Fire Code" in t or "NFC" in t:
+            for c in amend_codes:
+                if "Fire" in c: return c
+        if "National Building Code" in t or "NBC" in t:
+            for c in amend_codes:
+                if "Building" in c: return c
+        return _default_code
     mask_state = {}  # colon-list instrument name carried across chunks
     table_ref_count = 0
     for tt in table_texts:
@@ -180,7 +260,15 @@ def parse_reg_html(entry, raw):
             return
         def _emit(name):
             raw_refs.append((s, "external-name", name, None)); named_here.append(name)
-        text = mask_other_instruments(text, _emit, mask_state)  # Fix 3: mask before ranges
+        _amend = is_amend_chunk(text)  # Fix run 4 (Fix E)
+        if _amend and AMEND_TRIGGER.search(text):
+            # the trigger chunk opens amendment text: the chunks
+            # that follow, until the next section of the regulation,
+            # are the code text being added or substituted
+            amend_text[0] = True
+        _before = len(raw_refs)
+        text = mask_other_instruments(text, _emit, mask_state, tie=True)  # Fix 3: mask before ranges
+        text = extract_tied(text, s, raw_refs)
         # Fix run 3 (Fix D): chapter spans stripped before the range
         # rule, as in the statutes parser.
         text = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Rr]egulations?)\s+{LABEL}(?:\s+to\s+{LABEL})?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", text)
@@ -249,6 +337,18 @@ def parse_reg_html(entry, raw):
             if norm_title(name) in named_norms:
                 continue  # already captured as an external-name ref
             raw_refs.append((s, "external", name, None))
+        if _amend:
+            # Fix run 4 (Fix E): references extracted from an
+            # amendment-instruction chunk of an adopting/amending
+            # instrument belong to the named code, not to this
+            # regulation. They stay in raw_refs (the kernel fault
+            # computation is unchanged) and are also recorded here
+            # so generate.py can split them out of the headline
+            # internal fault list into their own file and count.
+            _code = code_for_chunk(text)
+            for (s2, k2, t2, h2) in raw_refs[_before:]:
+                if k2 == "internal":
+                    amendment_refs.append([s2, t2, _code])
 
     for ch in chunks:
         text = ch["text"]
@@ -266,17 +366,20 @@ def parse_reg_html(entry, raw):
         fm = re.match(r"^(?:FORM|Form)\s+([0-9]+[A-Za-z]?|[A-Z])\b\s*[-:.]?\s*(.*)$", text)
         if pm and len(text) <= 80 and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text) and len(text.split()) <= 12:
             ctx = "part" + pm.group(1); cur = None
+            amend_text[0] = False  # Fix run 4: heading ends amendment text
             last_key.pop(ctx, None)  # Fix B: fresh heading, fresh sequence
             block_stats["part_headings"] = block_stats.get("part_headings", 0) + 1
             continue
         if sm and len(text) <= 80 and (sm.group(1) or text.isupper()) and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text):
             sch_n += 1
             ctx = "sch" + (sm.group(1) if sm.group(1) else str(sch_n)); cur = None
+            amend_text[0] = False
             last_key.pop(ctx, None)
             block_stats["schedule_headings"] = block_stats.get("schedule_headings", 0) + 1
             continue
         if fm and len(text) <= 80 and not re.search(rf"\b[Ss]ection\s+{LABEL}\b", text):
             ctx = "form" + fm.group(1); cur = None
+            amend_text[0] = False
             last_key.pop(ctx, None)
             block_stats["form_headings"] = block_stats.get("form_headings", 0) + 1
             continue
@@ -309,6 +412,7 @@ def parse_reg_html(entry, raw):
                         break
                 cur = {"ctx": ctx, "label": label, "subs": [], "_chars": len(text)}
                 sections.append(cur)
+                amend_text[0] = False  # Fix run 4: a new section ends amendment text (add_refs re-sets it if this chunk is itself a trigger)
                 last_key[ctx] = key
                 if sec_m.group(2):
                     cur["subs"].append(f"ss:({sec_m.group(2)})")
@@ -359,11 +463,14 @@ def parse_reg_html(entry, raw):
                 site_remap[f"{s['ctx']}:{s['label']}"] = f"body:{s['label']}"
                 s["ctx"] = "body"
     new_refs = [(site_remap.get(s, s), k, t, h) for (s, k, t, h) in raw_refs]
+    amendment_refs = [[site_remap.get(a[0], a[0]), a[1], a[2]] for a in amendment_refs]
     for s in sections:
         s.pop("_chars", None)
     return {"title": page_title, "sections": sections, "defs": defs,
             "raw_refs": new_refs, "table_ref_count": table_ref_count,
-            "block_stats": block_stats, "source": "html"}
+            "block_stats": block_stats, "source": "html",
+            "amendmentInstructionRefs": amendment_refs,
+            "amendmentCodes": amend_codes}
 
 # Fix run 3 (Fix C): a trailing "(Canada)" is part of the name, so
 # the suffix test allows it after the name word.
@@ -380,7 +487,11 @@ def main():
     FEDERAL_REG_NAMES = {"Hazardous Products Regulations", "Income Tax Regulations",
                          "Hazardous Materials Information Review Act", "National Building Code",
                          "Nova Scotia Building Code", "National Energy Code",
-                         "Canada Labour Code", "Food and Drug Regulations"}
+                         "Canada Labour Code", "Food and Drug Regulations",
+                         # Fix run 4 (Fix G): federal regulation under
+                         # the Aeronautics Act (Canada), sampled as an
+                         # external fault by verifier 2 (sample 113)
+                         "Canadian Aviation Regulations"}
     st_index = statutes["index"]
     st_titles = {}
     for r in statutes["instruments"]:
@@ -461,6 +572,40 @@ def main():
         _ls = {s["label"] for s in sr["sections"]}
         st_label_sets.setdefault(norm_title(sr["title"]), _ls)
         st_label_sets.setdefault(norm_title(sr["page_title"]), _ls)
+    # Fix run 4 (Fix G): short-form resolution, same rule as the
+    # statutes parser (MODEL.md): exact title first, then variants,
+    # then a short-form match where an in-index title ends with the
+    # cited name, disambiguated by the citing regulation's enabling
+    # Act (then its own title) as the qualifier, accepted only when
+    # exactly one candidate remains.
+    def resolve_short_form(name, qualifiers):
+        # Fix run 4 (Fix G), tightened after a context audit (see
+        # parse.py): the qualifier is required. Candidates are
+        # in-index titles ending with the cited name; a candidate
+        # counts only when it also starts with a qualifier (the
+        # citing regulation's enabling Act first, then its own
+        # title), and exactly one such candidate must remain.
+        nn = norm_title(name)
+        cands = [t for t in title_to_entry if t != nn and t.endswith(" " + nn)]
+        for q in qualifiers:
+            if q:
+                qq = [t for t in cands if t.startswith(norm_title(q) + " ")]
+                if len(qq) == 1:
+                    return title_to_entry[qq[0]]
+        return None
+    def name_variants(name):
+        vs = []
+        v = re.sub(r"\bServices\b", "Service", name)
+        if v != name: vs.append(v)
+        v = re.sub(r"\bService\b", "Services", name)
+        if v != name: vs.append(v)
+        v = re.sub(r"\s+Act\s+(Regulations|Regulation)$", r" \1", name)
+        if v != name: vs.append(v)
+        # Editorial-correction variant (fix run 4, as in parse.py).
+        words = name.split()
+        dedup = [w for i, w in enumerate(words) if i == 0 or w.lower() != words[i - 1].lower()]
+        if len(dedup) != len(words): vs.append(" ".join(dedup))
+        return vs
     out = []
     stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0, "garble_filtered": 0, "enabling_act_reclassified": 0}
     for r in instruments:
@@ -476,6 +621,15 @@ def main():
         _en_labels = st_label_sets.get(norm_title(_enabling), set()) if _enabling else set()
         _reg_labels = {l for (c, l) in ids}
         for (site, kind, target, hint) in r["raw_refs"]:
+            if kind == "internal-tied":
+                # Fix run 4: chunk-tied bare reference (see
+                # mask_other_instruments in parse.py). Internal when
+                # the label exists in this regulation; otherwise an
+                # external reference to the tied instrument.
+                if target in _reg_labels:
+                    kind = "internal"; hint = None
+                else:
+                    kind = "external-name"; target = hint; hint = None
             if kind == "internal":
                 is_range_end = (hint == "range-end")
                 if hint and not is_range_end:
@@ -535,6 +689,24 @@ def main():
                             external.append([site, _ch, index.index(_ch) if _ch in index else len(index)])
                             continue
                     ch = title_to_entry.get(norm_title(name))
+                    if not ch:
+                        # Fix run 4 (Fix G): variants, then the
+                        # documented short-form match (qualifier:
+                        # this regulation's enabling Act, then its
+                        # own title), before not-in-index.
+                        for v in name_variants(name):
+                            ch = title_to_entry.get(norm_title(v))
+                            if ch:
+                                stats["short_form_resolved"] = stats.get("short_form_resolved", 0) + 1
+                                _sn = stats.setdefault("short_form_resolved_names", {})
+                                _sn[name] = _sn.get(name, 0) + 1
+                                break
+                    if not ch:
+                        ch = resolve_short_form(name, [_enabling, r["index_title"]])
+                        if ch:
+                            stats["short_form_resolved"] = stats.get("short_form_resolved", 0) + 1
+                            _sn = stats.setdefault("short_form_resolved_names", {})
+                            _sn[name] = _sn.get(name, 0) + 1
                     if not ch and norm_title(name) in _inv_titles:
                         stats["known_index_refs"] += 1
                         continue
@@ -551,6 +723,8 @@ def main():
                     "internalRefs": internal, "externalRefs": external,
                     "defRefs": defrefs, "rangeEnds": range_ends,
                     "enablingActReclassified": enabling_reclassified,
+                    "amendmentInstructionRefs": r.get("amendmentInstructionRefs", []),
+                    "amendmentCodes": r.get("amendmentCodes", []),
                     "table_ref_count": r["table_ref_count"],
                     "block_stats": r["block_stats"],
                     "chapter_unresolved": r.get("chapter_unresolved", False)})

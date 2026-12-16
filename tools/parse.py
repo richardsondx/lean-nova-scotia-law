@@ -25,13 +25,44 @@ DATA = os.path.join(ROOT, "src-data")
 LABEL = r"\d+[A-Z]{0,3}(?:\.\d+)?"  # Fix 1: widened label grammar (audit Items 1,4,6)
 ROMAN = {"i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii","xiii","xiv","xv","xvi","xvii","xviii","xix","xx"}
 
+def merge_italic_fragments(frags):
+    """Kept for import compatibility; fragment joining is done at
+    the raw level (see clean_text), not by joining captures."""
+    return frags
+
+def _join_editorial_italics(raw):
+    """Fix run 4: join italic spans separated only by an editorial
+    bracket (a struck word replaced by a bracketed correction, as
+    in the Personal Health Information Act's "Proceedings
+    <s>Against</s> [against] the Crown Act", printed as three spans
+    "Proceedings" / "against" / "the Crown Act"). Only a bracket
+    gap joins spans; ordinary adjacent italic spans (two different
+    instrument names in one chunk, form-field italics before a
+    name) stay separate. An earlier version of this fix joined
+    consecutive captures until a name word appeared, which merged
+    distinct names and form text into garbled captures ("Minimum
+    Wage Order (General) Labour Standards Code", "(name of child)
+    Children and Family Services Act"); caught by the fix run 4
+    fault diff and replaced by this raw-level rule."""
+    raw = re.sub(r"</(?:em|i)>\s*\[?\s*<(?:em|i)>", " ", raw, flags=re.S | re.I)
+    raw = re.sub(r"</(?:em|i)>\s*\]?\s*<(?:em|i)>", " ", raw, flags=re.S | re.I)
+    return raw
+
 def clean_text(raw):
     raw = re.sub(r'<font[^>]*size="-2"[^>]*>.*?</font>', " ", raw, flags=re.S | re.I)
+    raw = _join_editorial_italics(raw)
     # Fix run 3 (Fix C): a "(Canada)" printed immediately after the
     # italic span, outside the tags, belongs to the name.
+    # Fix run 4: inside an italic capture only, struck-through text
+    # is deleted text and is dropped ("Proceedings <s>Against</s>"
+    # is the name fragment "Proceedings", the replacement word being
+    # printed in brackets after the span). The chunk text itself is
+    # NOT stripped: bold section labels also use <s> for the old
+    # label, and the model's label is the first printed label.
     italics = []
     for m in re.finditer(r"<(?:em|i)>(.*?)</(?:em|i)>(\s*\(Canada\))?", raw, flags=re.S | re.I):
-        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        _inner = re.sub(r"<s>.*?</s>", " ", m.group(1), flags=re.S | re.I)
+        nm = htmllib.unescape(re.sub(r"<[^>]+>", "", _inner)).strip()
         if m.group(2):
             nm = nm + " (Canada)"
         italics.append(nm)
@@ -110,14 +141,77 @@ _NAME_ALT = (r"(?:[A-Z][A-Za-z0-9'&\- ]{0,110}?(?:Act|Code|Charter|Regulations|R
              r"|federal\s+[A-Z][A-Za-z0-9'&\- ]{0,110}?(?:Act|Code|Charter|Regulations|Regulation)(?:\s*\(Canada\))?"
              r"|federal\s+[a-z][A-Za-z0-9'&\- ]{0,110}?(?:regulations|regulation|Act|Code)"
              r"|Federal Act|federal Act|that Act|former Act|said Act|Charter)")
+# Fix run 4 note: an intermediate version of this run widened the
+# name grammar to 220 chars with brackets and parentheses in the
+# class. The fault diff showed it capturing form-template text and
+# merged name pairs as names ("(name of child) Children and Family
+# Services Act", "Minimum Wage Order (General) Labour Standards
+# Code", 51 rows), so the widening was reverted: long and
+# bracketed titles are handled by the dedicated IMPL_MASK shape
+# below, not by the general name grammar.
+_NAME_RE = re.compile(_NAME_ALT)
+# Fix run 4 (Fix F): the segment grammar is generalised. A list
+# segment may repeat the keyword ("Section 39 and clause 40(b) of
+# the Public Service Superannuation Act", "Section 17 and subsection
+# 104(2) of the Health Protection Act"), may be a bare label with an
+# alphanumeric parenthesis ("subsections 80(1), 530(4) or 530(4A) of
+# the Municipal Government Act"), or may be a bare parenthesis
+# continuing the first label ("Subsections 118.6(1) and (3) of the
+# Federal Act"). The name alternative now also spans long titles
+# with editorial brackets (the offshore accord Act, over 110 chars).
+_SEG = rf"(?:(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+)?{LABEL}(?:\s*\([^)]{{1,8}}\))?"
 MASK_INSTR = re.compile(
     r"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+"
-    rf"(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?"
-    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?" r")*"
-    r"(?:\s+(?:and|or)\s+" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+(?:and|or)\s+\(\d+\))?" r")?"
+    # Fix run 4: a decimal label may carry its sentence period
+    # before "of" ("Section 2.8. of the National Fire Code",
+    # "Section 3.8. of the National Building Code")
+    rf"{LABEL}(?:\s*\([^)]{{1,8}}\))?\.?"
+    rf"(?:\s*(?:,|and|or)\s+{_SEG}|\s+(?:and|or)\s+\(\d+\))*"
     r"\s+of\s+(?:the\s+|that\s+)?"
     rf"({_NAME_ALT})"
     r"(?=[\s,.;:)\]]|$)")
+# Fix run 4 (Fix F): subsection-of-section nested form naming an
+# instrument at the end ("Subsections (2), (3) and (4) of Section
+# 120 and Sections 121 and 122 of the Planning Act").
+NESTED2_MASK = re.compile(
+    rf"\b(?:[Ss]ubsections?|[Ss]ections?)\s+\(\d+\)(?:\s*,\s*\(\d+\))*(?:\s+and\s+\(\d+\))?"
+    rf"\s+of\s+(?:[Ss]ection\s+)?{LABEL}(?:\s*\([^)]{{1,8}}\))?"
+    rf"(?:\s+(?:and|or)\s+(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\([^)]{{1,8}}\))?)*"
+    rf"\s+of\s+(?:the\s+)?({_NAME_ALT})(?=[\s,.;:)\]]|$)")
+# Fix run 4 (Fix F): titles of the form "<X> Act Implementation
+# (<jurisdiction>) Act" contain an early "Act", so the lazy name
+# match in MASK_INSTR stops at the inner Act and truncates the
+# title (the offshore accord Act, cited in the Freedom of
+# Information and Protection of Privacy Act and the Offshore
+# Petroleum Royalty Act). This shape is matched first, whole.
+IMPL_MASK = re.compile(
+    r"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+"
+    rf"{LABEL}(?:\s*\([^)]{{1,8}}\))?"
+    rf"(?:\s*(?:,|and|or)\s+{_SEG}|\s+(?:and|or)\s+\(\d+\))*"
+    r"\s+of\s+(?:the\s+)?"
+    r"([A-Z][A-Za-z0-9'&\- \[\]\(\)]{0,220}?Act\s+Implementation\s+\([^)]{1,30}\)\s+Act)"
+    r"(?=[\s,.;:)\]]|$)")
+# Fix run 4 (Fix F): "Section 65 of the Revised Statutes, 1967, the
+# Controverted Elections Act": the instrument is named after its
+# Revised Statutes citation.
+RS_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\([^)]{{1,8}}\))?"
+    rf"\s+of\s+the\s+Revised Statutes,?\s*\d{{4}},?\s+the\s+({_NAME_ALT})(?=[\s,.;:)\]]|$)")
+# Fix run 4 (Fix F): "section 218.1 or Division IV.1 of Part IX of
+# the Excise Tax Act (Canada)": the tie to the named instrument runs
+# through a Division / Part reference.
+DIV_PART_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\([^)]{{1,8}}\))?"
+    rf"(?:\s+(?:and|or)\s+Division\s+\S+)?\s+of\s+(?:Division\s+\S+\s+of\s+)?Part\s+\S+\s+of\s+(?:the\s+)?({_NAME_ALT})(?=[\s,.;:)\]]|$)")
+# Fix run 4 (Fix F): "section 7 hereof" in a schedule agreement is
+# the agreement's own section, not the Act's.
+HEREOF_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?)\s+{LABEL}(?:\s*\([^)]{{1,8}}\))?\s+hereof\b")
+# Fix run 4 (Fix F): "Sections 9A to 9D, is repealed" (Probate Act
+# s. 107(1), of the former Act named by chapter in the same chunk):
+# a repeal statement about another instrument, not a reference.
+REPEAL_RANGE_MASK = re.compile(
+    rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}\s+to\s+{LABEL}\s*,\s*is repealed\b")
 # Fix run 3 (Fix D): nested form "Section 90 and subsection (1) of
 # Section 91 of the Income Tax Act": the inner "of Section M" sits
 # inside the span before the instrument name.
@@ -152,47 +246,102 @@ RANGE_MASK = re.compile(
     rf"\b[Ss]ections?\s+{LABEL}\s+to\s+{LABEL}(?:\s+and\s+{LABEL}(?:\s*\(\d+\))?)?\s+of\s+(?:the\s+)?"
     rf"({_NAME_ALT})(?=[\s,.;:)\]]|$)")
 
-def mask_other_instruments(text, emit, state=None):
+def mask_other_instruments(text, emit, state=None, tie=False):
     """Fix 3: mask other-instrument spans BEFORE range/hint/plain rules.
     emit(name) records an external-name reference where named.
     state (optional dict) carries a colon-list name across chunks:
     after a chunk naming an instrument before a colon list, following
     list-item chunks that consist of a marker plus "section N" /
     "subsection N(M)" belong to that instrument (Civil Forfeiture
-    Act sch. 1 shape, where each list item is its own chunk)."""
+    Act sch. 1 shape, where each list item is its own chunk).
+    Fix run 4 (tie=True): masked spans leave a placeholder instead of
+    a blank. A bare section/subsection reference AFTER the last
+    placeholder in the same chunk is tied to that span's instrument:
+    it is replaced by a \\x01label|name\\x01 marker and the caller
+    records it as an internal-tied reference, which resolves as
+    internal when the label exists in the citing instrument and as
+    an external reference to the tied instrument when it does not
+    (Income Tax Act "subsection 118.6(3)" after "of the Federal
+    Act"; Condominium Act "clause (e) of Section 17A" after "Section
+    13 of that Act", whose antecedent is the last instrument named
+    before "that Act" in the chunk)."""
     if state is not None and state.get("list_name"):
         if re.match(r"^\((?:[ivx]{1,4}|[a-z])\)\s+(?:[Ss]ection|[Ss]ubsection)\b", text):
             return re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?", " ", text)
-        state["list_name"] = None
+        # Fix run 4 (Fix F): a list item that names a Part or a
+        # clause instead of a Section ("(g) Part IV (registration);"
+        # in the Liens Act s. 24 list) is still a list item: it does
+        # not end the list, so the carried name stays set and the
+        # chunk falls through to normal masking below. Only a chunk
+        # that is not a list item at all clears the carried name.
+        # (An earlier version of this rule returned the chunk
+        # unmasked, which unmasked federal references in definition
+        # list items of the Income Tax Act and the Sales Tax Act;
+        # caught by the fix run 4 fault diff.)
+        if not re.match(r"^\((?:[ivx]{1,4}|[a-z]|[A-Z]|\d+)\)\s+", text):
+            state["list_name"] = None
+    antecedent = None
+    if tie:
+        mt = re.search(r"\bof\s+that\s+Act\b", text)
+        if mt:
+            cands = [c.group(0).strip() for c in _NAME_RE.finditer(text[:mt.start()])]
+            cands = [c for c in cands if c not in ("that Act", "former Act", "said Act",
+                                                   "Federal Act", "federal Act", "Charter")]
+            if cands:
+                antecedent = cands[-1]
+    placeholders = []  # name per placeholder index
+    def ph(name):
+        placeholders.append(name)
+        return f"\x00{len(placeholders) - 1}\x00"
     def rep(m):
         name = m.group(1).strip()
         if name in ("Act", "Code"):
             return m.group(0)  # bare "of the Act": caller's own-Act rule handles it
         if name in ("former Act", "that Act", "said Act"):
-            return " "  # unnamed predecessor / antecedent: masked, not emitted
+            # unnamed predecessor / antecedent: masked, not emitted;
+            # with tie, an antecedent name found in the chunk still
+            # anchors later bare references in the chunk.
+            if tie and antecedent:
+                return ph(antecedent)
+            return " "
         if name == "Charter":
             emit("Canadian Charter of Rights and Freedoms")
+            name = "Canadian Charter of Rights and Freedoms"
         elif name.lower() == "federal act":
             # Fix run 3 (Fix A): a generic federal reference is NEVER
             # assigned a specific instrument name. It is emitted under
             # the generic label "Federal Act", which the resolution
             # step classes as federal counted-not-checked.
             emit("Federal Act")
+            name = "Federal Act"
         else:
             emit(name)
-        return " "
+        return ph(name) if tie else " "
     def list_rep(m):
         emit(m.group(1).strip())
-        return " "
+        return ph(m.group(1).strip()) if tie else " "
     text = AMEND_NOTE.sub(" ", text)
     text = ARTICLES_MASK.sub(" ", text)
+    text = HEREOF_MASK.sub(" ", text)
+    text = REPEAL_RANGE_MASK.sub(" ", text)
     text = NESTED_MASK.sub(rep, text)
+    text = NESTED2_MASK.sub(rep, text)
+    text = IMPL_MASK.sub(rep, text)
+    text = RS_MASK.sub(rep, text)
     text = LIST_MASK.sub(list_rep, text)
+    text = DIV_PART_MASK.sub(rep, text)
     text = RANGE_MASK.sub(rep, text)
     text = MASK_INSTR.sub(rep, text)
     # instrument named before the numbers (list forms, Civil Forfeiture class):
     # "provisions of the Criminal Code (Canada): (iv) section 153.1, ..."
     m = re.search(r"\bof\s+the\s+([A-Z][A-Za-z0-9'&\- ]{0,60}?(?:Act|Code)(?:\s*\(Canada\))?)\s*[:;,]", text)
+    if not m:
+        # Fix run 4 (Fix F): "the following provisions of the
+        # Personal Property Security Act apply, with any necessary
+        # modification, to a lien ... : (a) Section 6 ..." (Liens
+        # Act s. 24): the name is followed by a verb phrase before
+        # the colon that opens the list.
+        m = re.search(rf"\bprovisions of the ({_NAME_ALT})\b[^:]{{0,180}}:", text)
     if m:
         emit(m.group(1).strip())
         if state is not None:
@@ -203,7 +352,30 @@ def mask_other_instruments(text, emit, state=None):
         tail = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?", " ", tail)
         tail = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}\s+to\s+{LABEL}\b", " ", tail)
         text = head + tail
+    if tie and placeholders:
+        idxs = list(re.finditer(r"\x00(\d+)\x00", text))
+        if idxs:
+            last = idxs[-1]
+            tname = placeholders[int(last.group(1))]
+            head, tail = text[:last.start()], text[last.end():]
+            def _tie(m2):
+                return f"\x01{m2.group(1)}|{tname}\x01"
+            # a reference explicitly tied to "this Act" is internal
+            # by its own words and is never tied to the named
+            # instrument (Electricity Plan Implementation (2015)
+            # Act s. 34: "as enacted by Section 31 of this Act"
+            # after a Public Utilities Act mention)
+            tail = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+({LABEL})(?:\s*\([^)]{{1,8}}\))?(?![0-9A-Za-z])(?!\s+of\s+this\s+Act\b)", _tie, tail)
+            text = head + " " + tail
+        text = re.sub(r"\x00\d+\x00", " ", text)
     return text
+
+def extract_tied(text, site, raw_refs):
+    """Pull \\x01label|name\\x01 markers (see mask_other_instruments,
+    tie pass) out of a masked chunk as internal-tied references."""
+    for m in re.finditer(r"\x01([^|]+)\|([^\x01]+)\x01", text):
+        raw_refs.append((site, "internal-tied", m.group(1), m.group(2)))
+    return re.sub(r"\x01[^|]+\|[^\x01]+\x01", " ", text)
 
 # Audit-2 Item 5: external garble filter. An italic capture is rejected
 # as an instrument name when it is a sentence fragment: it contains a
@@ -337,12 +509,33 @@ def parse_html_instrument(entry, raw):
             return "frontmatter"
         return f"{cur['ctx']}:{cur['label']}"
 
+    amend_quote = [False]  # Fix run 4 (Fix F): amendment-quotation state
     def add_refs(text, italics, in_table=False):
         s = site()
         def emit(name):
             raw_refs.append((s, "external-name", re.sub(r"\s+", " ", name).strip(), None))
+        # Fix run 4 (Fix F): amendment-quotation blocks. A section
+        # that amends a former Act by adding sections to it ("Chapter
+        # 508 of the Revised Statutes, 1989, the Workers'
+        # Compensation Act, is amended by adding immediately after
+        # Section 9 the following Section:") quotes the former Act's
+        # own text for the rest of the section: its section
+        # references (the added ss. 9A, 38A, 38B and their internal
+        # cross-references) belong to the former Act, not to this
+        # one. The state is set by the trigger chunk, cleared when a
+        # new section of this Act starts (the chunk loop clears it
+        # before calling add_refs for a section-start chunk, and the
+        # trigger check here re-sets it when the section-start chunk
+        # is itself the trigger, as at Workers' Compensation Act
+        # s. 275).
+        if re.search(r"Chapter \d+ of the Revised Statutes[^.]{0,80}?\bis amended by adding\b", text):
+            amend_quote[0] = True
+            block_stats["amendment_quote_chunks"] = block_stats.get("amendment_quote_chunks", 0) + 1
         # Fix 3: mask other-instrument references FIRST (before ranges/hints)
-        text2 = mask_other_instruments(text, emit, mask_state)
+        text2 = mask_other_instruments(text, emit, mask_state, tie=True)
+        text2 = extract_tied(text2, s, raw_refs)
+        if amend_quote[0]:
+            text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?)\s+{LABEL}(?:\s*\([^)]{{1,8}}\))?", " ", text2)
         # Fix run 3 (Fix D): "Sections 9A to 9D of Chapter 359" names
         # another instrument by chapter; strip BEFORE the range rule
         # can read the range as internal.
@@ -438,6 +631,16 @@ def parse_html_instrument(entry, raw):
         # Fix 5: combined amendment stub "69 to 121 amendments" (CSAP):
         # split into single sections per MODEL.md combined-label rule
         stub = re.match(rf"^({LABEL})\s+to\s+({LABEL})\s+amendments?\b", text)
+        # Fix run 4 note (Fix F): this split stays bilingual-only.
+        # English-only Acts print the same stub shape for whole
+        # ranges (Municipal Fiscal Year Act "7 to 34 amendments",
+        # Labour Board Act, Traffic Safety Act); splitting those
+        # would manufacture sections the consolidation does not
+        # reproduce and would resolve references verifier 2 judged
+        # real (Municipal Fiscal Year Act s. 114). The Electricity
+        # Plan Implementation (2015) Act ss. 31 and 32 rows share
+        # this shape and are left in the internal list for the same
+        # reason (see GENERATOR-NOTES.md, fix run 4).
         if stub and bilingual:
             a = int(re.match(r"\d+", stub.group(1)).group(0)); b = int(re.match(r"\d+", stub.group(2)).group(0))
             for n in range(a, b + 1):
@@ -459,6 +662,7 @@ def parse_html_instrument(entry, raw):
         ss_m = SS_BOLD.match(bold) if bold else None
         if sec_m:
             drop_pending_if_dead()
+            amend_quote[0] = False  # Fix run 4: a new section ends any amendment quotation
             label = sec_m.group(1)
             body_text = text
             # repealed-only section: label plus a repeal note and nothing else
@@ -540,6 +744,7 @@ def parse_html_instrument(entry, raw):
                             sections.append(cur)
                             expected_plain[0] = _ip + 1
                             if pm2.group(2): cur["subs"].append(f"ss:({pm2.group(2)})")
+                            amend_quote[0] = False  # Fix run 4: new section ends amendment quotation
                             add_refs(text, ch["italics"])
                             continue
                     else:
@@ -652,7 +857,25 @@ def parse_pdf_text(entry, text):
     as content). No sequence guard."""
     sections = []; defs = []; raw_refs = []; cur = None
     seen = set()
+    # Fix run 4 (Fix F): PDF text wraps instrument names across
+    # lines ("Sections 24 to 31 of the Freedom of Information and
+    # Protection of" / "Privacy Act"). Join a line to the next when
+    # it ends mid-name (a function word, or "of the" plus a capital
+    # sequence with no closing name word) and the next line does not
+    # itself start a section or a marker.
+    _lines = []
     for ln in text.splitlines():
+        if _lines:
+            prev = _lines[-1]
+            _join = bool(re.search(r"\b(?:of|of the|and|the|to|in|by)\s*$", prev)) or (
+                bool(re.search(r"\bof\s+the\s+[A-Z][A-Za-z' ]+$", prev))
+                and not re.search(r"(?:Act|Code|Charter|Regulations|Regulation)\s*$", prev))
+            if _join and ln.strip() and not re.match(rf"^\s*{LABEL}\s+[A-Z(\"]", ln) \
+                    and not re.match(r"^\s*\((?:\d+|[a-z])\)\s", ln):
+                _lines[-1] = prev.rstrip() + " " + ln.strip()
+                continue
+        _lines.append(ln)
+    for ln in _lines:
         s = ln.strip()
         m = re.match(rf"^({LABEL})\s+(.+)$", s)
         if m:
@@ -691,7 +914,8 @@ def parse_pdf_text(entry, text):
             # 22, 23, 24, 25 and precision sample 88).
             def _emit_pdf(name, site=site):
                 raw_refs.append((site, "external-name", name, None))
-            s = mask_other_instruments(s, _emit_pdf)
+            s = mask_other_instruments(s, _emit_pdf, tie=True)
+            s = extract_tied(s, site, raw_refs)
             s = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s+to\s+{LABEL})?\s+of\s+(?:Chapter|chapter)\s+\S+(?:\s+of\s+the\s+(?:Revised\s+Statutes|Acts)[^.;]*)?", " ", s)
             for mm in re.finditer(rf"\b[Ss]ections?\s+({LABEL})(?:\s*\(\d+\))?", s):
                 raw_refs.append((site, "internal", mm.group(1), None))
@@ -811,6 +1035,78 @@ def main():
     for r in instruments:
         title_to_chapter.setdefault(norm_title(r["index_title"]), r["chapter"])
         title_to_chapter.setdefault(norm_title(r["title"]), r["chapter"])
+    # Fix run 4 (Fix G): statutes also cite regulations by name
+    # ("Petroleum Resources Regulations" in the Municipal
+    # Government Act). The statutes parser runs before the
+    # regulations parser on a first pass; on the documented second
+    # pass (parse.py, parse_regs.py, parse.py, generate.py) the
+    # regulations index from the first pass is loaded here so those
+    # names resolve against the full index, at their combined-index
+    # positions.
+    regs_index = []
+    _regs_path = os.path.join(DATA, "parsed-regs.json")
+    if os.path.exists(_regs_path):
+        try:
+            _rg = json.load(open(_regs_path))
+            regs_index = _rg["index"]
+            for rr in _rg["instruments"]:
+                title_to_chapter.setdefault(norm_title(rr["title"]), rr["chapter"])
+        except Exception:
+            regs_index = []
+    # Fix run 4 (Fix G): short-form resolution. Before a name is
+    # recorded as not-in-index, try (a) the exact title (the existing
+    # title_to_chapter lookup), (b) a documented short-form match:
+    # an in-index title that ends with the cited name, disambiguated
+    # by the citing instrument's own title as the qualifier when
+    # several titles share the ending, and accepted only when
+    # exactly one candidate remains; and name variants that toggle
+    # "Service"/"Services" or drop a redundant "Act" before
+    # "Regulations" (the citing instrument's own citation form).
+    title_disp = {}
+    for r in instruments:
+        title_disp.setdefault(norm_title(r["index_title"]), r["chapter"])
+        title_disp.setdefault(norm_title(r["title"]), r["chapter"])
+    for nt, ch2 in title_to_chapter.items():
+        title_disp.setdefault(nt, ch2)
+    def resolve_short_form(name, qualifier_norm):
+        # Fix run 4 (Fix G), tightened after a context audit: a
+        # short-form match requires the qualifier. A name that is
+        # merely the tail of exactly one in-index title does NOT
+        # resolve: "Housing Act" is the tail of the Preston Area
+        # Housing Act but the citing Acts mean a former Housing
+        # Act; "Loan Companies Act" is the tail of the Trust and
+        # Loan Companies Act but the citations mean the federal
+        # Act; "Halifax Regional Municipality Act" is the tail of
+        # the Housing in the Halifax Regional Municipality Act but
+        # the citations mean the former municipality Act. The
+        # match must be to exactly one in-index instrument whose
+        # title starts with the qualifier (the citing instrument's
+        # own title here; the enabling Act in the regulations
+        # parser) and ends with the cited name.
+        nn = norm_title(name)
+        cands = [t for t in title_disp if t != nn and t.endswith(" " + nn)]
+        if qualifier_norm:
+            q = [t for t in cands if t.startswith(qualifier_norm + " ")]
+            if len(q) == 1:
+                return title_disp[q[0]]
+        return None
+    def name_variants(name):
+        vs = []
+        v = re.sub(r"\bServices\b", "Service", name)
+        if v != name: vs.append(v)
+        v = re.sub(r"\bService\b", "Services", name)
+        if v != name: vs.append(v)
+        v = re.sub(r"\s+Act\s+(Regulations|Regulation)$", r" \1", name)
+        if v != name: vs.append(v)
+        # Editorial-correction variant (fix run 4): a name printed
+        # with the replaced word kept beside its bracketed
+        # correction ("Proceedings Against [against] the Crown
+        # Act") collapses to the corrected name when consecutive
+        # duplicate words are removed.
+        words = name.split()
+        dedup = [w for i, w in enumerate(words) if i == 0 or w.lower() != words[i - 1].lower()]
+        if len(dedup) != len(words): vs.append(" ".join(dedup))
+        return vs
     # resolve references into positioned triples and faults
     out = []
     stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0, "garble_filtered": 0}
@@ -826,6 +1122,17 @@ def main():
         internal, external, defrefs = [], [], []
         range_ends = []
         for (site, kind, target, hint) in r["raw_refs"]:
+            if kind == "internal-tied":
+                # Fix run 4: a bare reference tied by its chunk to a
+                # named instrument (see mask_other_instruments). It
+                # stays internal when the label exists in this
+                # instrument; otherwise it is an external reference
+                # to the tied instrument named in the hint.
+                _labels = {l for (c, l) in ids}
+                if target in _labels:
+                    kind = "internal"; hint = None
+                else:
+                    kind = "external-name"; target = hint; hint = None
             if kind == "internal":
                 is_range_end = (hint == "range-end")
                 if hint and not is_range_end:
@@ -886,11 +1193,34 @@ def main():
                         stats["rules_refs"] += 1
                         continue
                     ch = title_to_chapter.get(norm_title(name))
+                    if not ch:
+                        # Fix run 4 (Fix G): variants, then the
+                        # documented short-form match, before the
+                        # name is recorded as not-in-index.
+                        for v in name_variants(name):
+                            ch = title_to_chapter.get(norm_title(v))
+                            if ch:
+                                stats["short_form_resolved"] = stats.get("short_form_resolved", 0) + 1
+                                _sn = stats.setdefault("short_form_resolved_names", {})
+                                _sn[name] = _sn.get(name, 0) + 1
+                                break
+                    if not ch:
+                        ch = resolve_short_form(name, norm_title(r["index_title"]))
+                        if ch:
+                            stats["short_form_resolved"] = stats.get("short_form_resolved", 0) + 1
+                            _sn = stats.setdefault("short_form_resolved_names", {})
+                            _sn[name] = _sn.get(name, 0) + 1
                     if not ch and norm_title(name) in inv_titles:
                         stats["known_index_refs"] += 1
                         continue
                     if ch:
-                        external.append([site, ch, index.index(ch) if ch in index else len(index)])
+                        if ch in index:
+                            _p = index.index(ch)
+                        elif ch in regs_index:
+                            _p = len(index) + regs_index.index(ch)
+                        else:
+                            _p = len(index)
+                        external.append([site, ch, _p])
                     else:
                         external.append([site, name, len(index)])
         stats["table_refs"] += r["table_ref_count"]

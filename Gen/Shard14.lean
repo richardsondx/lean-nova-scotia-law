@@ -8,78 +8,6 @@ set_option maxRecDepth 32768
 
 open NsLaw
 
-def instr864 : Instr :=
-  { chapter := "N.S. Reg. 201/1989", title := "Schedule 4 - Manufactured Dairy Products Regulations",
-    sections := [
-    { ctx := "body", label := "1", subs := [] },
-    { ctx := "body", label := "2", subs := [] },
-    { ctx := "body", label := "3", subs := [] },
-    { ctx := "body", label := "4", subs := [] },
-    { ctx := "body", label := "5", subs := [] },
-    { ctx := "body", label := "6", subs := ["p:(a)", "p:(b)"] },
-    { ctx := "body", label := "7", subs := [] },
-    { ctx := "body", label := "8", subs := [] },
-    { ctx := "body", label := "9", subs := [] },
-    { ctx := "body", label := "10", subs := [] },
-    { ctx := "body", label := "11", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }
-    ],
-    defs := [],
-    internalRefs := [("body:1", "1", 0)],
-    externalRefs := [("frontmatter", "2000, c. 24", 148), ("frontmatter", "2000, c. 24", 148)],
-    defRefs := [] }
-
-theorem instr864_internal : internalFaults instr864 = [] := by decide
-theorem instr864_external : externalFaults index instr864 = [] := by decide
-theorem instr864_defref : defRefFaults instr864 = [] := by decide
-
-def instr865 : Instr :=
-  { chapter := "N.S. Reg. 205/1989", title := "Schedule 8 - Regulations for Specified Areas",
-    sections := [
-    { ctx := "sch8", label := "1", subs := [] },
-    { ctx := "sch8", label := "2", subs := [] },
-    { ctx := "sch8", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(18)", "ss:(19)"] },
-    { ctx := "sch8", label := "4", subs := [] },
-    { ctx := "sch8", label := "5", subs := [] },
-    { ctx := "sch8", label := "6", subs := [] },
-    { ctx := "sch8", label := "7", subs := [] },
-    { ctx := "sch8", label := "8", subs := [] },
-    { ctx := "sch8", label := "9", subs := [] },
-    { ctx := "sch8", label := "10", subs := ["p:(a)", "p:(b)", "p:(c)", "p:(d)"] },
-    { ctx := "sch8", label := "11", subs := ["p:(a)", "p:(b)", "p:(c)"] },
-    { ctx := "sch8", label := "12", subs := [] },
-    { ctx := "sch8", label := "13", subs := [] },
-    { ctx := "sch8", label := "14", subs := [] },
-    { ctx := "sch8", label := "15", subs := [] },
-    { ctx := "sch8", label := "16", subs := [] },
-    { ctx := "sch8", label := "17", subs := [] },
-    { ctx := "sch8", label := "18", subs := [] },
-    { ctx := "sch8", label := "19", subs := [] }
-    ],
-    defs := [],
-    internalRefs := [],
-    externalRefs := [("frontmatter", "2000, c. 24", 148), ("frontmatter", "2000, c. 24", 148)],
-    defRefs := [] }
-
-theorem instr865_internal : internalFaults instr865 = [] := by decide
-theorem instr865_external : externalFaults index instr865 = [] := by decide
-theorem instr865_defref : defRefFaults instr865 = [] := by decide
-
-def instr866 : Instr :=
-  { chapter := "N.S. Reg. 121/1994", title := "Schedule 11 - Quota Conversion Regulations",
-    sections := [
-    { ctx := "body", label := "1", subs := [] },
-    { ctx := "body", label := "2", subs := ["def:fluid milk quota", "p:(b)", "def:payout percentage", "def:quota period", "def:total production quota"] },
-    { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:(a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "p:(b)", "p:(c)", "p:(d)", "ss:(4)"] }
-    ],
-    defs := ["fluid milk quota", "payout percentage", "quota period", "total production quota"],
-    internalRefs := [],
-    externalRefs := [("frontmatter", "2000, c. 24", 148), ("frontmatter", "2000, c. 24", 148), ("body:2", "N.S. Reg. 255/2009", 867)],
-    defRefs := [] }
-
-theorem instr866_internal : internalFaults instr866 = [] := by decide
-theorem instr866_external : externalFaults index instr866 = [] := by decide
-theorem instr866_defref : defRefFaults instr866 = [] := by decide
-
 def instr867 : Instr :=
   { chapter := "N.S. Reg. 255/2009", title := "Total Production Quota Regulations",
     sections := [
@@ -1537,11 +1465,11 @@ def instr904 : Instr :=
     ],
     defs := ["Act", "agent or representative", "appeal", "appellant", "Board", "Clerk", "holiday", "written evidence", "audio-visual evidence"],
     internalRefs := [("body:7", "7", 7), ("body:8", "8", 8), ("body:8", "8", 8), ("body:8", "8", 8), ("body:9", "9", 9), ("body:12", "12", 12), ("body:12", "12", 12), ("body:15", "15", 15), ("body:18", "18", 18)],
-    externalRefs := [("frontmatter", "2024, c. 2", 185), ("body:1", "Utility and Review Board Act", 1532), ("body:1", "N.S. Reg. 113/2017", 904), ("body:1", "R.S., c. 23", 39), ("body:2", "N.S. Reg. 113/2017", 904), ("body:3", "R.S., c. 23", 39), ("body:3", "R.S., c. 23", 39), ("body:3", "R.S., c. 235", 299), ("body:20", "N.S. Reg. 113/2017", 904), ("body:20", "N.S. Reg. 113/2017", 904), ("frontmatter", "R.S., c. 23", 39)],
+    externalRefs := [("frontmatter", "2024, c. 2", 185), ("body:1", "Utility and Review Board Act", 1532), ("body:1", "N.S. Reg. 113/2017", 904), ("body:1", "R.S., c. 23", 39), ("body:2", "N.S. Reg. 113/2017", 904), ("body:3", "R.S., c. 23", 39), ("body:3", "R.S., c. 23", 39), ("body:3", "R.S., c. 235", 299), ("body:20", "Cost s Rules", 1532), ("body:20", "N.S. Reg. 113/2017", 904), ("body:20", "N.S. Reg. 113/2017", 904), ("frontmatter", "R.S., c. 23", 39)],
     defRefs := [] }
 
 theorem instr904_internal : internalFaults instr904 = [] := by decide
-theorem instr904_external : externalFaults index instr904 = [("body:1", "Utility and Review Board Act")] := by decide
+theorem instr904_external : externalFaults index instr904 = [("body:1", "Utility and Review Board Act"), ("body:20", "Cost s Rules")] := by decide
 theorem instr904_defref : defRefFaults instr904 = [] := by decide
 
 def instr905 : Instr :=
@@ -1778,11 +1706,11 @@ def instr911 : Instr :=
     ],
     defs := ["Act", "agent", "Board", "Clerk", "decision", "holiday", "person", "proceeding", "written evidence", "audio-visual evidence"],
     internalRefs := [("formF:4", "4", 3), ("formF:6", "6", 6), ("formF:7", "7", 7), ("formF:7", "7", 7), ("formF:7", "7", 7), ("formF:8", "9", 9), ("formF:11", "11", 11), ("formF:12", "12", 12), ("formF:13", "13", 13), ("formF:15", "15", 15), ("formF:15", "15", 15), ("formF:20", "20", 20)],
-    externalRefs := [("frontmatter", "2024, c. 2", 185), ("formF:1", "Utility and Review Board Act", 1532), ("formF:1", "1998, c. 18", 374), ("formF:1", "2008, c. 39", 252), ("formF:2", "N.S. Reg. 114/2017", 911), ("formF:3", "1998, c. 18", 374), ("formF:3", "2008, c. 39", 252), ("formF:3", "R.S., c. 235", 299), ("formF:23", "Act or Section 262 of the Charter", 1532), ("formF:29", "2024, c. 2", 185), ("formF:30", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:32", "N.S. Reg. 114/2017", 911), ("formF:32", "N.S. Reg. 114/2017", 911), ("formF:32", "N.S. Reg. 114/2017", 911), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374)],
+    externalRefs := [("frontmatter", "2024, c. 2", 185), ("formF:1", "Utility and Review Board Act", 1532), ("formF:1", "1998, c. 18", 374), ("formF:1", "2008, c. 39", 252), ("formF:2", "N.S. Reg. 114/2017", 911), ("formF:3", "1998, c. 18", 374), ("formF:3", "2008, c. 39", 252), ("formF:3", "R.S., c. 235", 299), ("formF:22", "Cost s Rules", 1532), ("formF:23", "Act or Section 262 of the Charter", 1532), ("formF:29", "2024, c. 2", 185), ("formF:30", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:31", "2024, c. 2", 185), ("formF:32", "N.S. Reg. 114/2017", 911), ("formF:32", "N.S. Reg. 114/2017", 911), ("formF:32", "N.S. Reg. 114/2017", 911), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "2008, c. 39", 252), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374), ("frontmatter", "1998, c. 18", 374)],
     defRefs := [] }
 
 theorem instr911_internal : internalFaults instr911 = [] := by decide
-theorem instr911_external : externalFaults index instr911 = [("formF:1", "Utility and Review Board Act"), ("formF:23", "Act or Section 262 of the Charter")] := by decide
+theorem instr911_external : externalFaults index instr911 = [("formF:1", "Utility and Review Board Act"), ("formF:22", "Cost s Rules"), ("formF:23", "Act or Section 262 of the Charter")] := by decide
 theorem instr911_defref : defRefFaults instr911 = [] := by decide
 
 def instr912 : Instr :=
@@ -2065,7 +1993,7 @@ def instr921 : Instr :=
     { ctx := "body", label := "27", subs := [] }
     ],
     defs := ["Act", "City of Halifax"],
-    internalRefs := [("body:1", "13C", 15), ("body:3", "3", 2), ("body:6", "6", 5), ("body:6", "6", 5), ("body:10", "21", 23), ("body:13", "14", 16), ("body:13A", "13A", 13), ("body:13A", "13A", 13), ("body:13A", "13A", 13), ("body:13A", "13", 12), ("body:13A", "13A", 13), ("body:13B", "13B", 14), ("body:13B", "13B", 14), ("body:19", "19", 21), ("body:19", "19", 21), ("body:21", "21A", 24)],
+    internalRefs := [("body:1", "13C", 15), ("body:3", "3", 2), ("body:6", "6", 5), ("body:6", "6", 5), ("body:13A", "13A", 13), ("body:13A", "13A", 13), ("body:13A", "13A", 13), ("body:13A", "13A", 13), ("body:13B", "13B", 14), ("body:13B", "13B", 14), ("body:19", "19", 21), ("body:19", "19", 21), ("body:21", "21A", 24)],
     externalRefs := [("frontmatter", "R.S., c. 148", 190), ("body:13", "R.S., c. 148", 190), ("body:13B", "R.S., c. 148", 190), ("body:13C", "R.S., c. 148", 190)],
     defRefs := [] }
 
@@ -2798,3 +2726,43 @@ def instr945 : Instr :=
 theorem instr945_internal : internalFaults instr945 = [] := by decide
 theorem instr945_external : externalFaults index instr945 = [("body:24", "Approvals Procedure Regulations")] := by decide
 theorem instr945_defref : defRefFaults instr945 = [] := by decide
+
+def instr946 : Instr :=
+  { chapter := "N.S. Reg. 44/2002", title := "Petroleum Management Regulations",
+    sections := [
+    { ctx := "body", label := "1", subs := [] },
+    { ctx := "body", label := "2", subs := ["p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:(f)", "p:(g)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:(h)", "sp:(i)", "p:(j)", "p:(k)", "p:(l)", "p:(m)", "p:(n)", "p:(o)", "p:(p)", "p:(q)", "p:(r)", "p:(s)", "p:(t)", "p:(u)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "sp:(v)", "p:(w)", "sp:(x)", "p:(y)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:(z)"] },
+    { ctx := "body", label := "3", subs := [] },
+    { ctx := "body", label := "4", subs := [] },
+    { ctx := "body", label := "5", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "ss:(2)", "ss:(3)"] },
+    { ctx := "body", label := "6", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
+    { ctx := "body", label := "7", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)", "ss:(4)", "ss:(5)", "ss:(6)"] },
+    { ctx := "body", label := "8", subs := [] },
+    { ctx := "body", label := "9", subs := ["ss:(1)", "ss:(2)"] },
+    { ctx := "body", label := "10", subs := ["p:(a)", "p:(b)"] },
+    { ctx := "body", label := "11", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)"] },
+    { ctx := "body", label := "12", subs := ["ss:(1)", "p:(a)", "p:(b)", "ss:(2)"] },
+    { ctx := "body", label := "13", subs := ["ss:(1)", "p:(a)", "p:(b)", "ss:(2)", "ss:(3)", "ss:(4)"] },
+    { ctx := "body", label := "14", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
+    { ctx := "body", label := "15", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
+    { ctx := "body", label := "16", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)"] },
+    { ctx := "body", label := "17", subs := ["ss:(1)", "ss:(2)"] },
+    { ctx := "body", label := "18", subs := ["ss:(1)", "p:(a)", "p:(b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:(c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "p:(d)", "p:(e)", "sp:(i)", "sp:(ii)", "p:(f)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(2)"] },
+    { ctx := "body", label := "19", subs := ["ss:(1)", "p:(a)", "sp:(i)", "sp:(ii)", "p:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "p:(a)", "p:(b)", "p:(c)", "p:(d)"] },
+    { ctx := "body", label := "20", subs := ["ss:(1)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)", "p:(a)", "p:(b)"] },
+    { ctx := "body", label := "21", subs := ["p:(a)", "p:(b)"] },
+    { ctx := "body", label := "22", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
+    { ctx := "body", label := "23", subs := ["ss:(1)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)"] },
+    { ctx := "body", label := "24", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)", "p:(c)", "ss:(4)", "ss:(5)"] },
+    { ctx := "body", label := "25", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)", "ss:(4)", "ss:(5)"] },
+    { ctx := "body", label := "26", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
+    { ctx := "body", label := "27", subs := ["ss:(1)", "p:(a)", "p:(b)", "sp:(i)", "sp:(ii)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "p:(a)", "p:(b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(6)"] }
+    ],
+    defs := [],
+    internalRefs := [("body:2", "3", 2), ("body:2", "16", 15), ("body:7", "7", 6), ("body:11", "11", 10), ("body:11", "11", 10), ("body:11", "11", 10), ("body:11", "11", 10), ("body:12", "12", 11), ("body:12", "12", 11), ("body:14", "14", 13), ("body:16", "16", 15), ("body:18", "19", 18), ("body:19", "19", 18), ("body:19", "19", 18), ("body:20", "19", 18), ("body:20", "20", 19), ("body:20", "18", 17), ("body:20", "20", 19), ("body:22", "22", 21), ("body:22", "22", 21), ("body:22", "22", 21), ("body:24", "24", 23), ("body:24", "24", 23), ("body:25", "24", 23), ("body:25", "25", 24), ("body:26", "26", 25), ("body:27", "27", 26)],
+    externalRefs := [("frontmatter", "1994, c. 1", 191), ("body:1", "N.S. Reg. 44/2002", 946), ("body:2", "1994, c. 1", 191), ("body:2", "1994, c. 1", 191), ("body:2", "R.S., c. 376", 488), ("body:5", "1994, c. 1", 191), ("body:5", "1994, c. 1", 191), ("body:10", "Emergency Spill Regulations", 1532), ("body:19", "Act or in the Emergency Spill Regulations", 1532), ("body:19", "Emergency Spill Regulations", 1532), ("body:20", "Act and in the Emergency Spill Regulations", 1532), ("body:20", "Emergency Spill Regulations", 1532), ("body:24", "Act and in the Emergency Spill Regulations", 1532), ("body:24", "Emergency Spill Regulations", 1532), ("body:27", "Emergency Spill Regulations", 1532), ("body:27", "N.S. Reg. 16/2013", 932)],
+    defRefs := [] }
+
+theorem instr946_internal : internalFaults instr946 = [] := by decide
+theorem instr946_external : externalFaults index instr946 = [("body:10", "Emergency Spill Regulations"), ("body:19", "Act or in the Emergency Spill Regulations"), ("body:19", "Emergency Spill Regulations"), ("body:20", "Act and in the Emergency Spill Regulations"), ("body:20", "Emergency Spill Regulations"), ("body:24", "Act and in the Emergency Spill Regulations"), ("body:24", "Emergency Spill Regulations"), ("body:27", "Emergency Spill Regulations")] := by decide
+theorem instr946_defref : defRefFaults instr946 = [] := by decide

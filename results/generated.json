@@ -1540,17 +1540,17 @@
   "index_entries": 1532,
   "index_listed_total": 2246,
   "sections": 40370,
-  "subdivisions": 182570,
+  "subdivisions": 182512,
   "defined_terms": 13499,
-  "internal_refs": 32696,
-  "external_refs": 17042,
+  "internal_refs": 32578,
+  "external_refs": 17094,
   "def_refs": 197,
-  "federal_refs_counted_not_checked": 1945,
+  "federal_refs_counted_not_checked": 1970,
   "table_refs_counted_separately": 801,
-  "internal_faults": 196,
-  "external_faults": 1410,
+  "internal_faults": 127,
+  "external_faults": 1165,
   "defref_faults": 105,
-  "named_not_in_index": 1410,
+  "named_not_in_index": 1165,
   "duplicate_rows": 381,
   "chapters_unresolved": 2,
   "instruments_with_french_version_listed": 6,
@@ -6316,17 +6316,17 @@
    "instruments_from_pdf": 9,
    "index_listed_total": 763,
    "sections": 22044,
-   "subdivisions": 93990,
+   "subdivisions": 93977,
    "defined_terms": 6507,
-   "internal_refs": 20630,
-   "external_refs": 6961,
+   "internal_refs": 20540,
+   "external_refs": 7004,
    "def_refs": 91,
-   "federal_refs_counted_not_checked": 1069,
+   "federal_refs_counted_not_checked": 1076,
    "table_refs_counted_separately": 171,
-   "internal_faults": 73,
-   "external_faults": 629,
+   "internal_faults": 45,
+   "external_faults": 569,
    "defref_faults": 29,
-   "named_not_in_index": 629,
+   "named_not_in_index": 569,
    "chapters_unresolved": 2,
    "exclusions": [
     {
@@ -6946,10 +6946,16 @@
     }
    ],
    "exclusion_count": 123,
-   "range_end_faults": 16,
+   "range_end_faults": 15,
    "known_index_refs_counted_not_checked": 1,
-   "garble_filtered_external_captures": 192,
-   "self_references_resolved": 11095
+   "garble_filtered_external_captures": 198,
+   "cross_context_faults": 5,
+   "cross_context_file": "results/internal-faults-cross-context.csv",
+   "short_form_resolved_refs": 2,
+   "short_form_resolved_names": {
+    "Proceedings Against against the Crown Act": 2
+   },
+   "self_references_resolved": 11066
   },
   "regulations": {
    "instruments_parsed": 892,
@@ -6957,17 +6963,17 @@
    "instruments_from_pdf": 37,
    "index_listed_total": 1483,
    "sections": 18326,
-   "subdivisions": 88580,
+   "subdivisions": 88535,
    "defined_terms": 6992,
-   "internal_refs": 12066,
-   "external_refs": 10081,
+   "internal_refs": 12038,
+   "external_refs": 10090,
    "def_refs": 106,
-   "federal_refs_counted_not_checked": 876,
+   "federal_refs_counted_not_checked": 894,
    "table_refs_counted_separately": 630,
-   "internal_faults": 123,
-   "external_faults": 781,
+   "internal_faults": 82,
+   "external_faults": 596,
    "defref_faults": 76,
-   "named_not_in_index": 781,
+   "named_not_in_index": 596,
    "chapters_unresolved": 0,
    "exclusions": [
     {
@@ -11110,11 +11116,11 @@
    ],
    "exclusion_count": 591,
    "range_end_faults": 28,
-   "known_index_refs_counted_not_checked": 8,
-   "garble_filtered_external_captures": 301,
-   "enabling_act_reclassified_refs": 313,
-   "cross_context_faults": 221,
-   "non_regulation_instrument_faults": 6,
+   "known_index_refs_counted_not_checked": 9,
+   "garble_filtered_external_captures": 303,
+   "enabling_act_reclassified_refs": 274,
+   "cross_context_faults": 222,
+   "non_regulation_instrument_faults": 4,
    "non_regulation_instruments": {
     "class": "non-regulation instruments: health-authority bylaws, Municipal Elections Act Forms, Financial Reporting and Accounting Manual",
     "instruments": [
@@ -11125,19 +11131,39 @@
      "Nova Scotia Health Authority Corporate Bylaws",
      "Nova Scotia Health Authority Medical Staff Bylaws"
     ],
-    "faults": 6,
+    "faults": 4,
     "file": "results/internal-faults-regs-nonreg.csv"
    },
-   "self_references_resolved": 6059
+   "amendment_instruction_refs": 31,
+   "amendment_instruction_file": "results/internal-faults-regs-amendment-instruction.csv",
+   "short_form_resolved_refs": 204,
+   "short_form_resolved_names": {
+    "General Regulations": 199,
+    "Atlantic Provinces Special Education Authority Act Regulations": 1,
+    "Children and Family Service Act": 1,
+    "Volunteer Service Act": 1,
+    "Exemption Regulations": 2
+   },
+   "self_references_resolved": 6044
   },
-  "range_end_faults": 44,
+  "range_end_faults": 43,
   "rules_refs_counted_not_checked": 111,
-  "known_index_refs_counted_not_checked": 9,
-  "garble_filtered_external_captures": 493,
-  "enabling_act_reclassified_refs": 313,
-  "cross_context_faults": 221,
-  "non_regulation_instrument_faults": 6,
-  "self_references_resolved": 17154,
+  "known_index_refs_counted_not_checked": 10,
+  "garble_filtered_external_captures": 501,
+  "enabling_act_reclassified_refs": 274,
+  "cross_context_faults": 222,
+  "non_regulation_instrument_faults": 4,
+  "amendment_instruction_refs": 31,
+  "short_form_resolved_refs": 206,
+  "short_form_resolved_names": {
+   "Proceedings Against against the Crown Act": 2,
+   "General Regulations": 199,
+   "Atlantic Provinces Special Education Authority Act Regulations": 1,
+   "Children and Family Service Act": 1,
+   "Volunteer Service Act": 1,
+   "Exemption Regulations": 2
+  },
+  "self_references_resolved": 17110,
   "duplicates_disclosure": {
    "resolution_rule": "a reference to a duplicated (context, label) identity resolves to the first occurrence in the instrument",
    "companies_act_tables_b_and_c": "Companies Act partVIII labels 1 to 13 each occur twice: Tables B and C of the model articles are two separate numbered sets printed in one part context. Disclosed here instead of split into two contexts in this run; references to those identities resolve to the first occurrence (Table B).",
@@ -11237,7 +11263,7 @@
    "sections": 49,
    "subdivisions": 236,
    "internal_refs": 34,
-   "external_refs": 27,
+   "external_refs": 28,
    "def_refs": 0
   },
   {
@@ -11424,7 +11450,7 @@
    "sections": 11,
    "subdivisions": 45,
    "internal_refs": 6,
-   "external_refs": 11,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -11589,7 +11615,7 @@
    "sections": 7,
    "subdivisions": 7,
    "internal_refs": 0,
-   "external_refs": 4,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -11643,7 +11669,7 @@
    "kind": "statute",
    "sections": 22,
    "subdivisions": 90,
-   "internal_refs": 33,
+   "internal_refs": 32,
    "external_refs": 17,
    "def_refs": 0
   },
@@ -11820,7 +11846,7 @@
    "sections": 42,
    "subdivisions": 78,
    "internal_refs": 5,
-   "external_refs": 21,
+   "external_refs": 22,
    "def_refs": 1
   },
   {
@@ -11896,7 +11922,7 @@
    "kind": "statute",
    "sections": 452,
    "subdivisions": 2228,
-   "internal_refs": 1507,
+   "internal_refs": 1501,
    "external_refs": 57,
    "def_refs": 6
   },
@@ -11929,8 +11955,8 @@
    "kind": "statute",
    "sections": 25,
    "subdivisions": 68,
-   "internal_refs": 21,
-   "external_refs": 5,
+   "internal_refs": 20,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -12161,7 +12187,7 @@
    "sections": 82,
    "subdivisions": 622,
    "internal_refs": 140,
-   "external_refs": 36,
+   "external_refs": 37,
    "def_refs": 0
   },
   {
@@ -12171,7 +12197,7 @@
    "kind": "statute",
    "sections": 45,
    "subdivisions": 115,
-   "internal_refs": 17,
+   "internal_refs": 16,
    "external_refs": 11,
    "def_refs": 1
   },
@@ -12182,7 +12208,7 @@
    "kind": "statute",
    "sections": 40,
    "subdivisions": 197,
-   "internal_refs": 46,
+   "internal_refs": 44,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -12369,7 +12395,7 @@
    "kind": "statute",
    "sections": 225,
    "subdivisions": 1072,
-   "internal_refs": 281,
+   "internal_refs": 272,
    "external_refs": 35,
    "def_refs": 0
   },
@@ -12402,7 +12428,7 @@
    "kind": "statute",
    "sections": 76,
    "subdivisions": 550,
-   "internal_refs": 183,
+   "internal_refs": 181,
    "external_refs": 46,
    "def_refs": 0
   },
@@ -12765,7 +12791,7 @@
    "kind": "statute",
    "sections": 48,
    "subdivisions": 122,
-   "internal_refs": 37,
+   "internal_refs": 35,
    "external_refs": 26,
    "def_refs": 0
   },
@@ -12842,8 +12868,8 @@
    "kind": "statute",
    "sections": 23,
    "subdivisions": 65,
-   "internal_refs": 11,
-   "external_refs": 44,
+   "internal_refs": 10,
+   "external_refs": 45,
    "def_refs": 0
   },
   {
@@ -12919,7 +12945,7 @@
    "kind": "statute",
    "sections": 49,
    "subdivisions": 247,
-   "internal_refs": 49,
+   "internal_refs": 48,
    "external_refs": 5,
    "def_refs": 1
   },
@@ -12940,7 +12966,7 @@
    "source": "pdf",
    "kind": "statute",
    "sections": 47,
-   "subdivisions": 248,
+   "subdivisions": 243,
    "internal_refs": 5,
    "external_refs": 0,
    "def_refs": 0
@@ -12997,7 +13023,7 @@
    "sections": 19,
    "subdivisions": 73,
    "internal_refs": 2,
-   "external_refs": 5,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -13040,7 +13066,7 @@
    "kind": "statute",
    "sections": 407,
    "subdivisions": 2078,
-   "internal_refs": 526,
+   "internal_refs": 525,
    "external_refs": 60,
    "def_refs": 2
   },
@@ -13338,7 +13364,7 @@
    "sections": 31,
    "subdivisions": 158,
    "internal_refs": 35,
-   "external_refs": 32,
+   "external_refs": 34,
    "def_refs": 0
   },
   {
@@ -13349,7 +13375,7 @@
    "sections": 31,
    "subdivisions": 166,
    "internal_refs": 30,
-   "external_refs": 20,
+   "external_refs": 22,
    "def_refs": 0
   },
   {
@@ -13579,8 +13605,8 @@
    "kind": "statute",
    "sections": 24,
    "subdivisions": 70,
-   "internal_refs": 1,
-   "external_refs": 1,
+   "internal_refs": 0,
+   "external_refs": 2,
    "def_refs": 0
   },
   {
@@ -13657,7 +13683,7 @@
    "sections": 137,
    "subdivisions": 570,
    "internal_refs": 91,
-   "external_refs": 32,
+   "external_refs": 33,
    "def_refs": 2
   },
   {
@@ -13744,7 +13770,7 @@
    "kind": "statute",
    "sections": 72,
    "subdivisions": 583,
-   "internal_refs": 153,
+   "internal_refs": 146,
    "external_refs": 73,
    "def_refs": 0
   },
@@ -13778,7 +13804,7 @@
    "sections": 108,
    "subdivisions": 414,
    "internal_refs": 86,
-   "external_refs": 44,
+   "external_refs": 45,
    "def_refs": 0
   },
   {
@@ -13877,7 +13903,7 @@
    "sections": 24,
    "subdivisions": 66,
    "internal_refs": 10,
-   "external_refs": 16,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -13953,7 +13979,7 @@
    "kind": "statute",
    "sections": 8,
    "subdivisions": 20,
-   "internal_refs": 2,
+   "internal_refs": 1,
    "external_refs": 11,
    "def_refs": 0
   },
@@ -13964,8 +13990,8 @@
    "kind": "statute",
    "sections": 450,
    "subdivisions": 2752,
-   "internal_refs": 320,
-   "external_refs": 190,
+   "internal_refs": 319,
+   "external_refs": 191,
    "def_refs": 2
   },
   {
@@ -13997,7 +14023,7 @@
    "kind": "statute",
    "sections": 129,
    "subdivisions": 436,
-   "internal_refs": 87,
+   "internal_refs": 86,
    "external_refs": 60,
    "def_refs": 1
   },
@@ -14018,9 +14044,9 @@
    "source": "pdf",
    "kind": "statute",
    "sections": 36,
-   "subdivisions": 189,
+   "subdivisions": 187,
    "internal_refs": 11,
-   "external_refs": 2,
+   "external_refs": 1,
    "def_refs": 0
   },
   {
@@ -14031,7 +14057,7 @@
    "sections": 14,
    "subdivisions": 52,
    "internal_refs": 14,
-   "external_refs": 12,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -14218,7 +14244,7 @@
    "sections": 54,
    "subdivisions": 179,
    "internal_refs": 26,
-   "external_refs": 39,
+   "external_refs": 40,
    "def_refs": 1
   },
   {
@@ -14261,7 +14287,7 @@
    "kind": "statute",
    "sections": 130,
    "subdivisions": 1292,
-   "internal_refs": 277,
+   "internal_refs": 275,
    "external_refs": 38,
    "def_refs": 2
   },
@@ -14283,7 +14309,7 @@
    "kind": "statute",
    "sections": 13,
    "subdivisions": 20,
-   "internal_refs": 3,
+   "internal_refs": 2,
    "external_refs": 5,
    "def_refs": 0
   },
@@ -14394,7 +14420,7 @@
    "sections": 49,
    "subdivisions": 174,
    "internal_refs": 9,
-   "external_refs": 10,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -14569,8 +14595,8 @@
    "kind": "statute",
    "sections": 77,
    "subdivisions": 250,
-   "internal_refs": 51,
-   "external_refs": 9,
+   "internal_refs": 50,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -14646,7 +14672,7 @@
    "kind": "statute",
    "sections": 176,
    "subdivisions": 930,
-   "internal_refs": 587,
+   "internal_refs": 586,
    "external_refs": 28,
    "def_refs": 4
   },
@@ -14669,7 +14695,7 @@
    "sections": 133,
    "subdivisions": 631,
    "internal_refs": 68,
-   "external_refs": 70,
+   "external_refs": 71,
    "def_refs": 0
   },
   {
@@ -14789,8 +14815,8 @@
    "kind": "statute",
    "sections": 29,
    "subdivisions": 134,
-   "internal_refs": 31,
-   "external_refs": 3,
+   "internal_refs": 22,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -14855,7 +14881,7 @@
    "kind": "statute",
    "sections": 144,
    "subdivisions": 436,
-   "internal_refs": 63,
+   "internal_refs": 61,
    "external_refs": 25,
    "def_refs": 1
   },
@@ -15052,7 +15078,7 @@
    "source": "pdf",
    "kind": "statute",
    "sections": 72,
-   "subdivisions": 406,
+   "subdivisions": 400,
    "internal_refs": 4,
    "external_refs": 2,
    "def_refs": 0
@@ -15109,7 +15135,7 @@
    "sections": 42,
    "subdivisions": 207,
    "internal_refs": 102,
-   "external_refs": 29,
+   "external_refs": 36,
    "def_refs": 0
   },
   {
@@ -15229,7 +15255,7 @@
    "kind": "statute",
    "sections": 41,
    "subdivisions": 137,
-   "internal_refs": 37,
+   "internal_refs": 36,
    "external_refs": 23,
    "def_refs": 0
   },
@@ -15306,7 +15332,7 @@
    "kind": "statute",
    "sections": 639,
    "subdivisions": 3714,
-   "internal_refs": 323,
+   "internal_refs": 322,
    "external_refs": 260,
    "def_refs": 3
   },
@@ -15449,7 +15475,7 @@
    "kind": "statute",
    "sections": 8,
    "subdivisions": 49,
-   "internal_refs": 5,
+   "internal_refs": 4,
    "external_refs": 0,
    "def_refs": 1
   },
@@ -15570,8 +15596,8 @@
    "kind": "statute",
    "sections": 92,
    "subdivisions": 674,
-   "internal_refs": 150,
-   "external_refs": 38,
+   "internal_refs": 149,
+   "external_refs": 39,
    "def_refs": 0
   },
   {
@@ -15614,7 +15640,7 @@
    "kind": "statute",
    "sections": 24,
    "subdivisions": 62,
-   "internal_refs": 26,
+   "internal_refs": 25,
    "external_refs": 2,
    "def_refs": 0
   },
@@ -15625,8 +15651,8 @@
    "kind": "statute",
    "sections": 7,
    "subdivisions": 21,
-   "internal_refs": 13,
-   "external_refs": 14,
+   "internal_refs": 12,
+   "external_refs": 15,
    "def_refs": 0
   },
   {
@@ -15835,7 +15861,7 @@
    "sections": 40,
    "subdivisions": 83,
    "internal_refs": 5,
-   "external_refs": 15,
+   "external_refs": 16,
    "def_refs": 1
   },
   {
@@ -15878,8 +15904,8 @@
    "kind": "statute",
    "sections": 115,
    "subdivisions": 600,
-   "internal_refs": 91,
-   "external_refs": 36,
+   "internal_refs": 90,
+   "external_refs": 37,
    "def_refs": 1
   },
   {
@@ -16021,7 +16047,7 @@
    "kind": "statute",
    "sections": 26,
    "subdivisions": 188,
-   "internal_refs": 28,
+   "internal_refs": 27,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -16043,7 +16069,7 @@
    "kind": "statute",
    "sections": 25,
    "subdivisions": 195,
-   "internal_refs": 19,
+   "internal_refs": 18,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -16077,7 +16103,7 @@
    "sections": 26,
    "subdivisions": 129,
    "internal_refs": 13,
-   "external_refs": 10,
+   "external_refs": 11,
    "def_refs": 0
   },
   {
@@ -16120,8 +16146,8 @@
    "kind": "statute",
    "sections": 13,
    "subdivisions": 45,
-   "internal_refs": 6,
-   "external_refs": 0,
+   "internal_refs": 3,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -16186,7 +16212,7 @@
    "kind": "statute",
    "sections": 110,
    "subdivisions": 331,
-   "internal_refs": 87,
+   "internal_refs": 85,
    "external_refs": 32,
    "def_refs": 0
   },
@@ -16571,7 +16597,7 @@
    "kind": "statute",
    "sections": 94,
    "subdivisions": 463,
-   "internal_refs": 153,
+   "internal_refs": 152,
    "external_refs": 15,
    "def_refs": 0
   },
@@ -16792,7 +16818,7 @@
    "sections": 44,
    "subdivisions": 110,
    "internal_refs": 16,
-   "external_refs": 20,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -16824,7 +16850,7 @@
    "kind": "statute",
    "sections": 36,
    "subdivisions": 169,
-   "internal_refs": 51,
+   "internal_refs": 50,
    "external_refs": 11,
    "def_refs": 0
   },
@@ -16935,7 +16961,7 @@
    "sections": 133,
    "subdivisions": 742,
    "internal_refs": 162,
-   "external_refs": 40,
+   "external_refs": 41,
    "def_refs": 0
   },
   {
@@ -16945,7 +16971,7 @@
    "kind": "statute",
    "sections": 7,
    "subdivisions": 0,
-   "internal_refs": 7,
+   "internal_refs": 6,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -17066,7 +17092,7 @@
    "kind": "statute",
    "sections": 43,
    "subdivisions": 335,
-   "internal_refs": 49,
+   "internal_refs": 47,
    "external_refs": 23,
    "def_refs": 0
   },
@@ -17110,7 +17136,7 @@
    "kind": "statute",
    "sections": 196,
    "subdivisions": 1710,
-   "internal_refs": 645,
+   "internal_refs": 644,
    "external_refs": 31,
    "def_refs": 1
   },
@@ -17551,7 +17577,7 @@
    "sections": 35,
    "subdivisions": 109,
    "internal_refs": 14,
-   "external_refs": 8,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -17770,7 +17796,7 @@
    "kind": "statute",
    "sections": 378,
    "subdivisions": 1869,
-   "internal_refs": 295,
+   "internal_refs": 294,
    "external_refs": 55,
    "def_refs": 5
   },
@@ -18012,7 +18038,7 @@
    "kind": "statute",
    "sections": 64,
    "subdivisions": 381,
-   "internal_refs": 99,
+   "internal_refs": 98,
    "external_refs": 43,
    "def_refs": 0
   },
@@ -18199,7 +18225,7 @@
    "kind": "statute",
    "sections": 304,
    "subdivisions": 1554,
-   "internal_refs": 599,
+   "internal_refs": 585,
    "external_refs": 66,
    "def_refs": 1
   },
@@ -18782,8 +18808,8 @@
    "kind": "regulation",
    "sections": 19,
    "subdivisions": 60,
-   "internal_refs": 3,
-   "external_refs": 16,
+   "internal_refs": 5,
+   "external_refs": 14,
    "def_refs": 0
   },
   {
@@ -18937,7 +18963,7 @@
    "sections": 5,
    "subdivisions": 14,
    "internal_refs": 0,
-   "external_refs": 7,
+   "external_refs": 6,
    "def_refs": 0
   },
   {
@@ -18959,7 +18985,7 @@
    "sections": 13,
    "subdivisions": 62,
    "internal_refs": 0,
-   "external_refs": 11,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -19486,8 +19512,8 @@
    "kind": "regulation",
    "sections": 80,
    "subdivisions": 290,
-   "internal_refs": 49,
-   "external_refs": 108,
+   "internal_refs": 50,
+   "external_refs": 106,
    "def_refs": 3
   },
   {
@@ -19530,8 +19556,8 @@
    "kind": "regulation",
    "sections": 174,
    "subdivisions": 1575,
-   "internal_refs": 66,
-   "external_refs": 8,
+   "internal_refs": 65,
+   "external_refs": 5,
    "def_refs": 0
   },
   {
@@ -19717,8 +19743,8 @@
    "kind": "regulation",
    "sections": 63,
    "subdivisions": 264,
-   "internal_refs": 28,
-   "external_refs": 78,
+   "internal_refs": 29,
+   "external_refs": 77,
    "def_refs": 2
   },
   {
@@ -19883,7 +19909,7 @@
    "sections": 206,
    "subdivisions": 208,
    "internal_refs": 0,
-   "external_refs": 10,
+   "external_refs": 11,
    "def_refs": 1
   },
   {
@@ -19893,8 +19919,8 @@
    "kind": "regulation",
    "sections": 75,
    "subdivisions": 403,
-   "internal_refs": 65,
-   "external_refs": 152,
+   "internal_refs": 66,
+   "external_refs": 151,
    "def_refs": 0
   },
   {
@@ -20048,7 +20074,7 @@
    "sections": 6,
    "subdivisions": 20,
    "internal_refs": 7,
-   "external_refs": 10,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -20125,7 +20151,7 @@
    "sections": 1,
    "subdivisions": 58,
    "internal_refs": 3,
-   "external_refs": 53,
+   "external_refs": 54,
    "def_refs": 0
   },
   {
@@ -21137,7 +21163,7 @@
    "sections": 21,
    "subdivisions": 157,
    "internal_refs": 9,
-   "external_refs": 11,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -21214,7 +21240,7 @@
    "sections": 36,
    "subdivisions": 242,
    "internal_refs": 12,
-   "external_refs": 29,
+   "external_refs": 30,
    "def_refs": 0
   },
   {
@@ -21323,7 +21349,7 @@
    "kind": "regulation",
    "sections": 31,
    "subdivisions": 156,
-   "internal_refs": 16,
+   "internal_refs": 13,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -21708,7 +21734,7 @@
    "kind": "regulation",
    "sections": 1,
    "subdivisions": 4,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -21907,7 +21933,7 @@
    "sections": 10,
    "subdivisions": 34,
    "internal_refs": 2,
-   "external_refs": 13,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -22049,8 +22075,8 @@
    "kind": "regulation",
    "sections": 39,
    "subdivisions": 106,
-   "internal_refs": 28,
-   "external_refs": 32,
+   "internal_refs": 27,
+   "external_refs": 33,
    "def_refs": 1
   },
   {
@@ -22269,8 +22295,8 @@
    "kind": "regulation",
    "sections": 45,
    "subdivisions": 279,
-   "internal_refs": 14,
-   "external_refs": 30,
+   "internal_refs": 12,
+   "external_refs": 34,
    "def_refs": 0
   },
   {
@@ -22292,7 +22318,7 @@
    "sections": 50,
    "subdivisions": 134,
    "internal_refs": 39,
-   "external_refs": 39,
+   "external_refs": 38,
    "def_refs": 0
   },
   {
@@ -22346,8 +22372,8 @@
    "kind": "regulation",
    "sections": 156,
    "subdivisions": 602,
-   "internal_refs": 97,
-   "external_refs": 16,
+   "internal_refs": 98,
+   "external_refs": 15,
    "def_refs": 4
   },
   {
@@ -22423,8 +22449,8 @@
    "kind": "regulation",
    "sections": 41,
    "subdivisions": 161,
-   "internal_refs": 27,
-   "external_refs": 22,
+   "internal_refs": 28,
+   "external_refs": 21,
    "def_refs": 0
   },
   {
@@ -22928,7 +22954,7 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 236,
-   "subdivisions": 1439,
+   "subdivisions": 1421,
    "internal_refs": 23,
    "external_refs": 0,
    "def_refs": 0
@@ -23062,7 +23088,7 @@
    "sections": 11,
    "subdivisions": 43,
    "internal_refs": 2,
-   "external_refs": 12,
+   "external_refs": 13,
    "def_refs": 0
   },
   {
@@ -23083,7 +23109,7 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 64,
-   "internal_refs": 30,
+   "internal_refs": 28,
    "external_refs": 14,
    "def_refs": 0
   },
@@ -23600,7 +23626,7 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 0,
-   "internal_refs": 3,
+   "internal_refs": 1,
    "external_refs": 9,
    "def_refs": 0
   },
@@ -23700,7 +23726,7 @@
    "sections": 33,
    "subdivisions": 469,
    "internal_refs": 29,
-   "external_refs": 116,
+   "external_refs": 118,
    "def_refs": 2
   },
   {
@@ -23919,7 +23945,7 @@
    "kind": "regulation",
    "sections": 9,
    "subdivisions": 50,
-   "internal_refs": 7,
+   "internal_refs": 6,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -24150,7 +24176,7 @@
    "kind": "regulation",
    "sections": 5,
    "subdivisions": 12,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -24173,7 +24199,7 @@
    "sections": 93,
    "subdivisions": 779,
    "internal_refs": 55,
-   "external_refs": 67,
+   "external_refs": 68,
    "def_refs": 1
   },
   {
@@ -24393,7 +24419,7 @@
    "sections": 87,
    "subdivisions": 658,
    "internal_refs": 50,
-   "external_refs": 57,
+   "external_refs": 56,
    "def_refs": 0
   },
   {
@@ -24414,8 +24440,8 @@
    "kind": "regulation",
    "sections": 31,
    "subdivisions": 98,
-   "internal_refs": 20,
-   "external_refs": 21,
+   "internal_refs": 15,
+   "external_refs": 23,
    "def_refs": 0
   },
   {
@@ -24501,9 +24527,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 16,
-   "subdivisions": 304,
-   "internal_refs": 48,
-   "external_refs": 49,
+   "subdivisions": 303,
+   "internal_refs": 46,
+   "external_refs": 51,
    "def_refs": 0
   },
   {
@@ -24997,7 +25023,7 @@
    "kind": "regulation",
    "sections": 152,
    "subdivisions": 950,
-   "internal_refs": 129,
+   "internal_refs": 127,
    "external_refs": 55,
    "def_refs": 0
   },
@@ -25108,7 +25134,7 @@
    "sections": 73,
    "subdivisions": 751,
    "internal_refs": 244,
-   "external_refs": 13,
+   "external_refs": 10,
    "def_refs": 5
   },
   {
@@ -25305,8 +25331,8 @@
    "kind": "regulation",
    "sections": 366,
    "subdivisions": 2569,
-   "internal_refs": 652,
-   "external_refs": 509,
+   "internal_refs": 653,
+   "external_refs": 508,
    "def_refs": 5
   },
   {
@@ -25515,7 +25541,7 @@
    "sections": 19,
    "subdivisions": 94,
    "internal_refs": 44,
-   "external_refs": 41,
+   "external_refs": 34,
    "def_refs": 1
   },
   {
@@ -25580,8 +25606,8 @@
    "kind": "regulation",
    "sections": 8,
    "subdivisions": 15,
-   "internal_refs": 5,
-   "external_refs": 9,
+   "internal_refs": 6,
+   "external_refs": 8,
    "def_refs": 0
   },
   {
@@ -25679,8 +25705,8 @@
    "kind": "regulation",
    "sections": 91,
    "subdivisions": 487,
-   "internal_refs": 81,
-   "external_refs": 141,
+   "internal_refs": 84,
+   "external_refs": 138,
    "def_refs": 0
   },
   {
@@ -25932,7 +25958,7 @@
    "kind": "regulation",
    "sections": 25,
    "subdivisions": 25,
-   "internal_refs": 23,
+   "internal_refs": 21,
    "external_refs": 10,
    "def_refs": 0
   },
@@ -26592,7 +26618,7 @@
    "kind": "regulation",
    "sections": 41,
    "subdivisions": 379,
-   "internal_refs": 77,
+   "internal_refs": 75,
    "external_refs": 13,
    "def_refs": 0
   },
@@ -26692,7 +26718,7 @@
    "sections": 8,
    "subdivisions": 64,
    "internal_refs": 7,
-   "external_refs": 14,
+   "external_refs": 15,
    "def_refs": 0
   },
   {
@@ -26801,7 +26827,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 0,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 7,
    "def_refs": 0
   },
@@ -26901,7 +26927,7 @@
    "sections": 49,
    "subdivisions": 261,
    "internal_refs": 36,
-   "external_refs": 27,
+   "external_refs": 28,
    "def_refs": 0
   },
   {
@@ -27033,7 +27059,7 @@
    "sections": 31,
    "subdivisions": 202,
    "internal_refs": 28,
-   "external_refs": 5,
+   "external_refs": 4,
    "def_refs": 0
   },
   {
@@ -27064,7 +27090,7 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 25,
-   "subdivisions": 158,
+   "subdivisions": 157,
    "internal_refs": 26,
    "external_refs": 6,
    "def_refs": 0
@@ -27075,7 +27101,7 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 74,
-   "subdivisions": 595,
+   "subdivisions": 594,
    "internal_refs": 58,
    "external_refs": 1,
    "def_refs": 0
@@ -27086,9 +27112,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 45,
-   "subdivisions": 651,
+   "subdivisions": 650,
    "internal_refs": 15,
-   "external_refs": 8,
+   "external_refs": 12,
    "def_refs": 0
   },
   {
@@ -27097,9 +27123,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 36,
-   "subdivisions": 217,
-   "internal_refs": 19,
-   "external_refs": 18,
+   "subdivisions": 214,
+   "internal_refs": 18,
+   "external_refs": 20,
    "def_refs": 0
   },
   {
@@ -27119,9 +27145,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 22,
-   "subdivisions": 119,
+   "subdivisions": 117,
    "internal_refs": 7,
-   "external_refs": 7,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -27132,7 +27158,7 @@
    "sections": 126,
    "subdivisions": 868,
    "internal_refs": 40,
-   "external_refs": 31,
+   "external_refs": 32,
    "def_refs": 0
   },
   {
@@ -27143,7 +27169,7 @@
    "sections": 9,
    "subdivisions": 95,
    "internal_refs": 4,
-   "external_refs": 7,
+   "external_refs": 9,
    "def_refs": 0
   },
   {
@@ -27153,8 +27179,8 @@
    "kind": "regulation",
    "sections": 10,
    "subdivisions": 22,
-   "internal_refs": 3,
-   "external_refs": 6,
+   "internal_refs": 2,
+   "external_refs": 7,
    "def_refs": 0
   },
   {
@@ -27163,9 +27189,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 17,
-   "subdivisions": 126,
+   "subdivisions": 125,
    "internal_refs": 4,
-   "external_refs": 30,
+   "external_refs": 31,
    "def_refs": 0
   },
   {
@@ -27196,7 +27222,7 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 16,
-   "subdivisions": 70,
+   "subdivisions": 69,
    "internal_refs": 5,
    "external_refs": 1,
    "def_refs": 0
@@ -27220,7 +27246,7 @@
    "sections": 14,
    "subdivisions": 112,
    "internal_refs": 2,
-   "external_refs": 22,
+   "external_refs": 24,
    "def_refs": 0
   },
   {
@@ -27240,9 +27266,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 17,
-   "subdivisions": 236,
-   "internal_refs": 1,
-   "external_refs": 9,
+   "subdivisions": 230,
+   "internal_refs": 0,
+   "external_refs": 10,
    "def_refs": 0
   },
   {
@@ -27262,9 +27288,9 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 155,
-   "subdivisions": 1071,
-   "internal_refs": 50,
-   "external_refs": 21,
+   "subdivisions": 1062,
+   "internal_refs": 49,
+   "external_refs": 18,
    "def_refs": 0
   },
   {
@@ -27274,8 +27300,8 @@
    "kind": "regulation",
    "sections": 117,
    "subdivisions": 933,
-   "internal_refs": 76,
-   "external_refs": 35,
+   "internal_refs": 75,
+   "external_refs": 36,
    "def_refs": 0
   },
   {
@@ -27285,8 +27311,8 @@
    "kind": "regulation",
    "sections": 125,
    "subdivisions": 656,
-   "internal_refs": 40,
-   "external_refs": 1,
+   "internal_refs": 39,
+   "external_refs": 3,
    "def_refs": 0
   },
   {
@@ -27295,7 +27321,7 @@
    "source": "pdf",
    "kind": "regulation",
    "sections": 82,
-   "subdivisions": 389,
+   "subdivisions": 388,
    "internal_refs": 27,
    "external_refs": 2,
    "def_refs": 0
@@ -27362,7 +27388,7 @@
    "kind": "regulation",
    "sections": 13,
    "subdivisions": 24,
-   "internal_refs": 12,
+   "internal_refs": 11,
    "external_refs": 12,
    "def_refs": 1
   },
@@ -27384,7 +27410,7 @@
    "kind": "regulation",
    "sections": 2,
    "subdivisions": 0,
-   "internal_refs": 1,
+   "internal_refs": 0,
    "external_refs": 3,
    "def_refs": 0
   },
@@ -27495,7 +27521,7 @@
    "sections": 1,
    "subdivisions": 4,
    "internal_refs": 0,
-   "external_refs": 24,
+   "external_refs": 25,
    "def_refs": 0
   },
   {
@@ -27681,7 +27707,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 3,
-   "internal_refs": 5,
+   "internal_refs": 3,
    "external_refs": 4,
    "def_refs": 0
   },
@@ -27736,7 +27762,7 @@
    "kind": "regulation",
    "sections": 3,
    "subdivisions": 3,
-   "internal_refs": 5,
+   "internal_refs": 3,
    "external_refs": 4,
    "def_refs": 0
   },

@@ -126,6 +126,16 @@ def main():
     # faults were split out in the previous run.
     rfi_cross_rows = [["instrument", "chapter", "site", "target"]]
     rfi_nonreg_rows = [["instrument", "chapter", "site", "target"]]
+    # Fix run 4 (Fix F): statutes cross-context class, split out of
+    # the headline statutes list the same way (target exists as a
+    # section of the same instrument under another context: the
+    # Companies Act cross-Part rows).
+    fi_cross_rows = [["instrument", "chapter", "site", "target"]]
+    # Fix run 4 (Fix E): amendment-instruction refs, split out of the
+    # headline regulation list (references in amendment-instruction
+    # chunks of an adopting/amending instrument belong to the named
+    # code, recorded per row).
+    rfi_amend_rows = [["instrument", "chapter", "site", "target", "code"]]
     NONREG_TITLES = {
         # instruments that are not regulations: health-authority
         # bylaws (numbered articles, not regulation sections),
@@ -149,16 +159,26 @@ def main():
         from collections import Counter as _C
         _re = _C(tuple(x) for x in r.get("rangeEnds", []))
         _reg_label_set = {s2["label"] for s2 in r["sections"]} if is_reg else set()
+        _st_label_set = {s2["label"] for s2 in r["sections"]} if not is_reg else set()
+        _amend = {}
+        for _ar in r.get("amendmentInstructionRefs", []):
+            _amend.setdefault((_ar[0], _ar[1]), []).append(_ar[2] if len(_ar) > 2 else "")
         for (s, t) in fi:
             if _re.get((s, t), 0) > 0:
                 _re[(s, t)] -= 1; range_total[0] += 1
                 range_rows.append([r["title"], r["chapter"], s, t, "regulations" if is_reg else "statutes"])
             elif is_reg and r["title"] in NONREG_TITLES:
                 rfi_nonreg_rows.append([r["title"], r["chapter"], s, t])
+            elif is_reg and _amend.get((s, t)):
+                # Fix run 4 (Fix E): amendment-instruction class
+                rfi_amend_rows.append([r["title"], r["chapter"], s, t, _amend[(s, t)].pop(0)])
             elif is_reg and t.split(":")[-1] in _reg_label_set:
                 # cross-context class: the target exists as a section
                 # of the same instrument under another context
                 rfi_cross_rows.append([r["title"], r["chapter"], s, t])
+            elif not is_reg and t.split(":")[-1] in _st_label_set:
+                # Fix run 4 (Fix F): statutes cross-context class
+                fi_cross_rows.append([r["title"], r["chapter"], s, t])
             else:
                 (rfi_rows if is_reg else fi_rows).append([r["title"], r["chapter"], s, t])
         for (s, t) in fe:
@@ -183,12 +203,14 @@ def main():
         if c > 1:
             dup_rows.append(["designation", "; ".join(_chapter_titles.get(ch, [])), ch, "", "", c])
     wcsv("internal-faults.csv", fi_rows)
+    wcsv("internal-faults-cross-context.csv", fi_cross_rows)
     wcsv("external-faults.csv", fe_rows)
     wcsv("named-not-in-index.csv", named_rows)
     wcsv("defref-faults.csv", fd_rows)
     # regulation faults live in separate CSVs so the statutes files
     # above stay byte-identical to the statutes-only build
     wcsv("internal-faults-regs.csv", rfi_rows)
+    wcsv("internal-faults-regs-amendment-instruction.csv", rfi_amend_rows)
     wcsv("internal-faults-regs-cross-context.csv", rfi_cross_rows)
     wcsv("internal-faults-regs-nonreg.csv", rfi_nonreg_rows)
     wcsv("external-faults-regs.csv", rfe_rows)
@@ -304,6 +326,34 @@ def main():
     counts["non_regulation_instrument_faults"] = _nonreg_n
     counts["regulations"]["internal_faults"] -= (_cross_n + _nonreg_n)
     counts["internal_faults"] -= (_cross_n + _nonreg_n)
+    # Fix run 4 (Fix E): amendment-instruction refs are their own
+    # counted class, out of the headline regulation internal faults.
+    _amend_n = len(rfi_amend_rows) - 1
+    counts["regulations"]["amendment_instruction_refs"] = _amend_n
+    counts["regulations"]["amendment_instruction_file"] = "results/internal-faults-regs-amendment-instruction.csv"
+    counts["amendment_instruction_refs"] = _amend_n
+    counts["regulations"]["internal_faults"] -= _amend_n
+    counts["internal_faults"] -= _amend_n
+    # Fix run 4 (Fix F): statutes cross-context faults, their own
+    # counted class, out of the headline statutes internal faults.
+    _st_cross_n = len(fi_cross_rows) - 1
+    counts["statutes"]["cross_context_faults"] = _st_cross_n
+    counts["statutes"]["cross_context_file"] = "results/internal-faults-cross-context.csv"
+    counts["statutes"]["internal_faults"] -= _st_cross_n
+    counts["internal_faults"] -= _st_cross_n
+    # Fix run 4 (Fix G): references resolved by the short-form /
+    # variant rule, per corpus, with the names recorded.
+    counts["statutes"]["short_form_resolved_refs"] = data["stats"].get("short_form_resolved", 0)
+    counts["regulations"]["short_form_resolved_refs"] = regs_data["stats"].get("short_form_resolved", 0) if regs_data else 0
+    counts["short_form_resolved_refs"] = counts["statutes"]["short_form_resolved_refs"] + counts["regulations"]["short_form_resolved_refs"]
+    _sfn = {}
+    for _src in (data["stats"].get("short_form_resolved_names", {}),
+                 regs_data["stats"].get("short_form_resolved_names", {}) if regs_data else {}):
+        for _k, _v in _src.items():
+            _sfn[_k] = _sfn.get(_k, 0) + _v
+    counts["short_form_resolved_names"] = _sfn
+    counts["statutes"]["short_form_resolved_names"] = data["stats"].get("short_form_resolved_names", {})
+    counts["regulations"]["short_form_resolved_names"] = regs_data["stats"].get("short_form_resolved_names", {}) if regs_data else {}
     # Audit-2 Item 7: bare-subsection self-references are their own
     # counted class among resolved internal references (site label
     # equals target label and the reference resolves).
