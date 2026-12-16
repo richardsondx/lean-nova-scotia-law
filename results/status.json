@@ -1,1 +1,27 @@
-{"build_result":"not run yet","build_state":"started","claim_issue":{"number":1145,"repo":"richardsondx/lean-canadian-law"},"counts_file":"results/counts.json","judge_verdict":"NOT RUN","jurisdiction":"nova-scotia","lake_version":"5.0.0","lean_version":"4.23.0","repo":"lean-nova-scotia-law","scope":"statutes and regulations (structure and reference layers); build started, no counts yet","shards":0,"updated_at":"2026-12-15T15:52:00Z","verifier_verdict":"NOT RUN"}
+{
+ "build_result": "lake build NsLaw PASS; 22 of 22 Gen shards PASS (results/build-log.txt)",
+ "build_state": "complete",
+ "claim_issue": {
+  "number": 1145,
+  "repo": "richardsondx/lean-canadian-law"
+ },
+ "counts_file": "results/counts.json",
+ "external_faults": 1165,
+ "golden_corpus": "6 of 6 PASS (tools/check-golden.py)",
+ "instruments_parsed": 1532,
+ "internal_faults_headline": 127,
+ "judge_verdict": "PENDING",
+ "jurisdiction": "nova-scotia",
+ "lake_version": "5.0.0",
+ "lean_version": "4.23.0",
+ "model_audits": "MODEL-AUDIT.md and MODEL-AUDIT-2.md; all findings fixed or named in README limits",
+ "regulations_parsed": 892,
+ "repo": "lean-nova-scotia-law",
+ "scope": "statutes and regulations, structure and reference layers (Layer 1)",
+ "sections": 40370,
+ "shards": 22,
+ "statutes_parsed": 640,
+ "subdivisions": 182512,
+ "updated_at": "2026-12-15T21:50:00Z",
+ "verifier_verdict": "PASS WITH FINDINGS (two independent passes; see VERIFICATION.md)"
+}

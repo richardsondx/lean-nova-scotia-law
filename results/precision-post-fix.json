@@ -1,0 +1,163 @@
+{
+ "method": "Random sample, seed 20261216 (random.Random(20261216).sample per stratum, strata in order internal_resolved, internal_fault, external_resolved, external_fault, statutes first then regulations), 15 per stratum, 120 total. Pools built from src-data/parsed.json and src-data/parsed-regs.json using the NsLaw/Basic.lean position rule; the internal_fault pool is every reference failing that rule (statutes 89 = 73 direct + 16 range-end; regulations 378 = 123 headline + 221 cross-context + 6 non-regulation + 28 range-end). Each reference judged from the cached source page in src-data/ at the citing section: correct = target and class as recorded match the source text; wrong_target; wrong_class; not_a_reference. Judged by independent verifier 2.",
+ "seed": 20261216,
+ "overall": {
+  "sampled": 120,
+  "correct": 88,
+  "precision": 0.7333,
+  "verdicts": {
+   "correct": 88,
+   "wrong_class": 17,
+   "wrong_target": 12,
+   "not_a_reference": 3
+  }
+ },
+ "by_class": {
+  "internal": {
+   "sampled": 60,
+   "correct": 39,
+   "precision": 0.65,
+   "verdicts": {
+    "correct": 39,
+    "wrong_class": 16,
+    "wrong_target": 3,
+    "not_a_reference": 2
+   }
+  },
+  "external": {
+   "sampled": 60,
+   "correct": 49,
+   "precision": 0.8167,
+   "verdicts": {
+    "correct": 49,
+    "wrong_target": 9,
+    "not_a_reference": 1,
+    "wrong_class": 1
+   }
+  }
+ },
+ "by_status": {
+  "resolved": {
+   "sampled": 60,
+   "correct": 60,
+   "precision": 1.0,
+   "verdicts": {
+    "correct": 60
+   }
+  },
+  "fault": {
+   "sampled": 60,
+   "correct": 28,
+   "precision": 0.4667,
+   "verdicts": {
+    "correct": 28,
+    "wrong_class": 17,
+    "wrong_target": 12,
+    "not_a_reference": 3
+   }
+  }
+ },
+ "by_corpus": {
+  "statutes": {
+   "sampled": 60,
+   "correct": 49,
+   "precision": 0.8167,
+   "verdicts": {
+    "correct": 49,
+    "wrong_class": 5,
+    "wrong_target": 6
+   }
+  },
+  "regulations": {
+   "sampled": 60,
+   "correct": 39,
+   "precision": 0.65,
+   "verdicts": {
+    "correct": 39,
+    "wrong_class": 12,
+    "not_a_reference": 3,
+    "wrong_target": 6
+   }
+  }
+ },
+ "by_stratum": {
+  "statutes/internal_resolved": {
+   "sampled": 15,
+   "correct": 15,
+   "precision": 1.0,
+   "verdicts": {
+    "correct": 15
+   }
+  },
+  "statutes/internal_fault": {
+   "sampled": 15,
+   "correct": 7,
+   "precision": 0.4667,
+   "verdicts": {
+    "correct": 7,
+    "wrong_class": 5,
+    "wrong_target": 3
+   }
+  },
+  "statutes/external_resolved": {
+   "sampled": 15,
+   "correct": 15,
+   "precision": 1.0,
+   "verdicts": {
+    "correct": 15
+   }
+  },
+  "statutes/external_fault": {
+   "sampled": 15,
+   "correct": 12,
+   "precision": 0.8,
+   "verdicts": {
+    "correct": 12,
+    "wrong_target": 3
+   }
+  },
+  "regulations/internal_resolved": {
+   "sampled": 15,
+   "correct": 15,
+   "precision": 1.0,
+   "verdicts": {
+    "correct": 15
+   }
+  },
+  "regulations/internal_fault": {
+   "sampled": 15,
+   "correct": 2,
+   "precision": 0.1333,
+   "verdicts": {
+    "wrong_class": 11,
+    "not_a_reference": 2,
+    "correct": 2
+   }
+  },
+  "regulations/external_resolved": {
+   "sampled": 15,
+   "correct": 15,
+   "precision": 1.0,
+   "verdicts": {
+    "correct": 15
+   }
+  },
+  "regulations/external_fault": {
+   "sampled": 15,
+   "correct": 7,
+   "precision": 0.4667,
+   "verdicts": {
+    "not_a_reference": 1,
+    "correct": 7,
+    "wrong_target": 6,
+    "wrong_class": 1
+   }
+  }
+ },
+ "pre_fix_comparison": {
+  "overall": 0.8417,
+  "resolved": 0.9833,
+  "fault": 0.7,
+  "source": "audit/precision/precision.json (seed 20261215, commit 7cfe5f5)"
+ }
+}

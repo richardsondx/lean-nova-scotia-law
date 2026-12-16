@@ -86,3 +86,12 @@ sample was taken in this run.
   Schedule B context): a site attribution issue. (The
   instrument's section count rose 13 -> 20 under Fix B, but the
   sampled row's site was not re-judged.)
+
+## Post-fix sample (verifier pass 2)
+
+results/precision-post-fix.json and results/precision-post-fix-sample.csv
+are the second verifier's files (seed 20261216, 120 references, judged
+against commit c4c3c25): 73.3% overall, 100% on resolved references,
+46.7% on fault rows. The judged statute fault rows from that pass were
+the input to fix run 4; see GENERATOR-NOTES.md. The regulations
+headline list was not re-sampled after fix run 4.

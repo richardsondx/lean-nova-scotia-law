@@ -87,3 +87,9 @@ verifier and a judge in fresh context:
 - Dec 15, 2026: claim #1145 opened. Licence basis recorded.
   Starter repo pushed with this charter, a starter README, the
   licence note, and the Lean CI workflow. Build state: started.
+- Dec 15, 2026: full Layer 1 build complete. 1,532 instruments
+  parsed (640 statutes, 892 regulations), 40,370 sections, 22
+  shards all passing, golden corpus 6 of 6, two model audits and
+  two independent verifier passes recorded in VERIFICATION.md.
+  Build state: complete. Judge verdict recorded in
+  results/status.json.

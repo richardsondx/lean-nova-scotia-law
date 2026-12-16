@@ -1,0 +1,121 @@
+sample_no,corpus,category,instrument,chapter,site,target,pos,verdict,note
+1,statutes,internal_resolved,Canadian Information Processing Society of Nova Scotia Act,"2002, c. 3",body:11,11,10,correct,
+2,statutes,internal_resolved,Probate Act,"2000, c. 31",body:27,24,23,correct,
+3,statutes,internal_resolved,Farm Machinery Dealers and Vendors Act,"2003, c. 3",body:7,6,5,correct,
+4,statutes,internal_resolved,Trade Union Act,"R.S., c. 475",body:85,85,116,correct,
+5,statutes,internal_resolved,Subsurface Energy Storage Act,"2001, c. 37",body:16,16,15,correct,
+6,statutes,internal_resolved,Sales Tax Act,"1996, c. 31",body:12W,12W,31,correct,
+7,statutes,internal_resolved,Rental Property Conversion Act,"R.S., c. 399",body:4,4,3,correct,
+8,statutes,internal_resolved,Dalhousie-Technical University Amalgamation Act,"1996, c. 24",body:8,8,7,correct,
+9,statutes,internal_resolved,Workers' Compensation Act,"1994, c. 10",body:101,89,103,correct,
+10,statutes,internal_resolved,Heritage Property Act,"R.S., c. 199",body:7,7,6,correct,
+11,statutes,internal_resolved,Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act,"1987, c. 3",body:199C,199N,309,correct,
+12,statutes,internal_resolved,Wilderness Areas Protection Act,"1998, c. 27",body:25,25,24,correct,
+13,statutes,internal_resolved,Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act,"1987, c. 3",body:147,146,198,correct,
+14,statutes,internal_resolved,Public Utilities Act,"R.S., c. 380",body:79M,79L,100,correct,
+15,statutes,internal_resolved,Securities Act,"R.S., c. 418",body:69,58,86,correct,
+16,statutes,internal_fault,Labour Standards Code,"R.S., c. 246",body:60O,60R,176,correct,"Range end 60R: ss.60P and 60Q exist as headings, 60R does not; the range in s.60O extends past the last section."
+17,statutes,internal_fault,Rural Fire District Act,"R.S., c. 406",body:56,17,37,correct,"Ss.4 to 17 of the Act are repealed (1998, c. 18, s. 578); the s.56 proclamation reference to s.17 dangles."
+18,statutes,internal_fault,Municipal Fiscal Year Act,"1990, c. 19",body:114,11,22,correct,Commencement list in s.114 names s.11; the Act as consolidated has no s.11 (same pattern as the first verification).
+19,statutes,internal_fault,Liens Act,"2001, c. 33",body:24,66,29,wrong_class,"S.24 lists provisions of the Personal Property Security Act (Sections 66, 67, 70 in the list), recorded as internal."
+20,statutes,internal_fault,Assessment Act,"R.S., c. 23",body:29,27,118,correct,Same row the first verifier judged correct (Assessment Act s.29 to s.27).
+21,statutes,internal_fault,Securities Act,"R.S., c. 418",body:153,115,196,correct,
+22,statutes,internal_fault,Workers' Compensation Act,"1994, c. 10",body:10E,49,304,wrong_class,"The Sections 37 to 49 range in the substituted-benefit part (ss.10D-10E) is in the former Act (c. 508) context, recorded as internal."
+23,statutes,internal_fault,Offshore Petroleum Royalty Act,"1987, c. 9",body:21,103,24,wrong_class,Text names the other instrument: Section 103 of the Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act.
+24,statutes,internal_fault,Electricity Plan Implementation (2015) Act,"2015, c. 31",body:34,31,24,wrong_target,S.31 of this Act exists in the source (s.34(2) cites it as enacted by Section 31 of this Act) but is missing from the parsed sections; the fault is an extraction miss.
+25,statutes,internal_fault,Sales Tax Act,"1996, c. 31",body:13,12ZB,43,correct,"S.12ZB is printed as repealed (2023, c. 12, s. 9); the reference in s.13 dangles."
+26,statutes,internal_fault,Members and Public Employees Disclosure Act,"1991, c. 4",body:3,14F,11,wrong_target,"Range Sections 14A to 14F in the s.3 definition; the parser kept only 11 sections of this Act, so 14A and 14F are extraction misses."
+27,statutes,internal_fault,Electricity Plan Implementation (2015) Act,"2015, c. 31",body:34,32,24,wrong_target,S.32 of this Act exists in the source (s.34(1) cites it) but is missing from the parsed sections; extraction miss.
+28,statutes,internal_fault,Environment Act,"1994, c. 1",body:138,112A,205,correct,"Subsection 112A(1) is cited in s.138(1)(fa); s.112A has no live text in the consolidation (repeal range, per first verification)."
+29,statutes,internal_fault,Oil Refineries and L.N.G. Plants Municipal Taxation Act,"2004, c. 8",body:2,80,7,wrong_class,"Target comes from subsections 80(1) of the Municipal Government Act, named in s.2."
+30,statutes,internal_fault,Privacy Review Officer Act,"2008, c. 42",body:2,34,13,wrong_class,S.2 of the PDF Act cites Sections 34 to 41 of the Freedom of Information and Protection of Privacy Act; range start 34 recorded as internal.
+31,statutes,external_resolved,Enforcement of Canadian Judgments and Decrees Act,"2001, c. 30",body:11,"R.S., c. 388",505,correct,
+32,statutes,external_resolved,Personal Property Security Act,"1995, c. 13",body:31A,"2010, c. 8",539,correct,
+33,statutes,external_resolved,Subsurface Energy Storage Act,"2001, c. 37",body:12,"R.S., c. 342",430,correct,
+34,statutes,external_resolved,Women's Institutes Act,"R.S., c. 506",body:1,"R.S., c. 506",635,correct,
+35,statutes,external_resolved,Trade Union Act,"R.S., c. 475",body:4,"R.S., c. 103",131,correct,
+36,statutes,external_resolved,Private Investment Holding Companies Act,"R.S., c. 357",body:7,"R.S., c. 393",512,correct,
+37,statutes,external_resolved,Wilderness Areas Protection Act,"1998, c. 27",body:3,"R.S., c. 114",147,correct,
+38,statutes,external_resolved,Meat Inspection Act,"1996, c. 6",body:1,"1996, c. 6",349,correct,
+39,statutes,external_resolved,Building Access Act,"R.S., c. 45",body:3,"R.S., c. 46",60,correct,
+40,statutes,external_resolved,Condominium Act,"R.S., c. 85",body:3,"R.S., c. 392",509,correct,
+41,statutes,external_resolved,Companies Act,"R.S., c. 81",partI:2,"1991, c. 7",601,correct,
+42,statutes,external_resolved,Municipal Government Act,"1998, c. 18",body:278,"1994, c. 1",191,correct,
+43,statutes,external_resolved,Fire Safety Act,"2002, c. 6",body:27,"R.S., c. 46",60,correct,
+44,statutes,external_resolved,Public Sector Compensation Restraint Act,"1991, c. 5",body:14,"R.S., c. 1",270,correct,
+45,statutes,external_resolved,Factors Act,"R.S., c. 157",body:3A,"1995, c. 13",428,correct,
+46,statutes,external_fault,Public Utilities Act,"R.S., c. 380",body:79T,Efficiency Nova Scotia Corporation Act,640,correct,Efficiency Nova Scotia Corporation Act is named in s.79T and is not in the Nova Scotia index.
+47,statutes,external_fault,Municipal Government Act,"1998, c. 18",body:464A,Petroleum Resources Regulations,640,wrong_target,Petroleum Resources Regulations is an instrument in the index; the name cited in Municipal Government Act s.464A(2)(n) failed to resolve.
+48,statutes,external_fault,Costs and Fees Act,"R.S., c. 104",body:2,Indigent Debtors Act,640,correct,
+49,statutes,external_fault,Mortgage Regulation Act,"2012, c. 11",body:91,Mortgage Brokers' and Lenders' Registration Act,640,correct,
+50,statutes,external_fault,Building Code Act,"R.S., c. 46",body:26,Steam Boiler and Pressure Vessel Act,640,correct,
+51,statutes,external_fault,Business Electronic Filing Act,"1995, c. 3",body:14,Crown Act,640,wrong_target,"Garble: the source names the Proceedings Against the Crown Act, which is in the index; the capture recorded only Crown Act and faulted."
+52,statutes,external_fault,Small Claims Court Act,"R.S., c. 430",body:9A,Taxing Masters Act,640,correct,
+53,statutes,external_fault,Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation and Offshore Renewable Energy Management (Nova Scotia) Act,"1987, c. 3",body:129,Offshore Oil and Gas Act,640,correct,
+54,statutes,external_fault,Opioid Damages and Health-care Costs Recovery Act,"2020, c. 4",body:2,Pharmacy Act,640,correct,
+55,statutes,external_fault,Youth Justice Act,"2001, c. 38",body:39,Young Persons Summary Proceedings Act,640,correct,
+56,statutes,external_fault,Environment Act,"1994, c. 1",body:176,Recycling Act,640,correct,
+57,statutes,external_fault,Income Tax Act,"R.S., c. 217",body:2,Individual and Corporation Income Tax Act,640,correct,
+58,statutes,external_fault,Municipal Finance Corporation Dissolution Act,"2022, c. 38",body:33,Municipal Finance Corporation Act,640,correct,
+59,statutes,external_fault,Electricity Efficiency and Conservation Restructuring (2014) Act,"2014, c. 5",body:9,Efficiency Nova Scotia Corporation Act,640,correct,
+60,statutes,external_fault,Apprenticeship and Trades Qualifications Act,"2003, c. 1",body:6,Personal Services Contract Regulations,640,wrong_target,Personal Services Contract Regulations is an instrument in the index; the name cited in s.6 failed to resolve.
+61,regulations,internal_resolved,Medical Imaging and Radiation Therapy Professionals Regulations,N.S. Reg. 115/2020,body:67,68,78,correct,
+62,regulations,internal_resolved,Employment Support and Income Assistance Regulations,N.S. Reg. 195/2019,schA:2,54,52,correct,
+63,regulations,internal_resolved,Board Electricity Retailers Regulations (Nova Scotia),N.S. Reg. 180/2025,body:13,10,9,correct,
+64,regulations,internal_resolved,Underground Mining Regulations,N.S. Reg. 296/2008,body:32,32,31,correct,
+65,regulations,internal_resolved,Underground Mining Regulations,N.S. Reg. 296/2008,body:288,288,287,correct,
+66,regulations,internal_resolved,Approval and Notification Procedures Regulations,N.S. Reg. 17/2013,body:2,3,2,correct,
+67,regulations,internal_resolved,Underground Mining Regulations,N.S. Reg. 296/2008,body:275,275,274,correct,
+68,regulations,internal_resolved,Offshore Petroleum Royalty Regulations,N.S. Reg. 71/1999,body:6,6,5,correct,
+69,regulations,internal_resolved,Underground Mining Regulations,N.S. Reg. 296/2008,body:335,335,334,correct,
+70,regulations,internal_resolved,Chicken Farmers of Nova Scotia Regulations,N.S. Reg. 109/2020,body:8,8,7,correct,
+71,regulations,internal_resolved,Personal Property Security Act General Regulations,N.S. Reg. 129/1997,body:33,20,19,correct,
+72,regulations,internal_resolved,Expropriation Procedures Regulations,N.S. Reg. 103/1974,body:17,17,16,correct,
+73,regulations,internal_resolved,Personal Property Security Act General Regulations,N.S. Reg. 129/1997,body:33,21,20,correct,
+74,regulations,internal_resolved,"Probate Court Practice, Procedure and Forms Regulations",N.S. Reg. 119/2001,body:65,65,65,correct,
+75,regulations,internal_resolved,Nova Scotia Fresh Fruit and Vegetable Regulations,N.S. Reg. 84/1979,body:3,3,2,correct,
+76,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part4:14,74,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+77,regulations,internal_fault,Fire Safety Regulations,N.S. Reg. 48/2003,frontmatter,4.12,39,not_a_reference,Frontmatter table-of-contents entry recorded as a reference.
+78,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part11:204,84,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+79,regulations,internal_fault,Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partVII:21A,25,50,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+80,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:9,115,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+81,regulations,internal_fault,Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partVIII:24,29,50,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+82,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:29,139,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+83,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,sch2:6,73,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+84,regulations,internal_fault,Opportunity Site B Fall River Road Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order,N.S. Reg. 247/2026,body:14G.3,14G.2,8,correct,"S.14G.2 has no heading in the Order (labels run 14G.1, 14G.3 to 14G.9; the 14G.3(a) item is marked Deleted); the reference in s.14G.3(b) dangles."
+85,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part11:193,70,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+86,regulations,internal_fault,Solid Waste-Resource Management Regulations,N.S. Reg. 25/1996,frontmatter,18AM,75,not_a_reference,Frontmatter table-of-contents entry recorded as a reference.
+87,regulations,internal_fault,Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:18,125,335,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+88,regulations,internal_fault,Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partI:2,28,50,wrong_class,"Cross-context or other-instrument class: the target section exists in the same instrument under another context, or belongs to a named other instrument, so the internal fault is a class artifact."
+89,regulations,internal_fault,Pension Benefits Regulations,N.S. Reg. 200/2015,body:211,230,366,correct,"Range Sections 212 to 230 in s.211; s.230 is absent from the regulations as published (labels jump 229 to 231), so the range end dangles."
+90,regulations,internal_fault,"Powers, Privileges and Immunities of the Public Sector Compensation Restraint Board Regulations",N.S. Reg. 177/1991,body:6,2F,9,wrong_class,Text names the other instrument: Sections 2A to 2F of the Summary Proceedings Act.
+91,regulations,external_resolved,Pension Benefits Regulations,N.S. Reg. 200/2015,sch4:20,N.S. Reg. 200/2015,1283,correct,
+92,regulations,external_resolved,General Labour Standards Code Regulations,N.S. Reg. 198/1990,body:6,"R.S., c. 246",314,correct,
+93,regulations,external_resolved,Nova Scotia Wine Standards Regulations,N.S. Reg. 170/2010,body:2,"R.S., c. 6",12,correct,
+94,regulations,external_resolved,Fuel Safety Regulations,N.S. Reg. 11/2011,body:2,N.S. Reg. 129/2003,685,correct,
+95,regulations,external_resolved,Milk Utilization Audit Committee Regulations,N.S. Reg. 254/2009,frontmatter,"2000, c. 24",148,correct,
+96,regulations,external_resolved,Fire Safety Regulations,N.S. Reg. 48/2003,body:14,"R.S., c. 203",266,correct,
+97,regulations,external_resolved,Expropriation Procedures Regulations,N.S. Reg. 103/1974,frontmatter,N.S. Reg. 103/1974,972,correct,
+98,regulations,external_resolved,Noxious Weeds Regulations,N.S. Reg. 215/2026,frontmatter,"2025, c. 4",11,correct,
+99,regulations,external_resolved,Members Retiring Allowances Regulations,N.S. Reg. 186/2025,body:11,"R.S., c. 282",356,correct,
+100,regulations,external_resolved,Port Wallace Special Planning Area Municipal Planning Strategy and Land Use By-law Amendment Order,N.S. Reg. 115/2022,frontmatter,"2021, c. 21",274,correct,
+101,regulations,external_resolved,Revenue Act Regulations,N.S. Reg. 63/1996,body:23,"2025, c. 20",598,correct,
+102,regulations,external_resolved,Occupational Therapy Regulations,N.S. Reg. 43/2025,body:10,"2023, c. 15",510,correct,
+103,regulations,external_resolved,Community Interest Companies Regulations,N.S. Reg. 121/2016,body:10,"R.S., c. 81",107,correct,
+104,regulations,external_resolved,Involuntary Psychiatric Treatment Regulations,N.S. Reg. 235/2007,frontmatter,"2005, c. 42",305,correct,
+105,regulations,external_resolved,Assessment Appeal Rules,N.S. Reg. 113/2017,body:20,N.S. Reg. 113/2017,904,correct,
+106,regulations,external_fault,Atlantic Provinces Special Education Authority Regulations,N.S. Reg. 103/1975,body:1,Atlantic Provinces Special Education Authority Act Regulations,1532,not_a_reference,S.1 citation sentence (These regulations may be cited as the Atlantic Provinces Special Education Authority Act Regulations) recorded as an external name.
+107,regulations,external_fault,Imitation Dairy Products Regulations,N.S. Reg. 32/1969,body:11,Imitation Dairy Products Act,1532,correct,
+108,regulations,external_fault,Medical Imaging and Radiation Therapy Professionals Regulations,N.S. Reg. 115/2020,body:6,Medical Imaging and Radiation Therapy Professionals Act,1532,correct,
+109,regulations,external_fault,Mandatory Testing and Disclosure Regulations,N.S. Reg. 75/2006,body:2,Volunteer Service Act,1532,wrong_target,Source prints Volunteer Service Act; the index instrument is the Volunteer Services Act. The intended instrument is in the index and the variant failed to resolve.
+110,regulations,external_fault,Imitation Dairy Products Regulations,N.S. Reg. 32/1969,body:4,Public Health Act,1532,correct,
+111,regulations,external_fault,Instrumentation and Control Technician Trade Regulations,N.S. Reg. 214/2016,body:5,General Regulations,1532,wrong_target,"General Regulations is the short name of the Apprenticeship and Trades Qualifications Act General Regulations, which is in the index; the short name failed to resolve."
+112,regulations,external_fault,Automotive Glass Technician Trade Regulations,N.S. Reg. 204/2016,body:5,General Regulations,1532,wrong_target,Same short-name failure as sample 111.
+113,regulations,external_fault,Canada-Nova Scotia Offshore Area Occupational Health and Safety Regulations,N.S. Reg. 167/2021,body:51,Canadian Aviation Regulations,1532,wrong_class,"Canadian Aviation Regulations is a federal regulation; under the model it is federal counted-not-checked, not an external fault."
+114,regulations,external_fault,Pension Benefits Regulations,N.S. Reg. 200/2015,body:2,Public Accountants Act,1532,correct,
+115,regulations,external_fault,Instrumentation and Control Technician Trade Regulations,N.S. Reg. 214/2016,body:7,General Regulations,1532,wrong_target,Same short-name failure as sample 111.
+116,regulations,external_fault,Institutional Cook Trade Regulations,N.S. Reg. 216/2023,body:5,General Regulations,1532,wrong_target,Same short-name failure as sample 111.
+117,regulations,external_fault,Sheet Metal Worker Trade Regulations,N.S. Reg. 193/2016,body:11,General Regulations,1532,wrong_target,Same short-name failure as sample 111.
+118,regulations,external_fault,Workplace Health and Safety Regulations,N.S. Reg. 52/2013,body:4.1,Nursing Act,1532,correct,
+119,regulations,external_fault,"Dental Hygiene, Dental Technology and Denturism Regulations",N.S. Reg. 84/2025,body:2,Dental Technicians Act,1532,correct,
+120,regulations,external_fault,Total Production Quota Regulations,N.S. Reg. 255/2009,body:4,Milk Producers Licensing Regulations,1532,correct,
