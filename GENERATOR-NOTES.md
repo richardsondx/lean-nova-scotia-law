@@ -177,8 +177,15 @@ after, statutes:
 - External faults: 1,150 -> 875
 - Federal refs counted not checked: 165 -> 449; court Rules are a
   separate counted-not-checked class: 111 combined with regs;
-  names that are themselves full-index entries: 88 counted not
-  checked (statutes)
+  names that are themselves full-index entries: counted not
+  checked (statutes) 1. An earlier draft of these notes said 88;
+  that figure never reproduced from the files and was wrong. The
+  counts file at the same commit carried 1 at the combined level
+  with no statutes key, which was also wrong (it omitted the
+  regulations figure). Fix run 2 reconciles the line: counts.json
+  now carries the key per corpus and combined (statutes 1,
+  regulations 8, combined 9 after fix run 2), and these notes
+  state the same numbers.
 - Table references: 2 -> 171 (provision-column patterns counted;
   the Canada-Nova Scotia Offshore Act alone contributes 36)
 - Exclusions: 303 -> 123 (no-link 164 -> 3, not-proclaimed
@@ -200,11 +207,19 @@ Remaining statutes internal faults (264), clustered:
   chiefly "subsection N(M)" forms tied to a federal or provincial
   Act named in a neighbouring sentence, and definition-driven
   citations. Down from 144.
-- Insured Health Services Act 43: a newly parsed not-proclaimed
-  Act whose text cites sections of the Health Services and
-  Insurance Act and of itself in bare form; bare citations carry
-  no instrument name in the citing chunk, so the mask cannot
-  attribute them.
+- Insured Health Services Act 43: extraction error (corrected in
+  fix run 2, see below; the earlier explanation in this bullet's
+  place was wrong). The source page (b144.htm) is a bill-format
+  text: it carries the enacted Act and, after it, numbered
+  amending sections directed at other Acts. The parser under-read
+  the Act itself: its plain section-start sequence guard stalled
+  at a duplicated printed section 22 (the source prints 22 twice
+  and has no section 23 start), so every section after 22 went
+  unparsed and every reference to sections 23 to 71 faulted
+  against site body:22. The Health Services and Insurance Act
+  connection in the cluster comes from the bill's amending tail
+  (the clause repealing that Act), not from bare citations inside
+  the Act.
 - Companies Act 18, Civil Forfeiture Act 15, Traffic Safety Act
   8, Municipal Fiscal Year Act 7, Workers' Compensation Act 7:
   mixed; hand samples show other-instrument citations in list and
@@ -247,3 +262,114 @@ Weak spots after the fix run:
 - Part contexts remain untested by this corpus, as the audit
   found; no instrument's parts restart numbering in the parsed
   set.
+
+## Fix run 2 (Dec 15, 2026): second model audit fixes applied
+
+The four ranked fixes from the second model audit
+(~/workspace/nova-scotia-law-run/audit/MODEL-AUDIT-2.md) were
+applied to tools/parse.py, tools/parse_regs.py and
+tools/generate.py, and both pipelines regenerated from the
+caches. Golden corpus: 6 of 6 PASS after the run. Shard results
+are in results/build-log.txt under "fix run 2".
+
+Before (f9023cd) and after, statutes:
+
+- Sections: 21,950 -> 22,044. Insured Health Services Act
+  22 -> 71 sections; Income Tax Act 129 -> 130 (s. 10 restored);
+  the generalised partial-repeal rule restored one section in
+  about 30 more Acts; bill-tail cuts removed 2 sections on the
+  Liens Act bill page and 3 on the Security and Investigative
+  Services Act bill page.
+- Internal faults: 264 direct -> 92 direct, plus range-end
+  faults 41 -> 20 reported separately. The audit expected
+  roughly 25 to 40 direct; the run reached 92. The two big
+  clusters are gone (Income Tax Act 54 -> 2, Insured Health
+  Services Act 43 -> 2, Companies Act 18 -> 5, Civil
+  Forfeiture Act 15 -> 0, Traffic Safety Act 8 -> 0). What
+  remains is spread at 7 or fewer per instrument; the largest
+  residue is the Municipal Fiscal Year Act (7), whose cited
+  sections are not in the parsed set at all (the Act parses to
+  22 sections; its effective-date section cites sections of the
+  amending Act that this build does not hold in any context, so
+  the cross-part rule has nothing to resolve to). The Assessment
+  Act's 4 audit-confirmed real faults remain.
+- External faults: 875 -> 652. The garble filter rejected 196
+  italic captures as names on the statutes side (sentence
+  fragments and conjoined names, per the audit's Item 5 rule);
+  the federal set gained the current and former federal names
+  the auditor found faulting (Cannabis Act, Copyright Act,
+  Judges Act, Bankruptcy Act, and others), which moved rows
+  from faults to counted-not-checked (federal refs 449 -> 677).
+  Audit expectation was about 630; the run reached 652.
+- Seed-42 sample check (the audit's own method: random sample,
+  seed 42, 60 rows from results/external-faults.csv): every
+  sampled row names an instrument that exists in some index,
+  past or present (former Nova Scotia Acts such as the Public
+  Accountants Act and the Housing Act, federal Acts, the
+  Dartmouth City Charter, the Fire Code). Garble suspects in
+  the sample: 0.
+- Self-references (Audit Item 7): resolved internal references
+  whose site label equals the target label, generated from bare
+  subsection mentions, are now counted as their own class in
+  counts.json: 11,100 of 20,677 resolved-and-unresolved internal
+  references (statutes). Published precision figures should be
+  measured on named-form references separately from this class.
+
+The five statute residue rules, as implemented:
+
+1. Generalised partial-repeal: a section whose bold label
+   carries a subsection ("10 (1) repealed ...") is no longer
+   skipped at once. It stays pending; it is dropped only if
+   every following subsection chunk is also a repeal note, and
+   kept as soon as any live chunk follows. Income Tax Act
+   s. 10 is live with subsections (1) to (8).
+2. Mask extensions: list forms ending in "of the Federal Act /
+   of the Income Tax Act (Canada) / of the Criminal Code
+   (Canada)" are masked as whole spans; the "subsection N(M)
+   or (K) of the ..." form is covered; ranged forms naming any
+   Act, Code or Charter are masked; list items may repeat the
+   word "section" ("subsection 320.27(1) or (2) or section
+   320.28 of the Criminal Code (Canada)"); "of the former Act"
+   spans are masked without an emitted name; and a colon list
+   naming an instrument ("provisions of the Criminal Code
+   (Canada): (i) section 151, ...") now carries its name into
+   the following list-item chunks, which are separate chunks in
+   this source (Civil Forfeiture Act schedule 1).
+3. Cross-part rule: an unresolved reference whose target exists
+   in exactly one other non-schedule context of the same
+   instrument resolves to that context (Companies Act
+   partII -> partIII class).
+4. Bill-format pages: on bill pages only (bNNN.htm, the
+   not-proclaimed Acts served as bill texts), parsing stops at
+   the amendment boundary, the first numbered chunk that amends
+   or repeals another Act by chapter. The gate matters:
+   consolidated Acts carry their own consequential-amendment
+   sections (Municipal Government Act s. 548 is one), and an
+   ungated rule cut 297 sections across 108 Acts in testing.
+   Plain section detection also accepts a first subsection that
+   is unnumbered or lettered, tolerates a printed number one
+   off the expected sequence when it carries a "(1)" start, and
+   splits a section that starts mid-chunk after a sentence end.
+   Insured Health Services Act: 71 section records, 70 unique
+   labels (the source prints 22 twice; no section 23 start
+   exists in the source, and the second printed 22 sits in
+   section 23's position), labels running 1 to 71, and the
+   amending tail from printed section 72 onward no longer
+   faults against the Act (its faults fell 43 -> 2).
+5. End matter: proclamation-note chunks after the last section
+   ("Proclaimed (...) - date", "ss. N-M proclaimed - ...",
+   "subsection N(M) proclaimed - ...") cut the rest of the
+   page. The trigger is the note chunk itself, not the
+   "Proclamation" heading or the rule separator, both of which
+   also appear before schedules in other Acts.
+
+Duplicates (Audit Item 6): designation duplicate rows in
+results/duplicates.csv now name the instruments sharing the
+designation (18 rows, none blank). counts.json carries a
+duplicates_disclosure: references to a duplicated (context,
+label) identity resolve to the first occurrence, and the
+Companies Act Tables B and C case is disclosed there (partVIII
+labels 1 to 13 occur twice, two model-article sets in one part
+context; disclosed, not split, in this run). Duplicate rows
+combined: 359 -> 360 (the Insured Health printed-22 duplicate
+is one new row).

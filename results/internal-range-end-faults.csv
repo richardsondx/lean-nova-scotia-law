@@ -2,46 +2,23 @@ instrument,chapter,site,target,corpus
 Agriculture and Marketing Act,"R.S., c. 6",body:47,75,statutes
 Agriculture and Marketing Act,"R.S., c. 6",body:139,154,statutes
 Agriculture and Marketing Act,"R.S., c. 6",body:161,164A,statutes
-Class Proceedings Act,"2007, c. 28",body:41,70,statutes
 Endangered Species Act,"1998, c. 11",body:7,100,statutes
-Flea Markets Regulation Act,"2000, c. 5",body:6D,2G,statutes
 Health Act,"R.S., c. 195",body:2,100,statutes
 Health Act,"R.S., c. 195",body:101,130,statutes
-Health Authorities Act,"2014, c. 32",body:84,26,statutes
-Income Tax Act,"R.S., c. 217",body:91,231.5,statutes
-Insured Health Services Act,"2012, c. 44",body:21,30,statutes
-Insured Health Services Act,"2012, c. 44",body:22,37,statutes
-Insured Health Services Act,"2012, c. 44",body:22,65,statutes
-Insured Health Services Act,"2012, c. 44",body:22,62,statutes
-Interim Residential Rental Increase Cap Act,"2021, c. 22",body:5,17F,statutes
-Interjurisdicational Support Orders Act,"2002, c. 9",body:2A,19.1,statutes
-Interpretation Act,"R.S., c. 235",body:32,52G,statutes
-Interpretation Act,"R.S., c. 235",body:32A,52G,statutes
 Labour Standards Code,"R.S., c. 246",body:60J,60S,statutes
 Labour Standards Code,"R.S., c. 246",body:60K,60S,statutes
 Labour Standards Code,"R.S., c. 246",body:60L,60S,statutes
 Labour Standards Code,"R.S., c. 246",body:60O,60R,statutes
-Medical Certificates for Employee Absence Act,"2023, c. 3",schB:7,27,statutes
 Members and Public Employees Disclosure Act,"1991, c. 4",body:3,14F,statutes
 Members' Retiring Allowances Act,"R.S., c. 282",body:12,72,statutes
-Offshore Petroleum Royalty Act,"1987, c. 9",body:20,231.5,statutes
 Performance-based Regulation Review Act,"2026, c. 14",body:5,94,statutes
 Personal Property Security Act,"1995, c. 13",body:4,120,statutes
-Personal Property Security Act,"1995, c. 13",body:75A,137,statutes
 Probate Act,"2000, c. 31",body:44,56,statutes
 Probate Act,"2000, c. 31",body:107,9D,statutes
 Securities Act,"R.S., c. 418",body:153,111,statutes
-Smoke-free Places Act,"2002, c. 12",body:10,46,statutes
-Wilderness Areas Protection Act,"1998, c. 27",body:8,100,statutes
 Workers' Compensation Act,"1994, c. 10",body:10E,49,statutes
-Workers' Compensation Act,"1994, c. 10",body:50,58,statutes
-Workers' Compensation Act,"1994, c. 10",body:51,58,statutes
-Workers' Compensation Act,"1994, c. 10",body:66,58,statutes
 Workers' Compensation Act,"1994, c. 10",body:73A,49,statutes
-Workers' Compensation Act,"1994, c. 10",body:228,58,statutes
 Workers' Compensation Act,"1994, c. 10",body:229,49,statutes
-Adult Capacity and Decision-making Regulations,N.S. Reg. 179/2017,body:20,53,regulations
-Adult Capacity and Decision-making Regulations,N.S. Reg. 179/2017,body:22,54,regulations
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part4:14,78,regulations
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:6,108,regulations
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:8,114,regulations
@@ -49,23 +26,11 @@ Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S.
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part1:34,146,regulations
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,part2:36,86,regulations
 Canada-Nova Scotia Offshore Area Petroleum Operations Framework Regulations,N.S. Reg. 28/2025,sch2:20,165,regulations
-Canada-Nova Scotia Offshore Petroleum Administrative Monetary Penalties Regulations,N.S. Reg. 34/2016,sch2:3,199V,regulations
-Canada-Nova Scotia Offshore Petroleum Administrative Monetary Penalties Regulations,N.S. Reg. 34/2016,sch2:3,199V,regulations
-Canada-Nova Scotia Offshore Petroleum Administrative Monetary Penalties Regulations,N.S. Reg. 34/2016,sch2:3,199V,regulations
-Children and Family Services Regulations,N.S. Reg. 265/2016,form12:43,66,regulations
 General Civil Service Regulations,N.S. Reg. 311/2009,frontmatter,16D,regulations
 General Civil Service Regulations,N.S. Reg. 311/2009,schB:15,16D,regulations
 General Civil Service Regulations,N.S. Reg. 311/2009,schB:16,16D,regulations
-General Civil Service Regulations,N.S. Reg. 311/2009,schB:122,60S,regulations
-General Civil Service Regulations,N.S. Reg. 311/2009,schB:122,60SG,regulations
 Condominium Regulations,N.S. Reg. 60/1971,body:76,40A,regulations
-Internet Sales Contract Regulations,N.S. Reg. 91/2002,body:2,21AF,regulations
-Payday Lenders Regulations,N.S. Reg. 248/2009,formB:2,18U,regulations
-Correctional Services Regulations,N.S. Reg. 99/2006,body:14,73,regulations
 Correctional Services Regulations,N.S. Reg. 99/2006,body:32,99,regulations
-Designations of Correctional Facilities,N.S. Reg. 2/2012,body:8,77,regulations
-Designations of Correctional Facilities,N.S. Reg. 2/2012,body:10,77,regulations
-Designations of Correctional Facilities,N.S. Reg. 2/2012,body:11,77,regulations
 Early Learning and Child Care Regulations,N.S. Reg. 193/2010,form2:50,50B,regulations
 Solid Waste-Resource Management Regulations,N.S. Reg. 25/1996,frontmatter,18AE,regulations
 Solid Waste-Resource Management Regulations,N.S. Reg. 25/1996,frontmatter,18AM,regulations
@@ -85,20 +50,12 @@ Solid Waste-Resource Management Regulations,N.S. Reg. 25/1996,body:18,18AM,regul
 Solid Waste-Resource Management Regulations,N.S. Reg. 25/1996,body:18,18AM,regulations
 Casino Regulations,N.S. Reg. 40/1995,body:142,255E,regulations
 Casino Regulations,N.S. Reg. 40/1995,body:142,255E,regulations
-General Labour Standards Code Regulations,N.S. Reg. 198/1990,body:2,67,regulations
 General Labour Standards Code Regulations,N.S. Reg. 198/1990,body:7,60S,regulations
-General Labour Standards Code Regulations,N.S. Reg. 198/1990,body:7,60SG,regulations
-Land Registration General Regulations,N.S. Reg. 45/2012,body:2,64,regulations
-Ferment-on-Premises Regulations,N.S. Reg. 164/2014,body:25,95,regulations
-Maintenance Enforcement Regulations,N.S. Reg. 40/1996,form8:4,27F,regulations
-Maintenance Enforcement Regulations,N.S. Reg. 40/1996,frontmatter,27F,regulations
-Maintenance Enforcement Regulations,N.S. Reg. 40/1996,frontmatter,27F,regulations
 Medical Imaging and Radiation Therapy Professionals Regulations,N.S. Reg. 115/2020,body:2,55,regulations
 Board Public Passenger Motor Carrier Act Regulations,N.S. Reg. 283/1992,formL:2,42E,regulations
 Workplace Health and Safety Regulations,N.S. Reg. 52/2013,body:21.1,23.15,regulations
 Workplace Health and Safety Regulations,N.S. Reg. 52/2013,body:21.1,23.15,regulations
 Workplace Health and Safety Regulations,N.S. Reg. 52/2013,body:31.1,31.21,regulations
-Family Support Regulations,N.S. Reg. 181/1980,body:2,9,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,frontmatter,144F,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,frontmatter,230,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,body:2,230,regulations
@@ -112,26 +69,14 @@ Pension Benefits Regulations,N.S. Reg. 200/2015,body:223,230,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,sch4:14,230,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,sch4:11,229,regulations
 Pension Benefits Regulations,N.S. Reg. 200/2015,sch4:11,233C,regulations
-Electronic Health Records Regulations,N.S. Reg. 132/2024,body:6,60,regulations
-Electronic Health Records Regulations,N.S. Reg. 132/2024,body:9,100,regulations
-Serious Incident Response Team Regulations,N.S. Reg. 89/2012,body:2,26N,regulations
-Public School Administrators Employment Relations Regulations,N.S. Reg. 146/2018,schA:9,73,regulations
 Public School Administrators Employment Relations Regulations,N.S. Reg. 146/2018,schA:9,69E,regulations
-Supplementary Pension Regulations,N.S. Reg. 421/2007,body:2,85,regulations
+"Powers, Privileges and Immunities of the Public Sector Compensation Restraint Board Regulations",N.S. Reg. 129/1994,body:6,2F,regulations
+"Powers, Privileges and Immunities of the Public Sector Compensation Restraint Board Regulations",N.S. Reg. 177/1991,body:6,2F,regulations
 Sales Tax Act Regulations,N.S. Reg. 33/1997,frontmatter,24,regulations
 Sales Tax Act Regulations,N.S. Reg. 33/1997,frontmatter,32,regulations
 Sales Tax Act Regulations,N.S. Reg. 33/1997,frontmatter,40,regulations
-Small Claims Court Residential Tenancies Appeal Regulations,N.S. Reg. 18/2003,body:5,9,regulations
-Smoke-free Places Regulations,N.S. Reg. 144/2002,body:7,11,regulations
 Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,frontmatter,27C,regulations
 Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partVII:21,17,regulations
 Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partIX:26,27C,regulations
 Teachers' Pension Plan Regulations,N.S. Reg. 88/1999,partIX:27,27C,regulations
-Veterinary Technologists Regulations,N.S. Reg. 160/2014,body:17,55,regulations
 Criminal Injuries Counselling Regulations,N.S. Reg. 24/1994,body:5,5A,regulations
-Medical Certificate of Death Regulations,N.S. Reg. 7/2013,body:3,12,regulations
-Chronic Pain Regulations,N.S. Reg. 187/2004,body:9,48,regulations
-Chronic Pain Regulations,N.S. Reg. 187/2004,body:10,48,regulations
-Chronic Pain Regulations,N.S. Reg. 187/2004,body:12,48,regulations
-Chronic Pain Regulations,N.S. Reg. 187/2004,body:13,48,regulations
-Workers' Compensation General Regulations,N.S. Reg. 22/1996,body:28,33,regulations

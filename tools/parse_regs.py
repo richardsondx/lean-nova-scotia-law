@@ -22,7 +22,8 @@ import json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parse import (LABEL, ROMAN, marker_sub, DEF_PAT, FEDERAL_NAMES, RULES_NAMES, FORMER_NAMES,
-                   norm_title, parse_pdf_text, mask_other_instruments, clean_title)
+                   norm_title, parse_pdf_text, mask_other_instruments, clean_title,
+                   expand_external_name)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src-data")
@@ -109,6 +110,7 @@ def parse_reg_html(entry, raw):
     sections = []
     defs = []
     raw_refs = []
+    mask_state = {}  # colon-list instrument name carried across chunks
     table_ref_count = 0
     for tt in table_texts:
         table_ref_count += len(re.findall(rf"\b[Ss]ections?\s+{LABEL}\b", tt))
@@ -146,7 +148,7 @@ def parse_reg_html(entry, raw):
             return
         def _emit(name):
             raw_refs.append((s, "external-name", name, None)); named_here.append(name)
-        text = mask_other_instruments(text, _emit)  # Fix 3: mask before ranges
+        text = mask_other_instruments(text, _emit, mask_state)  # Fix 3: mask before ranges
         def rng(m):
             raw_refs.append((s, "internal", m.group(1), None))
             raw_refs.append((s, "internal", m.group(2), "range-end"))
@@ -162,11 +164,21 @@ def parse_reg_html(entry, raw):
             return " "
         text2 = re.sub(rf"\b(?:[Ss]ections?|[Rr]egulations?)\s+({LABEL})\s+of\s+Part\s+([IVXLC0-9]+)\b", partref, text2)
         # "section 12 of the Act" names the enabling Act: external.
+        # Audit-2 Item 4: the tie also appears as list forms
+        # ("Sections 211, 213 and 214 of the Act") and without "the"
+        # ("Section 134 of Act"); both shapes faulted in the audit's
+        # hand sample, so both are reclassed here, per label.
+        def actlist(m):
+            for lab in re.findall(rf"({LABEL})(?:\s*\(\d+\))?", m.group(0)):
+                raw_refs.append((s, "external-name", enabling, None))
+            named_here.append(enabling)
+            return " "
+        text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s*,\s*(?:and\s+|or\s+)?(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)+(?:\s+(?:and|or)\s+(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)?\s+of\s+(?:the\s+)?(?:Act|Code)\b", actlist, text2)
         def actref(m):
             raw_refs.append((s, "external-name", enabling, None))
             named_here.append(enabling)
             return " "
-        text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?\s+of\s+the\s+Act\b", actref, text2)
+        text2 = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?\s+of\s+(?:the\s+)?(?:Act|Code)\b", actref, text2)
         # "section 12 of the Municipal Government Act": external by name.
         def namedref(m):
             raw_refs.append((s, "external-name", m.group(1).strip(), None))
@@ -177,7 +189,7 @@ def parse_reg_html(entry, raw):
         # Fix 3 (regs): a chunk that ties its references to the enabling
         # Act ("of the Act", "the Code", or the Act named in the chunk)
         # makes its bare section references external to that Act.
-        tied = bool(re.search(r"\bthe (?:Act|Code)\b", text)) or bool(enabling and enabling.replace(" Act", "") in text)
+        tied = bool(re.search(r"\bthe (?:Act|Code)\b", text)) or bool(re.search(r"\bof\s+(?:the\s+)?(?:Act|Code)\b", text)) or bool(enabling and enabling.replace(" Act", "") in text)
         for m in re.finditer(rf"\b[Ss]ections?\s+({LABEL})(?:\s*\(\d+\))?", text2):
             if tied and enabling:
                 raw_refs.append((s, "external-name", enabling, None))
@@ -395,8 +407,15 @@ def main():
     for r in instruments:
         title_to_entry.setdefault(norm_title(r["index_title"]), r["chapter"])
         title_to_entry.setdefault(norm_title(r["title"]), r["chapter"])
+    # Audit-2 Item 4: enabling-Act section label sets, for the
+    # enabling-act-target reclass below.
+    st_label_sets = {}
+    for sr in statutes["instruments"]:
+        _ls = {s["label"] for s in sr["sections"]}
+        st_label_sets.setdefault(norm_title(sr["title"]), _ls)
+        st_label_sets.setdefault(norm_title(sr["page_title"]), _ls)
     out = []
-    stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0}
+    stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0, "garble_filtered": 0, "enabling_act_reclassified": 0}
     for r in instruments:
         ids = [(s["ctx"], s["label"]) for s in r["sections"]]
         id_pos = {}
@@ -404,6 +423,11 @@ def main():
             id_pos.setdefault(pp, i)
         internal, external, defrefs = [], [], []
         range_ends = []
+        enabling_reclassified = []
+        _enabling = r.get("enabling_act") or ""
+        _en_chapter = st_titles.get(norm_title(_enabling)) if _enabling else None
+        _en_labels = st_label_sets.get(norm_title(_enabling), set()) if _enabling else set()
+        _reg_labels = {l for (c, l) in ids}
         for (site, kind, target, hint) in r["raw_refs"]:
             if kind == "internal":
                 is_range_end = (hint == "range-end")
@@ -417,6 +441,19 @@ def main():
                             if (cand, target) in id_pos:
                                 pair = (cand, target); shown = f"{cand}:{target}"
                                 break
+                    # Audit-2 Item 4 rule: after internal extraction,
+                    # an unresolved regulation reference whose target
+                    # is not a section of the regulation in any context
+                    # and is a section of the enabling Act recorded in
+                    # the inventory is reclassed as an external
+                    # reference to the enabling Act, basis recorded as
+                    # "enabling-act-target". If the target exists in
+                    # both, it stays internal.
+                    if pair not in id_pos and _en_chapter and target not in _reg_labels and target in _en_labels:
+                        external.append([site, _en_chapter, index.index(_en_chapter) if _en_chapter in index else len(index)])
+                        enabling_reclassified.append([site, target, "enabling-act-target"])
+                        stats["enabling_act_reclassified"] += 1
+                        continue
                 internal.append([site, shown, id_pos.get(pair, len(ids))])
                 if is_range_end: range_ends.append([site, shown])
             elif kind == "def":
@@ -429,30 +466,35 @@ def main():
                     continue
                 if len(name.split()) < 2:
                     continue
-                if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
-                    stats["federal_refs"] += 1
-                    continue
-                if name in RULES_NAMES:
-                    stats.setdefault("rules_refs", 0); stats["rules_refs"] += 1
-                    continue
-                if name in FEDERAL_REG_NAMES:
-                    stats["federal_refs"] += 1
-                    continue
-                if norm_title(name) in FORMER_NAMES:
-                    _tgt = FORMER_NAMES[norm_title(name)]
-                    _ch = title_to_entry.get(norm_title(_tgt))
-                    if _ch:
-                        external.append([site, _ch, index.index(_ch) if _ch in index else len(index)])
+                # Audit-2 Item 5: garble filter + conjoined split.
+                kept, garble = expand_external_name(name)
+                stats["garble_filtered"] = stats.get("garble_filtered", 0) + garble
+                for name in kept:
+                    if not EXT_SUFFIX.search(name):
                         continue
-
-                ch = title_to_entry.get(norm_title(name))
-                if not ch and norm_title(name) in _inv_titles:
-                    stats["known_index_refs"] += 1
-                    continue
-                if ch:
-                    external.append([site, ch, index.index(ch) if ch in index else len(index)])
-                else:
-                    external.append([site, name, len(index)])
+                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
+                        stats["federal_refs"] += 1
+                        continue
+                    if name in RULES_NAMES:
+                        stats.setdefault("rules_refs", 0); stats["rules_refs"] += 1
+                        continue
+                    if name in FEDERAL_REG_NAMES:
+                        stats["federal_refs"] += 1
+                        continue
+                    if norm_title(name) in FORMER_NAMES:
+                        _tgt = FORMER_NAMES[norm_title(name)]
+                        _ch = title_to_entry.get(norm_title(_tgt))
+                        if _ch:
+                            external.append([site, _ch, index.index(_ch) if _ch in index else len(index)])
+                            continue
+                    ch = title_to_entry.get(norm_title(name))
+                    if not ch and norm_title(name) in _inv_titles:
+                        stats["known_index_refs"] += 1
+                        continue
+                    if ch:
+                        external.append([site, ch, index.index(ch) if ch in index else len(index)])
+                    else:
+                        external.append([site, name, len(index)])
         stats["table_refs"] += r["table_ref_count"]
         out.append({"chapter": r["chapter"], "title": r["index_title"],
                     "page_title": r["title"], "source": r["source"], "kind": "regulation",
@@ -460,7 +502,9 @@ def main():
                     "french_html_url": None,
                     "sections": r["sections"], "defs": r["defs"],
                     "internalRefs": internal, "externalRefs": external,
-                    "defRefs": defrefs, "rangeEnds": range_ends, "table_ref_count": r["table_ref_count"],
+                    "defRefs": defrefs, "rangeEnds": range_ends,
+                    "enablingActReclassified": enabling_reclassified,
+                    "table_ref_count": r["table_ref_count"],
                     "block_stats": r["block_stats"],
                     "chapter_unresolved": r.get("chapter_unresolved", False)})
     json.dump({"instruments": out, "index": [r["chapter"] for r in out], "exclusions": exclusions,

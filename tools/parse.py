@@ -98,33 +98,126 @@ DEF_PAT = re.compile(r'^(?:\((?:[a-z]+|[A-Z]+|\d+)\)\s*)?"([^"]{1,90})"\s+(means
 
 MASK_INSTR = re.compile(
     r"\b(?:[Ss]ections?|[Ss]ubsections?|[Cc]lauses?|[Pp]aragraphs?)\s+"
-    rf"(?:{LABEL})(?:\s*\(\d+\))?"
-    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:{LABEL})(?:\s*\(\d+\))?" r")*"
-    r"(?:\s+(?:and|or)\s+" rf"(?:{LABEL})(?:\s*\(\d+\))?" r")?"
+    rf"(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?"
+    r"(?:\s*,\s*(?:and\s+|or\s+)?" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?" r")*"
+    r"(?:\s+(?:and|or)\s+" rf"(?:(?:[Ss]ections?|[Ss]ubsections?)\s+)?(?:{LABEL})(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?" r")?"
     r"\s+of\s+(?:the\s+|that\s+)?"
-    r"([A-Z][A-Za-z0-9'&\- ]{0,70}?(?:Act|Code)(?:\s*\(Canada\))?|Federal Act|federal Act|that Act)"
+    r"([A-Z][A-Za-z0-9'&\- ]{0,70}?(?:Act|Code|Charter)(?:\s*\(Canada\))?|Federal Act|federal Act|that Act|former Act|Charter)"
     r"(?=[\s,.;:)\]]|$)")
 
-def mask_other_instruments(text, emit):
+# Audit-2 Item 3 rule 2: list forms whose federal tie sits at the end of
+# the list ("sections 150, 150.1 and 151 and subsections 152(1) to (3.1)
+# and (4) to (9), ... of the Federal Act"), including the
+# "subsection N(M) or (K) of the ..." shape inside the list span.
+LIST_MASK = re.compile(
+    r"\b(?:[Ss]ections?|[Ss]ubsections?)\s+[^;]{0,400}?"
+    r"\bof\s+the\s+(Federal Act|Income Tax Act \(Canada\)|Criminal Code \(Canada\))(?=[\s,.;:)\]]|$)")
+# Audit-2 Item 3 rule 2: ranged forms naming any Act, Code or Charter
+# ("Sections 231 to 231.5 of the Income Tax Act (Canada)",
+#  "Sections A to B of the X Charter", "Section 92 of the Charter").
+RANGE_MASK = re.compile(
+    rf"\b[Ss]ections?\s+{LABEL}\s+to\s+{LABEL}\s+of\s+(?:the\s+)?"
+    r"([A-Z][A-Za-z0-9'&\- ]{0,70}?(?:Act|Code|Charter)(?:\s*\(Canada\))?|Federal Act|Charter)(?=[\s,.;:)\]]|$)")
+
+def mask_other_instruments(text, emit, state=None):
     """Fix 3: mask other-instrument spans BEFORE range/hint/plain rules.
-    emit(name) records an external-name reference where named."""
+    emit(name) records an external-name reference where named.
+    state (optional dict) carries a colon-list name across chunks:
+    after a chunk naming an instrument before a colon list, following
+    list-item chunks that consist of a marker plus "section N" /
+    "subsection N(M)" belong to that instrument (Civil Forfeiture
+    Act sch. 1 shape, where each list item is its own chunk)."""
+    if state is not None and state.get("list_name"):
+        if re.match(r"^\((?:[ivx]{1,4}|[a-z])\)\s+(?:[Ss]ection|[Ss]ubsection)\b", text):
+            return re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?", " ", text)
+        state["list_name"] = None
     def rep(m):
         name = m.group(1).strip()
         if name in ("Act", "Code"):
             return m.group(0)  # bare "of the Act": caller's own-Act rule handles it
-        if name not in ("that Act",):
+        if name == "former Act":
+            return " "  # predecessor instrument: masked, not emitted
+        if name == "Charter":
+            emit("Canadian Charter of Rights and Freedoms")
+        elif name not in ("that Act",):
             emit("Income Tax Act" if name.lower()=="federal act" else name)
         return " "
+    def list_rep(m):
+        emit(m.group(1).strip())
+        return " "
+    text = LIST_MASK.sub(list_rep, text)
+    text = RANGE_MASK.sub(rep, text)
     text = MASK_INSTR.sub(rep, text)
     # instrument named before the numbers (list forms, Civil Forfeiture class):
     # "provisions of the Criminal Code (Canada): (iv) section 153.1, ..."
     m = re.search(r"\bof\s+the\s+([A-Z][A-Za-z0-9'&\- ]{0,60}?(?:Act|Code)(?:\s*\(Canada\))?)\s*[:;,]", text)
     if m:
         emit(m.group(1).strip())
-        text = re.sub(rf"\b[Ss]ections?\s+{LABEL}(?:\s*\(\d+\))?", " ", text)
+        if state is not None:
+            state["list_name"] = m.group(1).strip()
+        # Audit-2: strip every section/subsection number in the list
+        # remainder of the chunk, not only the first pattern shape.
+        head, tail = text[:m.end()], text[m.end():]
+        tail = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s+or\s+\(\d+\))?", " ", tail)
+        tail = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}\s+to\s+{LABEL}\b", " ", tail)
+        text = head + tail
     return text
 
+# Audit-2 Item 5: external garble filter. An italic capture is rejected
+# as an instrument name when it is a sentence fragment: it contains a
+# verb phrase or function-word sequence typical of sentence text
+# ("pursuant to", "under this Act", "appointed", "assigned",
+# "given under", "made under the Act", "of the Act" as the whole
+# capture), or it runs to more than about 8 words. Conjoined captures
+# are split on " and the " when both halves end in a name word.
+GARBLE_PHRASES = ("pursuant to", "under this act", "under the act",
+                  "appointed", "assigned", "given under",
+                  "made under the act", "made under this act",
+                  "vested in it", "are contained in", "may exercise")
+NAME_WORDS = {"Act", "Code", "Charter", "Constitution", "Rules",
+              "Convention", "Regulations", "Regulation", "By-laws"}
+
+def is_garble_name(name):
+    low = name.lower().strip()
+    if len(name.split()) > 8:
+        return True
+    if any(p in low for p in GARBLE_PHRASES):
+        return True
+    # "of the Act" as (in substance) the whole capture:
+    # "Part IV of the Act", "Third Schedule to the Act", "Act from the Act"
+    if re.search(r"\bof the act$", low):
+        head = low[: -len("of the act")].strip()
+        if not head.endswith((" act", " code")):
+            return True
+    if re.match(r"^(part|schedule|first schedule|second schedule|third schedule)\b", low):
+        return True
+    # fragments ending in "this Act" ("Province for the purpose of
+    # this Act"): no instrument name ends that way
+    if low.endswith(" this act"):
+        return True
+    return False
+
+def split_conjoined(name):
+    if " and the " in name:
+        a, b = name.split(" and the ", 1)
+        a = a.strip(); b = ("the " + b).strip()
+        if a.split() and a.split()[-1] in NAME_WORDS:
+            return [a, b]
+    return [name]
+
+def expand_external_name(name):
+    """Split conjoined captures and drop garble fragments.
+    Returns (kept_names, garble_count)."""
+    kept, garble = [], 0
+    for part in split_conjoined(name):
+        if is_garble_name(part):
+            garble += 1
+        else:
+            kept.append(part)
+    return kept, garble
+
 def parse_html_instrument(entry, raw):
+    is_bill_page = bool(re.search(r"/b\d+\.htm", entry.get("html_url") or entry.get("html_file") or ""))
     chunks, table_texts = chunks_of(raw)
     title_m = re.search(r"<TITLE>(.*?)</TITLE>", raw, flags=re.S | re.I)
     title = htmllib.unescape(re.sub(r"<[^>]+>", "", title_m.group(1))).strip() if title_m else entry["title"]
@@ -143,6 +236,7 @@ def parse_html_instrument(entry, raw):
     sections = []
     defs = []
     raw_refs = []  # (site, kind, target, ctx_hint)
+    mask_state = {}  # colon-list instrument name carried across chunks
     table_ref_count = 0
     for tt in table_texts:
         table_ref_count += len(re.findall(rf"\b[Ss]ections?\s+{LABEL}\b", tt))
@@ -165,6 +259,26 @@ def parse_html_instrument(entry, raw):
     seen_identities = set()
     expected_plain = [1]  # sequence guard for plain (non-bold) section starts
     in_repealed = False  # Fix 9: no refs from repealed-section chunks
+    in_amend_tail = False  # Audit-2 Item 3 rule 4: bill-format amending tail
+    in_end_matter = False  # Audit-2 Item 3 rule 5: proclamation end matter
+    # Audit-2 Item 3 rule 1: a section whose first subsection chunk is a
+    # repeal note stays pending until a later chunk proves it dead
+    # (every subsection chunk a repeal note) or live (any live chunk).
+    pending_repeal = [None, False]  # [section dict, live_seen]
+
+    def drop_pending_if_dead():
+        if pending_repeal[0] is not None and not pending_repeal[1]:
+            sec = pending_repeal[0]
+            if sec in sections:
+                sections.remove(sec)
+            seen_identities.discard((sec["ctx"], sec["label"]))
+            block_stats["repealed_sections_skipped"] = block_stats.get("repealed_sections_skipped", 0) + 1
+        pending_repeal[0] = None; pending_repeal[1] = False
+
+    def mark_pending_live(text):
+        if pending_repeal[0] is not None and cur is pending_repeal[0]:
+            if not re.match(r"^(\(\d+\)\s*)?repealed\b", text, flags=re.I):
+                pending_repeal[1] = True
     cur = None  # current section dict
     seen_front = False
     block_stats = {}
@@ -179,7 +293,7 @@ def parse_html_instrument(entry, raw):
         def emit(name):
             raw_refs.append((s, "external-name", re.sub(r"\s+", " ", name).strip(), None))
         # Fix 3: mask other-instrument references FIRST (before ranges/hints)
-        text2 = mask_other_instruments(text, emit)
+        text2 = mask_other_instruments(text, emit, mask_state)
         # ranges (Fix 8: range end marked as range-end class)
         def rng(m):
             raw_refs.append((s, "internal", m.group(1), None))
@@ -212,6 +326,32 @@ def parse_html_instrument(entry, raw):
     for ch in chunks:
         text = ch["text"]
         if ch["is_table"]:
+            continue
+        if in_amend_tail or in_end_matter:
+            continue
+        # Audit-2 Item 3 rule 4: bill-format pages (the b144.htm shape):
+        # once a numbered chunk amends or repeals another Act by chapter,
+        # the amending tail begins; it is not part of this Act. The rule
+        # is gated to bill pages (bNNN.htm: not-proclaimed Acts served as
+        # bill texts), because consolidated Acts legitimately carry
+        # their own consequential-amendment sections (Municipal
+        # Government Act s. 548 and its neighbours are sections of
+        # that Act, counted in the baseline).
+        if is_bill_page and sections and re.match(rf"^{LABEL}\s+(?:Chapter\s+\d+\b|The Schedule to Chapter\b)", text) \
+                and re.search(r"\bis (?:further )?amended\b|\bis repealed\b|The Schedule to Chapter", text):
+            in_amend_tail = True
+            block_stats["amendment_tail_cut"] = block_stats.get("amendment_tail_cut", 0) + 1
+            continue
+        # Audit-2 Item 3 rule 5: strip proclamation / coming-into-force
+        # end matter printed after the last section. The trigger is a
+        # proclamation-note chunk itself ("Proclaimed (...) - <date>",
+        # "ss. 259-274 proclaimed - ...", "subsection 236(1)
+        # proclaimed - ..."); the "Proclamation" heading and the
+        # "__________" separator also appear before schedules in some
+        # Acts, so neither of those is a trigger.
+        if sections and re.match(r"^(?:Proclaimed\b|ss\.\s|subsections?\s|Sections?\s).*?\bproclaimed\b", text):
+            in_end_matter = True
+            block_stats["end_matter_cut"] = block_stats.get("end_matter_cut", 0) + 1
             continue
         # Fix 11: amendment-history banner at head of Act: strip + count
         if cur is None and not sections and re.match(r"^(?:amended|Amendments|R\.S\.|S\.N\.S\.)", text) and "c." in text[:60]:
@@ -265,6 +405,7 @@ def parse_html_instrument(entry, raw):
                 sec_m = type("M", (), {"group": lambda self, i, wm=wm: wm.group(1) if i == 1 else None})()
         ss_m = SS_BOLD.match(bold) if bold else None
         if sec_m:
+            drop_pending_if_dead()
             label = sec_m.group(1)
             body_text = text
             # repealed-only section: label plus a repeal note and nothing else
@@ -272,7 +413,14 @@ def parse_html_instrument(entry, raw):
             # Fix 7: only a section whose whole content is a repeal note is
             # skipped. "(1) to (3) repealed ..." repeals some subsections
             # only (Companies Act s.51): the section stays live.
-            if (re.match(r"^repealed\b", rest, flags=re.I) or re.match(rf"^(?:and|to)\s+{LABEL}\s+repealed\b", rest, flags=re.I)) and len(rest) < 220:
+            # Audit-2 Item 3 rule 1 (generalised): where the bold label
+            # itself carries the subsection ("10 (1) repealed ..."), the
+            # repeal note covers that subsection only; the section is
+            # repealed-only only if every following subsection chunk is
+            # also a repeal note, so it stays pending instead of being
+            # skipped at once (Income Tax Act s. 10 shape).
+            _repeal_rest = (re.match(r"^repealed\b", rest, flags=re.I) or re.match(rf"^(?:and|to)\s+{LABEL}\s+repealed\b", rest, flags=re.I)) and len(rest) < 220
+            if _repeal_rest and not sec_m.group(2):
                 block_stats["repealed_sections_skipped"] = block_stats.get("repealed_sections_skipped", 0) + 1
                 cur = None; in_repealed = True
                 continue
@@ -287,6 +435,8 @@ def parse_html_instrument(entry, raw):
             if _ip: expected_plain[0] = int(_ip.group(0)) + 1
             cur = {"ctx": ctx, "label": label, "subs": []}
             sections.append(cur)
+            if _repeal_rest and sec_m.group(2):
+                pending_repeal[0] = cur; pending_repeal[1] = False
             if sec_m.group(2):
                 cur["subs"].append(f"ss:({sec_m.group(2)})")
             add_refs(body_text, ch["italics"])
@@ -302,16 +452,32 @@ def parse_html_instrument(entry, raw):
             continue
         if ss_m and cur is not None:
             cur["subs"].append(f"ss:({ss_m.group(1)})")
+            mark_pending_live(text)
             add_refs(text, ch["italics"])
             continue
         # Plain section start (old-style pages with no bold labels, e.g.
         # Partnerships and Business Names Registration Act): a chunk
         # starting with the expected next label, guarded by sequence.
+        # Audit-2 Item 3 rule 4: a new section can start mid-chunk after
+        # a sentence end on old-style / bill-format pages ("... serve
+        # as Chair. 41 A member of the Board ..."): split the chunk.
+        if not bold and not ch["in_ul"] and not in_repealed and cur is not None:
+            em = re.search(rf"\.\s({LABEL})\s+(?:\((\d+)\)\s+)?(?=[A-Z])", text)
+            if em and int(re.match(r"\d+", em.group(1)).group(0)) == expected_plain[0]:
+                add_refs(text[:em.start() + 1], [])
+                text = text[em.start() + 2:]
         if not bold and not ch["in_ul"] and not in_repealed:
             pm2 = re.match(rf"^({LABEL})(?:\s*\((\d+)\))?\s+[A-Z(\"]", text)
             if pm2:
                 _lab = pm2.group(1); _ip = int(re.match(r"\d+", _lab).group(0))
-                if _ip == expected_plain[0] or (_ip == 1 and sections):
+                # Audit-2 Item 3 rule 4: accept a section whose first
+                # subsection is unnumbered or lettered (the pattern
+                # above already allows "N <Capital>"), and tolerate a
+                # printed number one off the expected sequence when it
+                # carries a "(1)" start (the b144.htm duplicate-22 /
+                # missing-23 shape), so one irregular number no longer
+                # stalls every later section on the page.
+                if _ip == expected_plain[0] or (_ip == 1 and sections) or (pm2.group(2) and abs(_ip - expected_plain[0]) == 1):
                     _rest = text[len(_lab):].strip()
                     _combined_repeal = re.match(rf"^(?:and|to)\s+{LABEL}\s+repealed\b", _rest, flags=re.I)
                     if not (_combined_repeal or (re.match(r"^repealed\b", _rest, flags=re.I) and len(_rest) < 220)):
@@ -343,7 +509,9 @@ def parse_html_instrument(entry, raw):
                 ms = marker_sub(text, ch["in_ul"])
                 if ms:
                     cur["subs"].append(ms)
+        mark_pending_live(text)
         add_refs(text, ch["italics"])
+    drop_pending_if_dead()
     # part context rule: keep part ctx only where a label repeats in body
     # or in another part; otherwise fold part sections back to body.
     labels = {}
@@ -388,7 +556,14 @@ FEDERAL_NAMES = {"Canadian Charter of Rights and Freedoms", "Criminal Code",
                  "Canada Shipping Act, 2001", "Criminal Code of Canada", "Excise Act, 2001",
                  "Canada-Nova Scotia Offshore Petroleum Resources Accord Implementation Act",
                  "Canada Nova Scotia Offshore Petroleum Resources Accord Implementation Act",
-                 "Federal Act", "Constitution Act"}
+                 "Federal Act", "Constitution Act",
+                 # Audit-2 Item 5: current and former federal names the
+                 # auditor found still faulting in the external lists
+                 "Cannabis Act", "Canada Deposit Insurance Corporation Act",
+                 "Canada Student Loans Act", "Canadian Environmental Protection Act",
+                 "Copyright Act", "Judges Act", "Bankruptcy Act",
+                 "Unemployment Insurance Act", "Health of Animals Act",
+                 "Explosives Act"}
 FORMER_NAMES = {  # Fix 4: former/renamed NS Acts -> current instrument title
  "planning act": "Municipal Government Act",
  "municipal act": "Municipal Government Act",
@@ -442,6 +617,16 @@ def parse_pdf_text(entry, text):
                 cur["subs"].append(f"def:{d.group(1).strip()}")
                 if d.group(1).strip() not in defs: defs.append(d.group(1).strip())
             site = f"body:{cur['label']}"
+            # Audit-2 Item 4: PDF text has no tied-chunk rule; a
+            # "Section N of the Act / of the Code" span (single or list
+            # form, "the" optional) in a regulation PDF names the
+            # enabling Act and is external, never internal.
+            _en = entry.get("enabling_act")
+            if _en:
+                def _act(m, site=site):
+                    raw_refs.append((site, "external-name", _en, None))
+                    return " "
+                s = re.sub(rf"\b(?:[Ss]ections?|[Ss]ubsections?)\s+{LABEL}(?:\s*\(\d+\))?(?:\s*,\s*(?:and\s+|or\s+)?(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)*(?:\s+(?:and|or)\s+(?:[Ss]ections?\s+|[Ss]ubsections?\s+)?{LABEL}(?:\s*\(\d+\))?)?\s+of\s+(?:the\s+)?(?:Act|Code)\b", _act, s)
             for mm in re.finditer(rf"\b[Ss]ections?\s+({LABEL})(?:\s*\(\d+\))?", s):
                 raw_refs.append((site, "internal", mm.group(1), None))
     return {"title": entry["title"], "chapter": None, "sections": sections,
@@ -562,7 +747,7 @@ def main():
         title_to_chapter.setdefault(norm_title(r["title"]), r["chapter"])
     # resolve references into positioned triples and faults
     out = []
-    stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0}
+    stats = {"federal_refs": 0, "table_refs": 0, "rules_refs": 0, "known_index_refs": 0, "garble_filtered": 0}
     for old, tgt in {**former_map, **FORMER_NAMES}.items():
         for r in instruments:
             if norm_title(r["index_title"]) == norm_title(tgt):
@@ -592,6 +777,21 @@ def main():
                                 pair = (cand, target)
                                 shown = f"{cand}:{target}"
                                 break
+                    if pair not in id_pos and site != "frontmatter":
+                        # Audit-2 Item 3 rule 3: cross-part rule. A
+                        # reference saying "of the Act" or naming no
+                        # context whose target exists in exactly one
+                        # other part context of the same instrument
+                        # resolves to that context. (The parser does
+                        # not retain the citing words, so the rule is
+                        # applied on the exactly-one-context condition,
+                        # the same treatment frontmatter sites get.)
+                        cand_ctxs = sorted({c for (c, l) in ids
+                                            if l == target and c != sctx
+                                            and not c.startswith("sch")})
+                        if len(cand_ctxs) == 1:
+                            pair = (cand_ctxs[0], target)
+                            shown = f"{cand_ctxs[0]}:{target}"
                 pos = id_pos.get(pair, len(ids))
                 internal.append([site, shown, pos])
                 if is_range_end:
@@ -606,20 +806,24 @@ def main():
                     continue
                 if len(name.split()) < 2:
                     continue
-                if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
-                    stats["federal_refs"] += 1
-                    continue
-                if name in RULES_NAMES:
-                    stats["rules_refs"] += 1
-                    continue
-                ch = title_to_chapter.get(norm_title(name))
-                if not ch and norm_title(name) in inv_titles:
-                    stats["known_index_refs"] += 1
-                    continue
-                if ch:
-                    external.append([site, ch, index.index(ch) if ch in index else len(index)])
-                else:
-                    external.append([site, name, len(index)])
+                # Audit-2 Item 5: garble filter + conjoined split.
+                kept, garble = expand_external_name(name)
+                stats["garble_filtered"] = stats.get("garble_filtered", 0) + garble
+                for name in kept:
+                    if name in FEDERAL_NAMES or name.endswith("(Canada)") or norm_title(name) in {norm_title(x) for x in FEDERAL_NAMES}:
+                        stats["federal_refs"] += 1
+                        continue
+                    if name in RULES_NAMES:
+                        stats["rules_refs"] += 1
+                        continue
+                    ch = title_to_chapter.get(norm_title(name))
+                    if not ch and norm_title(name) in inv_titles:
+                        stats["known_index_refs"] += 1
+                        continue
+                    if ch:
+                        external.append([site, ch, index.index(ch) if ch in index else len(index)])
+                    else:
+                        external.append([site, name, len(index)])
         stats["table_refs"] += r["table_ref_count"]
         out.append({"chapter": r["chapter"], "title": r["index_title"],
                     "page_title": r["title"], "source": r["source"],

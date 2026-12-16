@@ -130,11 +130,11 @@ def instr1464 : Instr :=
     { ctx := "body", label := "117", subs := ["ss:(1)", "p:(a)", "p:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] }
     ],
     defs := ["Act", "antique vehicle", "apportionable vehicle", "apportioned vehicle", "Autoport Limited", "Autoport Limited vehicle", "dealer plate", "dealer permit", "dealer title transfer form", "farm business", "fisher", "FM number plate", "FT number plate", "heavy truck", "member jurisdiction", "PDI work order", "pre-delivery inspection", "repossessed vehicle", "specialty number plate", "transporter plate", "transporter permit", "Vehicle Equipment, Safety and Inspection Regulations", "vehicle record", "YIN", "report", "RIV Program", "Autoport marine terminal", "storage areas", "applicant", "accessible-parking number plate", "approved regulated health professional", "active volunteer firefighter", "volunteer firefighter", "retired volunteer firefighter", "active volunteer search and rescue worker", "CASARA", "volunteer search and rescue worker", "retired volunteer search and rescue worker", "active volunteer Canadian Coast Guard Auxiliary", "veteran", "apportioned number plate", "unladen vehicle", "disabled vehicle", "replacement vehicle", "fleet", "registered under the IRP", "registrant", "registration year", "reporting period"],
-    internalRefs := [("body:2", "94", 93), ("body:2", "36", 36), ("body:2", "45", 44), ("body:2", "44", 43), ("body:2", "49", 48), ("body:2", "101", 100), ("body:2", "103", 102), ("body:4", "5", 4), ("body:4", "145", 117), ("body:6", "220", 117), ("body:13", "14", 13), ("body:18", "17", 16), ("body:18", "37", 37), ("body:24", "22", 21), ("body:27", "133", 117), ("body:27", "29", 29), ("body:27", "133", 117), ("body:27", "13", 12), ("body:28", "134", 117), ("body:28", "29", 29), ("body:28", "134", 117), ("body:28", "18", 17), ("body:41", "134", 117), ("body:41", "134", 117), ("body:29", "85", 84), ("body:30", "100", 99), ("body:30", "107", 106), ("body:37", "38", 38), ("body:37", "51", 50), ("body:37", "55", 54), ("body:37", "56", 55), ("body:38", "50", 49), ("body:38", "51", 50), ("body:38", "52", 51), ("body:38", "54", 53), ("body:38", "58", 57), ("body:38", "62", 61), ("body:39", "96", 95), ("body:39", "103", 102), ("body:40", "42", 41), ("body:40", "50", 49), ("body:40", "62", 61), ("body:40", "58", 57), ("body:40", "103", 102), ("body:42", "43", 42), ("body:42", "44", 43), ("body:42", "45", 44), ("body:42", "46", 45), ("body:42", "94", 93), ("body:42", "101", 100), ("body:42", "49", 48), ("body:45", "36", 36), ("body:49", "50", 49), ("body:49", "51", 50), ("body:49", "52", 51), ("body:49", "53", 52), ("body:49", "54", 53), ("body:49", "55", 54), ("body:49", "56", 55), ("body:49", "58", 57), ("body:49", "59", 58), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "62", 61), ("body:50", "47", 46), ("body:52", "53", 52), ("body:52", "57", 56), ("body:53", "57", 56), ("body:54", "55", 54), ("body:54", "57", 56), ("body:55", "57", 56), ("body:56", "57", 56), ("body:59", "48", 47), ("body:62", "139", 117), ("body:63", "64", 63), ("body:64", "40", 40), ("body:71", "21", 20), ("body:75", "3", 2), ("body:75", "3", 2), ("body:80", "91", 90), ("body:85", "13", 12), ("body:85", "134", 117), ("body:86", "133", 117), ("body:86", "134", 117), ("body:91", "134", 117), ("body:92", "133", 117), ("body:92", "134", 117), ("body:93", "134", 117), ("body:99", "231", 117), ("body:100", "134", 117), ("body:100", "134", 117), ("body:100", "133", 117), ("body:100", "134", 117), ("body:105", "14", 13), ("body:107", "133", 117), ("body:107", "134", 117), ("body:107", "14", 13), ("body:116", "110", 109), ("body:117", "116", 115)],
-    externalRefs := [],
+    internalRefs := [("body:2", "94", 93), ("body:2", "36", 36), ("body:2", "45", 44), ("body:2", "44", 43), ("body:2", "49", 48), ("body:2", "101", 100), ("body:2", "103", 102), ("body:4", "5", 4), ("body:13", "14", 13), ("body:18", "17", 16), ("body:18", "37", 37), ("body:24", "22", 21), ("body:27", "29", 29), ("body:27", "13", 12), ("body:28", "29", 29), ("body:28", "18", 17), ("body:29", "85", 84), ("body:30", "100", 99), ("body:30", "107", 106), ("body:37", "38", 38), ("body:37", "51", 50), ("body:37", "55", 54), ("body:37", "56", 55), ("body:38", "50", 49), ("body:38", "51", 50), ("body:38", "52", 51), ("body:38", "54", 53), ("body:38", "58", 57), ("body:38", "62", 61), ("body:39", "96", 95), ("body:39", "103", 102), ("body:40", "42", 41), ("body:40", "50", 49), ("body:40", "62", 61), ("body:40", "58", 57), ("body:40", "103", 102), ("body:42", "43", 42), ("body:42", "44", 43), ("body:42", "45", 44), ("body:42", "46", 45), ("body:42", "94", 93), ("body:42", "101", 100), ("body:42", "49", 48), ("body:45", "36", 36), ("body:49", "50", 49), ("body:49", "51", 50), ("body:49", "52", 51), ("body:49", "53", 52), ("body:49", "54", 53), ("body:49", "55", 54), ("body:49", "56", 55), ("body:49", "58", 57), ("body:49", "59", 58), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "61", 60), ("body:49", "62", 61), ("body:50", "47", 46), ("body:52", "53", 52), ("body:52", "57", 56), ("body:53", "57", 56), ("body:54", "55", 54), ("body:54", "57", 56), ("body:55", "57", 56), ("body:56", "57", 56), ("body:59", "48", 47), ("body:63", "64", 63), ("body:64", "40", 40), ("body:71", "21", 20), ("body:75", "3", 2), ("body:75", "3", 2), ("body:80", "91", 90), ("body:85", "13", 12), ("body:105", "14", 13), ("body:107", "14", 13), ("body:116", "110", 109), ("body:117", "116", 115)],
+    externalRefs := [("body:2", "2025, c. 20", 598), ("body:4", "2025, c. 20", 598), ("body:6", "2025, c. 20", 598), ("body:13", "2025, c. 20", 598), ("body:19", "2025, c. 20", 598), ("body:27", "2025, c. 20", 598), ("body:27", "2025, c. 20", 598), ("body:27", "2025, c. 20", 598), ("body:28", "2025, c. 20", 598), ("body:28", "2025, c. 20", 598), ("body:28", "2025, c. 20", 598), ("body:41", "2025, c. 20", 598), ("body:41", "2025, c. 20", 598), ("body:41", "2025, c. 20", 598), ("body:62", "2025, c. 20", 598), ("body:75", "2025, c. 20", 598), ("body:81", "2025, c. 20", 598), ("body:85", "2025, c. 20", 598), ("body:86", "2025, c. 20", 598), ("body:86", "2025, c. 20", 598), ("body:86", "2025, c. 20", 598), ("body:91", "2025, c. 20", 598), ("body:92", "2025, c. 20", 598), ("body:92", "2025, c. 20", 598), ("body:93", "2025, c. 20", 598), ("body:99", "2025, c. 20", 598), ("body:100", "2025, c. 20", 598), ("body:100", "2025, c. 20", 598), ("body:100", "2025, c. 20", 598), ("body:100", "2025, c. 20", 598), ("body:107", "2025, c. 20", 598), ("body:107", "2025, c. 20", 598)],
     defRefs := [] }
 
-theorem instr1464_internal : internalFaults instr1464 = [("body:4", "145"), ("body:6", "220"), ("body:27", "133"), ("body:27", "133"), ("body:28", "134"), ("body:28", "134"), ("body:41", "134"), ("body:41", "134"), ("body:62", "139"), ("body:85", "134"), ("body:86", "133"), ("body:86", "134"), ("body:91", "134"), ("body:92", "133"), ("body:92", "134"), ("body:93", "134"), ("body:99", "231"), ("body:100", "134"), ("body:100", "134"), ("body:100", "133"), ("body:100", "134"), ("body:107", "133"), ("body:107", "134")] := by decide
+theorem instr1464_internal : internalFaults instr1464 = [] := by decide
 theorem instr1464_external : externalFaults index instr1464 = [] := by decide
 theorem instr1464_defref : defRefFaults instr1464 = [] := by decide
 
@@ -269,7 +269,7 @@ def instr1465 : Instr :=
     ],
     defs := ["Act", "antique vehicle", "CMVSS", "CSA", "federal legislation", "federal standard", "fifth wheel assembly", "hitch", "National Safety Code Standard 11", "Official Inspection Station Manual", "SAE", "slow-moving vehicle sign", "specialized or auxiliary equipment", "spot lamp", "tow bar", "trailer", "trailer converter dolly", "Vehicle Document Regulations", "Weights and Dimensions of Vehicles Regulations", "wide vehicle", "conspicuity system", "retreaded tire", "studded tires", "American National Standard", "child restraint system", "occupant restraint system", "seat belt assembly", "Standard 224", "active safety system", "certified mechanic", "inspection before transfer", "new vehicle", "PDI work order", "periodic vehicle inspection", "pre-delivery inspection", "professional engineer", "roadside inspection", "transfer", "Type 1 vehicle", "Type 2 vehicle", "Licensing of Regulated Vehicle Activities Regulations", "mechanical fitness inspection"],
     internalRefs := [("body:2", "43", 42), ("body:10", "14", 13), ("body:11", "12", 11), ("body:12", "11", 10), ("body:27", "10", 9), ("body:32", "33", 32), ("body:38", "39", 38), ("body:41", "42", 41), ("body:51", "52", 51), ("body:52", "6", 5), ("body:64", "62", 61), ("body:73", "75", 74), ("body:74", "73", 72), ("body:82", "84", 83), ("body:83", "84", 83), ("body:90", "94", 93), ("body:90", "99", 98), ("body:92", "112", 111), ("body:92", "110", 109), ("body:92", "116", 115), ("body:92", "117", 116), ("body:92", "112", 111), ("body:92", "120", 119), ("body:92", "123", 122), ("body:93", "91", 90), ("body:96", "97", 96), ("body:99", "100", 99), ("body:107", "108", 107), ("body:107", "109", 108), ("body:107", "93", 92), ("body:111", "110", 109), ("body:113", "112", 111), ("body:113", "112", 111), ("body:114", "112", 111), ("body:115", "112", 111), ("body:118", "117", 116), ("body:119", "117", 116), ("body:120", "121", 120), ("body:120", "121", 120), ("body:122", "121", 120)],
-    externalRefs := [],
+    externalRefs := [("body:5", "2025, c. 20", 598)],
     defRefs := [] }
 
 theorem instr1465_internal : internalFaults instr1465 = [] := by decide
@@ -363,11 +363,11 @@ def instr1466 : Instr :=
     { ctx := "body", label := "319", subs := [] }
     ],
     defs := ["1997 regulations", "Act", "A-dolly", "aerodynamic device", "A-train double", "axle", "axle group", "axle group weight", "axle spread", "axle weight", "B-train double", "B-train route", "C-dolly", "CMVSS 223", "converter dolly", "C-train double", "drawbar", "drive axle", "D-sign", "effective rear overhang", "escort vehicle", "fifth wheel assembly", "flashing amber warning lamp", "front overhang", "full trailer", "gross axle weight rating", "GVW", "hitch", "interaxle spacing", "intermediate weight road", "kingpin", "kingpin setback", "length", "lift axle", "load equalization", "long combination vehicle", "maximum weight road", "model year", "non-conforming vehicle", "overall height", "overall length", "overall width", "overdimensional vehicle", "overweight vehicle", "pony trailer", "raw forest products", "rear overhang", "Schedule A vehicle", "scout vehicle", "self-steering axle", "self-steering quad axle", "single axle", "steering axle", "stinger steer carrier", "straight truck", "tandem axle", "tandem equivalent axle", "tandem steering axle", "tandem steering axle truck-full trailer", "tandem steering axle truck-pony trailer", "tire", "tire load rating", "tire loading", "tire width", "track width", "trailer wheelbase", "triaxle", "tridem axle", "tridem drive truck tractor semi-trailer", "tridem equivalent axle", "truck-full trailer", "truck-pony trailer", "truck tractor self-steering quad axle semi-trailer", "truck tractor semi-trailer", "truck tractor wheelbase", "turn centre", "turntable", "wide base single tire"],
-    internalRefs := [("body:4", "5", 4), ("body:5", "120", 82), ("body:5", "41", 39), ("body:8", "14", 13), ("body:8", "20", 18), ("body:11", "8", 7), ("body:14", "8", 7), ("body:14", "18", 17), ("body:15", "8", 7), ("body:16", "8", 7), ("body:17", "8", 7), ("body:18", "19", 82), ("body:18", "8", 7), ("body:21", "8", 7), ("body:24", "25", 23), ("body:24", "32", 30), ("body:29", "24", 22), ("body:31", "18", 17), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:0", "21", 19), ("body:118", "7", 6)],
-    externalRefs := [],
+    internalRefs := [("body:4", "5", 4), ("body:5", "41", 39), ("body:8", "14", 13), ("body:8", "20", 18), ("body:11", "8", 7), ("body:14", "8", 7), ("body:14", "18", 17), ("body:15", "8", 7), ("body:16", "8", 7), ("body:17", "8", 7), ("body:18", "8", 7), ("body:21", "8", 7), ("body:24", "25", 23), ("body:24", "32", 30), ("body:29", "24", 22), ("body:31", "18", 17), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:43", "30", 28), ("body:0", "21", 19), ("body:118", "7", 6)],
+    externalRefs := [("body:5", "2025, c. 20", 598), ("body:18", "2025, c. 20", 598)],
     defRefs := [] }
 
-theorem instr1466_internal : internalFaults instr1466 = [("body:5", "120"), ("body:18", "19")] := by decide
+theorem instr1466_internal : internalFaults instr1466 = [] := by decide
 theorem instr1466_external : externalFaults index instr1466 = [] := by decide
 theorem instr1466_defref : defRefFaults instr1466 = [] := by decide
 
@@ -533,12 +533,12 @@ def instr1468 : Instr :=
     { ctx := "body", label := "124", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)"] }
     ],
     defs := ["annual percentage rate", "cost of borrowing", "credit", "loan", "prepayment", "principal amount", "financial future", "interest rate swap", "fund", "investments", "participant", "participation", "deposit agent"],
-    internalRefs := [("body:3", "3", 2), ("body:8", "10", 8), ("body:8", "8", 6), ("body:8", "8", 6), ("body:8", "8", 6), ("body:9", "10", 8), ("body:9", "9", 7), ("body:10", "8", 6), ("body:10", "9", 7), ("body:10", "10", 8), ("body:10", "8", 6), ("body:10", "10", 8), ("body:11", "11", 9), ("body:13", "14", 12), ("body:14", "13", 11), ("body:14", "14", 12), ("body:15", "14", 12), ("body:16", "15", 13), ("body:16", "16", 14), ("body:20", "20", 18), ("body:21", "21", 19), ("body:22", "22", 20), ("body:22", "22", 20), ("body:22", "22", 20), ("body:22", "22", 20), ("body:24", "24", 22), ("body:27", "24", 22), ("body:27", "27", 25), ("body:27", "26", 24), ("body:30", "30", 28), ("body:33", "33", 31), ("body:36", "36", 34), ("body:39", "39", 37), ("body:39", "39", 37), ("body:40", "39", 37), ("body:41", "39", 37), ("body:41", "41", 39), ("body:41", "41", 39), ("body:41", "41", 39), ("body:46", "46", 44), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "48", 46), ("body:49", "49", 47), ("body:54", "54", 52), ("body:56", "57", 55), ("body:56", "67", 65), ("body:57", "58", 56), ("body:57", "67", 65), ("body:59", "59", 57), ("body:63", "63", 61), ("body:68", "69", 67), ("body:68", "74", 72), ("body:69", "69", 67), ("body:70", "70", 68), ("body:70", "70", 68), ("body:71", "71", 69), ("body:72", "69", 67), ("body:72", "72", 70), ("body:74", "56", 54), ("body:74", "67", 65), ("body:74", "74", 72), ("body:75", "75", 73), ("body:75", "75", 73), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "79", 77), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:79", "78", 76), ("body:79", "79", 77), ("body:81", "80", 78), ("body:82", "82", 80), ("body:82", "82", 80), ("body:85", "85", 83), ("body:85", "85", 83), ("body:98", "98", 96), ("body:98", "98", 96), ("body:101", "101", 99), ("body:101", "101", 99), ("body:101", "101", 99), ("body:101", "101", 99), ("body:103", "103", 101), ("body:103", "103", 101), ("body:103", "103", 101), ("body:106", "106", 104), ("body:106", "106", 104), ("body:106", "106", 104), ("body:114", "114", 112), ("body:115", "115", 113), ("body:115", "115", 113), ("body:115", "115", 113), ("body:116", "116", 114), ("body:116", "116", 114), ("body:117", "116", 114), ("body:117", "117", 115), ("body:118", "116", 114), ("body:118", "118", 116), ("body:118", "116", 114), ("body:118", "118", 116), ("body:119", "116", 114), ("body:119", "119", 117), ("body:119", "119", 117), ("body:120", "120", 118), ("body:121", "121", 119), ("body:122", "122", 120), ("body:122", "123", 121), ("body:123", "41", 39), ("body:123", "123", 121), ("body:124", "124", 122)],
-    externalRefs := [("frontmatter", "1991, c. 7", 601), ("body:3", "1991, c. 7", 601), ("body:20", "1991, c. 7", 601), ("body:20", "1991, c. 7", 601), ("body:30", "1991, c. 7", 601), ("body:36", "1991, c. 7", 601), ("body:46", "1991, c. 7", 601), ("body:80", "1991, c. 7", 601), ("body:82", "1991, c. 7", 601), ("body:84", "Act and subject to Sections 35 to 58 of the Act", 1534), ("body:87", "1991, c. 7", 601), ("body:114", "1991, c. 7", 601), ("body:115", "1991, c. 7", 601), ("body:115", "1991, c. 7", 601), ("body:116", "1991, c. 7", 601), ("body:120", "1991, c. 7", 601), ("body:120", "1991, c. 7", 601), ("body:121", "1991, c. 7", 601), ("body:122", "1991, c. 7", 601), ("body:122", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601)],
+    internalRefs := [("body:3", "3", 2), ("body:8", "10", 8), ("body:8", "8", 6), ("body:8", "8", 6), ("body:8", "8", 6), ("body:9", "10", 8), ("body:9", "9", 7), ("body:10", "8", 6), ("body:10", "9", 7), ("body:10", "10", 8), ("body:10", "8", 6), ("body:10", "10", 8), ("body:11", "11", 9), ("body:13", "14", 12), ("body:14", "13", 11), ("body:14", "14", 12), ("body:15", "14", 12), ("body:16", "15", 13), ("body:16", "16", 14), ("body:20", "20", 18), ("body:21", "21", 19), ("body:22", "22", 20), ("body:22", "22", 20), ("body:22", "22", 20), ("body:22", "22", 20), ("body:24", "24", 22), ("body:27", "24", 22), ("body:27", "27", 25), ("body:27", "26", 24), ("body:30", "30", 28), ("body:33", "33", 31), ("body:36", "36", 34), ("body:39", "39", 37), ("body:39", "39", 37), ("body:40", "39", 37), ("body:41", "39", 37), ("body:41", "41", 39), ("body:41", "41", 39), ("body:41", "41", 39), ("body:46", "46", 44), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "45", 43), ("body:48", "47", 45), ("body:48", "48", 46), ("body:49", "49", 47), ("body:54", "54", 52), ("body:56", "57", 55), ("body:56", "67", 65), ("body:57", "58", 56), ("body:57", "67", 65), ("body:59", "59", 57), ("body:63", "63", 61), ("body:68", "69", 67), ("body:68", "74", 72), ("body:69", "69", 67), ("body:70", "70", 68), ("body:70", "70", 68), ("body:71", "71", 69), ("body:72", "69", 67), ("body:72", "72", 70), ("body:74", "56", 54), ("body:74", "67", 65), ("body:74", "74", 72), ("body:75", "75", 73), ("body:75", "75", 73), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "79", 77), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:78", "78", 76), ("body:79", "78", 76), ("body:79", "79", 77), ("body:81", "80", 78), ("body:82", "82", 80), ("body:82", "82", 80), ("body:84", "35", 33), ("body:84", "58", 56), ("body:85", "85", 83), ("body:85", "85", 83), ("body:98", "98", 96), ("body:98", "98", 96), ("body:101", "101", 99), ("body:101", "101", 99), ("body:101", "101", 99), ("body:101", "101", 99), ("body:103", "103", 101), ("body:103", "103", 101), ("body:103", "103", 101), ("body:106", "106", 104), ("body:106", "106", 104), ("body:106", "106", 104), ("body:114", "114", 112), ("body:115", "115", 113), ("body:115", "115", 113), ("body:115", "115", 113), ("body:116", "116", 114), ("body:116", "116", 114), ("body:117", "116", 114), ("body:117", "117", 115), ("body:118", "116", 114), ("body:118", "118", 116), ("body:118", "116", 114), ("body:118", "118", 116), ("body:119", "116", 114), ("body:119", "119", 117), ("body:119", "119", 117), ("body:120", "120", 118), ("body:121", "121", 119), ("body:122", "122", 120), ("body:122", "123", 121), ("body:123", "41", 39), ("body:123", "123", 121), ("body:124", "124", 122)],
+    externalRefs := [("frontmatter", "1991, c. 7", 601), ("body:3", "1991, c. 7", 601), ("body:20", "1991, c. 7", 601), ("body:20", "1991, c. 7", 601), ("body:30", "1991, c. 7", 601), ("body:36", "1991, c. 7", 601), ("body:46", "1991, c. 7", 601), ("body:80", "1991, c. 7", 601), ("body:82", "1991, c. 7", 601), ("body:87", "1991, c. 7", 601), ("body:114", "1991, c. 7", 601), ("body:115", "1991, c. 7", 601), ("body:115", "1991, c. 7", 601), ("body:116", "1991, c. 7", 601), ("body:120", "1991, c. 7", 601), ("body:120", "1991, c. 7", 601), ("body:121", "1991, c. 7", 601), ("body:122", "1991, c. 7", 601), ("body:122", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601), ("frontmatter", "1991, c. 7", 601)],
     defRefs := [("body:39", "capital base", 13), ("body:80", "total assets", 13)] }
 
 theorem instr1468_internal : internalFaults instr1468 = [] := by decide
-theorem instr1468_external : externalFaults index instr1468 = [("body:84", "Act and subject to Sections 35 to 58 of the Act")] := by decide
+theorem instr1468_external : externalFaults index instr1468 = [] := by decide
 theorem instr1468_defref : defRefFaults instr1468 = [("body:39", "capital base"), ("body:80", "total assets")] := by decide
 
 def instr1469 : Instr :=
@@ -673,11 +673,11 @@ def instr1471 : Instr :=
     { ctx := "body", label := "18", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "p:(a)", "p:(b)", "p:(c)", "sp:(i)", "sp:(ii)"] }
     ],
     defs := ["accredited veterinary technology program", "Act", "EVTA", "national examination", "practice of veterinary technology", "prescribed fee", "RVT Register", "RVT Credentials Committee", "RVT licence", "veterinarian"],
-    internalRefs := [("body:2", "14", 13), ("body:2", "16", 15), ("body:2", "4", 3), ("body:2", "3", 2), ("body:2", "6", 5), ("body:4", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:6", "7", 6), ("body:7", "7", 6), ("body:12", "12", 11), ("body:12", "12", 11), ("body:13", "14", 13), ("body:16", "14", 13), ("body:17", "28", 18), ("body:17", "55", 18), ("body:17", "17", 16), ("body:18", "18", 17), ("body:18", "18", 17)],
+    internalRefs := [("body:2", "14", 13), ("body:2", "16", 15), ("body:2", "4", 3), ("body:2", "3", 2), ("body:2", "6", 5), ("body:4", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:6", "7", 6), ("body:7", "7", 6), ("body:12", "12", 11), ("body:12", "12", 11), ("body:13", "14", 13), ("body:16", "14", 13), ("body:17", "17", 16), ("body:18", "18", 17), ("body:18", "18", 17)],
     externalRefs := [("frontmatter", "2001, c. 13", 617), ("body:1", "N.S. Reg. 160/2014", 1471), ("body:2", "2001, c. 13", 617), ("body:8", "2001, c. 13", 617), ("body:17", "N.S. Reg. 37/2006", 1470)],
     defRefs := [] }
 
-theorem instr1471_internal : internalFaults instr1471 = [("body:17", "28"), ("body:17", "55")] := by decide
+theorem instr1471_internal : internalFaults instr1471 = [] := by decide
 theorem instr1471_external : externalFaults index instr1471 = [] := by decide
 theorem instr1471_defref : defRefFaults instr1471 = [] := by decide
 
@@ -816,11 +816,11 @@ def instr1479 : Instr :=
     { ctx := "body", label := "3", subs := ["p:(a)", "p:(b)"] }
     ],
     defs := ["attending nurse practitioner", "medical certificate of death"],
-    internalRefs := [("body:3", "9", 3), ("body:3", "12", 3)],
+    internalRefs := [],
     externalRefs := [("frontmatter", "R.S., c. 494", 620), ("body:1", "N.S. Reg. 7/2013", 1479), ("body:2", "R.S., c. 494", 620), ("body:3", "2001, c. 31", 209)],
     defRefs := [] }
 
-theorem instr1479_internal : internalFaults instr1479 = [("body:3", "9"), ("body:3", "12")] := by decide
+theorem instr1479_internal : internalFaults instr1479 = [] := by decide
 theorem instr1479_external : externalFaults index instr1479 = [] := by decide
 theorem instr1479_defref : defRefFaults instr1479 = [] := by decide
 
@@ -850,7 +850,7 @@ def instr1481 : Instr :=
     ],
     defs := [],
     internalRefs := [],
-    externalRefs := [("frontmatter", "2002, c. 13", 622), ("body:1", "N.S. Reg. 160/2002", 1481), ("body:2", "2002, c. 13", 622), ("body:2", "R.S., c. 497", 624)],
+    externalRefs := [("body:1", "N.S. Reg. 160/2002", 1481), ("body:2", "R.S., c. 497", 624)],
     defRefs := [] }
 
 theorem instr1481_internal : internalFaults instr1481 = [] := by decide
@@ -894,12 +894,12 @@ def instr1484 : Instr :=
     { ctx := "body", label := "274", subs := ["p:(a)", "p:(b)", "p:(c)", "p:(d)"] }
     ],
     defs := [],
-    internalRefs := [("body:274", "39", 1), ("body:274", "15", 1)],
-    externalRefs := [("frontmatter", "1998, c. 27", 630), ("frontmatter", "1998, c. 27", 630), ("frontmatter", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "James River Watershed Protected Water Area Designation and Regulations", 1534), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630)],
+    internalRefs := [],
+    externalRefs := [("frontmatter", "1998, c. 27", 630), ("frontmatter", "1998, c. 27", 630), ("frontmatter", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1994, c. 1", 191), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630), ("body:274", "1998, c. 27", 630)],
     defRefs := [] }
 
-theorem instr1484_internal : internalFaults instr1484 = [("body:274", "39"), ("body:274", "15")] := by decide
-theorem instr1484_external : externalFaults index instr1484 = [("body:274", "James River Watershed Protected Water Area Designation and Regulations")] := by decide
+theorem instr1484_internal : internalFaults instr1484 = [] := by decide
+theorem instr1484_external : externalFaults index instr1484 = [] := by decide
 theorem instr1484_defref : defRefFaults instr1484 = [] := by decide
 
 def instr1485 : Instr :=
@@ -922,11 +922,11 @@ def instr1485 : Instr :=
     ],
     defs := ["Act", "baiting period", "Bear Hunting Licence", "Bear Hunting Stamp", "Bear Snaring Stamp", "cable foot snare", "Department", "Minister", "Resident Bear Snaring Licence", "special baiting permit", "affix", "carry"],
     internalRefs := [("body:7", "5", 4), ("body:7", "7", 6), ("body:8", "8", 7), ("body:8", "8A", 14)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 60/1988", 1485), ("body:2", "R.S., c. 504", 631), ("body:2", "General Wildlife Regulations made under the Act", 1534), ("body:2", "N.S. Reg. 205/1987", 1494), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:8", "General Wildlife Regulations made under the Act", 1534), ("body:8", "N.S. Reg. 205/1987", 1494), ("body:10", "N.S. Reg. 144/1989", 1489)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 60/1988", 1485), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 205/1987", 1494), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:8", "N.S. Reg. 205/1987", 1494), ("body:10", "N.S. Reg. 144/1989", 1489)],
     defRefs := [] }
 
 theorem instr1485_internal : internalFaults instr1485 = [("body:8", "8A")] := by decide
-theorem instr1485_external : externalFaults index instr1485 = [("body:2", "General Wildlife Regulations made under the Act"), ("body:8", "General Wildlife Regulations made under the Act")] := by decide
+theorem instr1485_external : externalFaults index instr1485 = [] := by decide
 theorem instr1485_defref : defRefFaults instr1485 = [] := by decide
 
 def instr1486 : Instr :=
@@ -1032,11 +1032,11 @@ def instr1488 : Instr :=
     { ctx := "body", label := "5", subs := ["ss:(1)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(2)", "p:(b)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "p:(a)", "p:(b)", "p:(c)"] }
     ],
     defs := ["Act", "Department", "dog", "dog trainer", "dog training area", "field trial", "night"],
-    internalRefs := [("body:3", "3", 2), ("body:3", "3", 2), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:5", "5", 4), ("body:5", "6", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "9", 5), ("body:5", "9", 5), ("body:5", "9", 5), ("body:5", "9", 5), ("body:5", "9", 5), ("body:5", "5", 4), ("body:5", "9", 5), ("body:5", "11", 5)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:5", "N.S. Reg. 144/1989", 1489), ("body:5", "Animal Disease and Protection Act", 1534)],
+    internalRefs := [("body:3", "3", 2), ("body:3", "3", 2), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:5", "5", 4), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "7", 5), ("body:5", "5", 4)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "N.S. Reg. 144/1989", 1489), ("body:5", "R.S., c. 504", 631), ("body:5", "Animal Disease and Protection Act", 1534), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1488_internal : internalFaults instr1488 = [("body:5", "6"), ("body:5", "7"), ("body:5", "7"), ("body:5", "7"), ("body:5", "7"), ("body:5", "7"), ("body:5", "9"), ("body:5", "9"), ("body:5", "9"), ("body:5", "9"), ("body:5", "9"), ("body:5", "9"), ("body:5", "11")] := by decide
+theorem instr1488_internal : internalFaults instr1488 = [("body:5", "7"), ("body:5", "7"), ("body:5", "7"), ("body:5", "7"), ("body:5", "7")] := by decide
 theorem instr1488_external : externalFaults index instr1488 = [("body:5", "Animal Disease and Protection Act")] := by decide
 theorem instr1488_defref : defRefFaults instr1488 = [] := by decide
 
@@ -1125,12 +1125,12 @@ def instr1492 : Instr :=
     { ctx := "schB", label := "4", subs := ["p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(2)", "ss:(3)", "ss:(2)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "ss:(3)", "ss:(4)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "p:(b)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(2)", "ss:(3)", "p:(a)", "sp:(i)", "sp:(ii)", "sp:(iii)", "p:(b)", "p:(c)", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "p:(d)", "sp:(i)", "sp:(ii)", "sp:(iii)", "ss:(4)", "p:(a)", "sp:(i)", "sp:(ii)", "cl:(A)", "cl:(B)", "sp:(iii)", "p:(b)", "p:(c)", "sp:(i)", "cl:(A)", "cl:(B)", "sp:(ii)", "sp:(iii)", "ss:(5)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "ss:(6)", "ss:(7)", "p:(a)", "p:(b)", "p:(c)", "ss:(8)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "p:(g)", "p:(h)", "ss:(9)", "p:(b)", "ss:(10)", "ss:(11)", "ss:(12)", "p:(a)", "p:(b)", "p:(c)", "ss:(13)", "p:(a)", "p:(b)", "p:(c)", "ss:(14)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "p:(g)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(18)", "ss:(19)", "p:(a)", "p:(b)", "ss:(20)", "ss:(21)", "p:(a)", "p:(b)", "ss:(22)", "ss:(23)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "ss:(24)", "ss:(2)", "ss:(3)", "p:(a)", "p:(b)", "p:(c)"] }
     ],
     defs := ["Act", "beaver restraining trap", "body-gripping trap", "body-gripping trap enclosure", "box trap", "cable restraint", "Department", "dwelling", "fur-bearing animal", "foot-encapsulating trap", "Fur Harvester's Licence", "Fur Harvesters Stamp", "killing snare", "leghold trap", "Minister", "modified leghold trap", "rat trap", "stamp", "submarine trap", "TIN", "trail", "affix"],
-    internalRefs := [("schB:3", "3", 2), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "6", 4), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("schB:2", "R.S., c. 504", 631), ("schB:2", "N.S. Reg. 144/1989", 1489), ("schB:2", "General Wildlife Regulations made under the Act", 1534), ("schB:2", "N.S. Reg. 205/1987", 1494), ("schB:3", "N.S. Reg. 208/1987", 1496), ("schB:4", "General Wildlife Regulations made under the Act", 1534), ("schB:4", "N.S. Reg. 205/1987", 1494), ("schB:4", "N.S. Reg. 205/1987", 1494), ("schB:4", "Firearm and Bow Regulations made under the Act", 1534), ("schB:4", "N.S. Reg. 144/1989", 1489), ("schB:4", "N.S. Reg. 205/1987", 1494)],
+    internalRefs := [("schB:3", "3", 2), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3), ("schB:4", "4", 3)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("schB:2", "R.S., c. 504", 631), ("schB:2", "N.S. Reg. 144/1989", 1489), ("schB:2", "N.S. Reg. 205/1987", 1494), ("schB:3", "N.S. Reg. 208/1987", 1496), ("schB:4", "R.S., c. 504", 631), ("schB:4", "N.S. Reg. 205/1987", 1494), ("schB:4", "N.S. Reg. 205/1987", 1494), ("schB:4", "N.S. Reg. 144/1989", 1489), ("schB:4", "N.S. Reg. 205/1987", 1494)],
     defRefs := [] }
 
-theorem instr1492_internal : internalFaults instr1492 = [("schB:4", "6")] := by decide
-theorem instr1492_external : externalFaults index instr1492 = [("schB:2", "General Wildlife Regulations made under the Act"), ("schB:4", "General Wildlife Regulations made under the Act"), ("schB:4", "Firearm and Bow Regulations made under the Act")] := by decide
+theorem instr1492_internal : internalFaults instr1492 = [] := by decide
+theorem instr1492_external : externalFaults index instr1492 = [] := by decide
 theorem instr1492_defref : defRefFaults instr1492 = [] := by decide
 
 def instr1493 : Instr :=
@@ -1231,11 +1231,11 @@ def instr1494 : Instr :=
     ],
     defs := ["Act", "base licence", "Captive Wildlife Permit", "crossbow", "Department", "human wildlife conflict stamp", "immediate supervision", "Minister", "nuisance wildlife", "nuisance wildlife operator", "Nuisance Wildlife Operator's Licence", "Nuisance Wildlife Permit", "seal", "sealed", "wildlife habitat stamp", "Wildlife Resources Card", "affix", "carry", "produce", "signature"],
     internalRefs := [("body:2", "5B", 50), ("body:2", "3D", 50), ("body:3", "3", 1), ("body:3", "3", 1), ("body:3", "3", 1), ("body:3", "3", 1), ("body:3", "3", 1), ("body:5", "5", 3), ("body:5", "5", 3), ("body:5", "5", 3), ("body:5", "5", 3), ("body:6", "6", 4), ("body:6", "6", 4), ("body:6", "6", 4), ("body:6", "6", 4), ("body:8", "8", 6), ("body:11", "11", 9), ("body:12", "12", 10)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 205/1987", 1494), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "Bear Hunting Regulations", 1534), ("body:3", "N.S. Reg. 239/2018", 1487), ("body:3", "N.S. Reg. 209/1987", 1488), ("body:3", "N.S. Reg. 144/1989", 1489), ("body:3", "N.S. Reg. 207/1987", 1491), ("body:3", "N.S. Reg. 165/1987", 1492), ("body:3", "N.S. Reg. 206/1987", 1495), ("body:3", "N.S. Reg. 90/1988", 1498), ("body:3", "N.S. Reg. 166/1987", 1500), ("body:3", "N.S. Reg. 207/1987", 1491), ("body:3", "N.S. Reg. 206/1987", 1495), ("body:3", "N.S. Reg. 89/1988", 1499), ("body:4", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "N.S. Reg. 208/1987", 1496), ("body:6", "R.S., c. 504", 631), ("body:6", "R.S., c. 504", 631), ("body:6", "R.S., c. 504", 631), ("body:6", "Act or regulations made pursuant to the Act", 1534), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 6", 12), ("body:7", "R.S., c. 504", 631), ("body:10", "R.S., c. 504", 631), ("body:14", "R.S., c. 504", 631), ("body:14", "R.S., c. 504", 631), ("body:14", "N.S. Reg. 144/1989", 1489), ("frontmatter", "R.S., c. 504", 631), ("frontmatter", "1998, c. 11", 183)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 205/1987", 1494), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "N.S. Reg. 208/1987", 1496), ("body:3", "Bear Hunting Regulations", 1534), ("body:3", "N.S. Reg. 239/2018", 1487), ("body:3", "N.S. Reg. 209/1987", 1488), ("body:3", "N.S. Reg. 144/1989", 1489), ("body:3", "N.S. Reg. 207/1987", 1491), ("body:3", "N.S. Reg. 165/1987", 1492), ("body:3", "N.S. Reg. 206/1987", 1495), ("body:3", "N.S. Reg. 90/1988", 1498), ("body:3", "N.S. Reg. 166/1987", 1500), ("body:3", "N.S. Reg. 207/1987", 1491), ("body:3", "N.S. Reg. 206/1987", 1495), ("body:3", "N.S. Reg. 89/1988", 1499), ("body:4", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "N.S. Reg. 208/1987", 1496), ("body:6", "R.S., c. 504", 631), ("body:6", "R.S., c. 504", 631), ("body:6", "R.S., c. 504", 631), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 6", 12), ("body:7", "R.S., c. 504", 631), ("body:10", "R.S., c. 504", 631), ("body:14", "R.S., c. 504", 631), ("body:14", "R.S., c. 504", 631), ("body:14", "N.S. Reg. 144/1989", 1489), ("frontmatter", "R.S., c. 504", 631), ("frontmatter", "R.S., c. 504", 631), ("frontmatter", "R.S., c. 504", 631), ("frontmatter", "1998, c. 11", 183)],
     defRefs := [] }
 
 theorem instr1494_internal : internalFaults instr1494 = [("body:2", "5B"), ("body:2", "3D")] := by decide
-theorem instr1494_external : externalFaults index instr1494 = [("body:3", "Bear Hunting Regulations"), ("body:6", "Act or regulations made pursuant to the Act")] := by decide
+theorem instr1494_external : externalFaults index instr1494 = [("body:3", "Bear Hunting Regulations")] := by decide
 theorem instr1494_defref : defRefFaults instr1494 = [] := by decide
 
 def instr1495 : Instr :=
@@ -1269,11 +1269,11 @@ def instr1496 : Instr :=
     { ctx := "body", label := "2", subs := ["def:Act", "def:archery range", "def:crossbow", "def:Department", "def:hunter orange", "def:hunter education course", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "sp:(v)", "def:instructor", "def:Minister", "ss:(2)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)", "ss:(4)", "ss:(4)", "ss:(5)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "ss:(2)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "sp:(i)", "sp:(ii)", "cl:(A)", "cl:(B)", "sp:(iii)", "ss:(3)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "ss:(2)", "p:(a)", "p:(b)", "p:(c)", "p:(d)", "p:(e)", "p:(f)", "p:(g)", "p:(h)", "sp:(i)", "sp:(i)", "sp:(ii)", "p:(j)", "p:(l)", "ss:(3)", "def:camouflage orange", "def:hunter orange"] }
     ],
     defs := ["Act", "archery range", "crossbow", "Department", "hunter orange", "hunter education course", "instructor", "Minister", "camouflage orange"],
-    internalRefs := [("body:2", "2", 1), ("body:2", "2", 1), ("body:2", "3", 2), ("body:2", "6", 2), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "2", 1), ("body:2", "7", 2), ("body:2", "8", 2), ("body:2", "2", 1), ("body:2", "2", 1), ("body:2", "8", 2), ("body:2", "9", 2), ("body:2", "8", 2), ("body:2", "10", 2), ("body:2", "11", 2), ("body:2", "8", 2), ("body:2", "8", 2), ("body:2", "8", 2), ("body:2", "12", 2), ("body:2", "8", 2), ("body:2", "13", 2), ("body:2", "2", 1), ("body:2", "13", 2), ("body:2", "14", 2)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 239/2018", 1487), ("body:2", "N.S. Reg. 239/2018", 1487)],
+    internalRefs := [("body:2", "2", 1), ("body:2", "2", 1), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "7", 2), ("body:2", "2", 1), ("body:2", "7", 2), ("body:2", "2", 1), ("body:2", "2", 1), ("body:2", "2", 1)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 239/2018", 1487), ("body:2", "N.S. Reg. 239/2018", 1487), ("body:2", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1496_internal : internalFaults instr1496 = [("body:2", "3"), ("body:2", "6"), ("body:2", "7"), ("body:2", "7"), ("body:2", "7"), ("body:2", "7"), ("body:2", "7"), ("body:2", "8"), ("body:2", "8"), ("body:2", "9"), ("body:2", "8"), ("body:2", "10"), ("body:2", "11"), ("body:2", "8"), ("body:2", "8"), ("body:2", "8"), ("body:2", "12"), ("body:2", "8"), ("body:2", "13"), ("body:2", "13"), ("body:2", "14")] := by decide
+theorem instr1496_internal : internalFaults instr1496 = [("body:2", "7"), ("body:2", "7"), ("body:2", "7"), ("body:2", "7"), ("body:2", "7")] := by decide
 theorem instr1496_external : externalFaults index instr1496 = [] := by decide
 theorem instr1496_defref : defRefFaults instr1496 = [] := by decide
 
@@ -1289,11 +1289,11 @@ def instr1497 : Instr :=
     ],
     defs := [],
     internalRefs := [("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 233/2007", 1497), ("body:2", "R.S., c. 504", 631), ("body:4", "Act may not obtain or apply for a hunting licence or permit under the Act", 1534), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 233/2007", 1497), ("body:2", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631), ("body:5", "R.S., c. 504", 631)],
     defRefs := [] }
 
 theorem instr1497_internal : internalFaults instr1497 = [] := by decide
-theorem instr1497_external : externalFaults index instr1497 = [("body:4", "Act may not obtain or apply for a hunting licence or permit under the Act")] := by decide
+theorem instr1497_external : externalFaults index instr1497 = [] := by decide
 theorem instr1497_defref : defRefFaults instr1497 = [] := by decide
 
 def instr1498 : Instr :=
@@ -1315,11 +1315,11 @@ def instr1498 : Instr :=
     ],
     defs := ["Act", "base licence", "bull", "companion licensee", "companion moose hunting licence", "companion moose hunting stamp", "cow", "Department", "hailing distance", "Minister", "moose hunting licence", "moose hunting stamp", "Moose Management Zone", "storage permit", "weapon", "Wildlife Resources Card", "affix", "signature"],
     internalRefs := [("schA:4", "4", 3), ("schA:4", "4", 3), ("schA:4", "4", 3), ("schA:4", "4", 3), ("schA:4", "4", 3), ("schA:4", "3", 2), ("schA:7", "7", 5), ("schA:9", "7", 5), ("schA:9", "8", 6), ("schA:9", "9", 7), ("schA:13", "4", 3)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("schA:1", "N.S. Reg. 90/1988", 1498), ("schA:2", "R.S., c. 504", 631), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:2", "N.S. Reg. 144/1989", 1489), ("schA:2", "R.S., c. 504", 631), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:2", "General Wildlife Regulations made under the Act", 1534), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:4", "N.S. Reg. 208/1987", 1496), ("schA:4", "N.S. Reg. 208/1987", 1496), ("schA:10", "N.S. Reg. 144/1989", 1489), ("frontmatter", "1998, c. 27", 630)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("schA:1", "N.S. Reg. 90/1988", 1498), ("schA:2", "R.S., c. 504", 631), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:2", "N.S. Reg. 144/1989", 1489), ("schA:2", "R.S., c. 504", 631), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:2", "N.S. Reg. 205/1987", 1494), ("schA:4", "N.S. Reg. 208/1987", 1496), ("schA:4", "N.S. Reg. 208/1987", 1496), ("schA:10", "N.S. Reg. 144/1989", 1489), ("frontmatter", "1998, c. 27", 630)],
     defRefs := [] }
 
 theorem instr1498_internal : internalFaults instr1498 = [] := by decide
-theorem instr1498_external : externalFaults index instr1498 = [("schA:2", "General Wildlife Regulations made under the Act")] := by decide
+theorem instr1498_external : externalFaults index instr1498 = [] := by decide
 theorem instr1498_defref : defRefFaults instr1498 = [] := by decide
 
 def instr1499 : Instr :=
@@ -1341,11 +1341,11 @@ def instr1499 : Instr :=
     ],
     defs := ["Act", "Department", "Minister", "pheasant", "pheasant shooting preserve", "pheasant shooting preserve operator", "pheasant shooting preserve operator's licence", "quail"],
     internalRefs := [("body:8", "8", 7), ("body:9", "9", 8), ("body:9", "9", 8), ("body:10", "10", 9)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 89/1988", 1499), ("body:2", "R.S., c. 504", 631), ("body:8", "General Wildlife Regulations made under the Act", 1534), ("body:8", "N.S. Reg. 205/1987", 1494), ("body:9", "N.S. Reg. 166/1987", 1500)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 89/1988", 1499), ("body:2", "R.S., c. 504", 631), ("body:8", "R.S., c. 504", 631), ("body:8", "N.S. Reg. 205/1987", 1494), ("body:9", "N.S. Reg. 166/1987", 1500)],
     defRefs := [] }
 
 theorem instr1499_internal : internalFaults instr1499 = [] := by decide
-theorem instr1499_external : externalFaults index instr1499 = [("body:8", "General Wildlife Regulations made under the Act")] := by decide
+theorem instr1499_external : externalFaults index instr1499 = [] := by decide
 theorem instr1499_defref : defRefFaults instr1499 = [] := by decide
 
 def instr1500 : Instr :=
@@ -1360,11 +1360,11 @@ def instr1500 : Instr :=
     { ctx := "body", label := "7", subs := ["ss:(1)", "ss:(2)", "p:(b)", "ss:(3)", "ss:(4)", "p:(a)", "p:(b)", "ss:(2)", "ss:(2)", "ss:(3)"] }
     ],
     defs := ["Act", "base licence", "crossbow", "Department", "Dog Field Trial Permit", "gallinaceous bird", "game bird", "Migratory Bird Game Hunting Permit", "small game", "Small Game Hunting Licence", "Small Game Hunting Stamp"],
-    internalRefs := [("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:5", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:6", "6", 5), ("body:7", "6", 5), ("body:7", "7", 6), ("body:7", "7", 6), ("body:7", "7", 6), ("body:7", "8", 7), ("body:7", "11", 7), ("body:7", "12", 7), ("body:7", "14", 7)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 166/1987", 1500), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:2", "Migratory Birds Convention Act", 1534), ("body:2", "Migratory Birds Convention Act", 1534), ("body:3", "Migratory Birds Regulations", 1534), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:5", "Migratory Birds Convention Act", 1534), ("body:7", "R.S., c. 504", 631)],
+    internalRefs := [("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:3", "3", 2), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:5", "5", 4), ("body:5", "5", 4), ("body:5", "5", 4), ("body:6", "6", 5), ("body:7", "6", 5), ("body:7", "7", 6), ("body:7", "7", 6), ("body:7", "7", 6)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 166/1987", 1500), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:2", "R.S., c. 504", 631), ("body:2", "Migratory Birds Convention Act", 1534), ("body:2", "Migratory Birds Convention Act", 1534), ("body:3", "Migratory Birds Regulations", 1534), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:5", "Migratory Birds Convention Act", 1534), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 504", 631), ("body:7", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1500_internal : internalFaults instr1500 = [("body:7", "8"), ("body:7", "11"), ("body:7", "12"), ("body:7", "14")] := by decide
+theorem instr1500_internal : internalFaults instr1500 = [] := by decide
 theorem instr1500_external : externalFaults index instr1500 = [("body:2", "Migratory Birds Convention Act"), ("body:2", "Migratory Birds Convention Act"), ("body:3", "Migratory Birds Regulations"), ("body:5", "Migratory Birds Convention Act")] := by decide
 theorem instr1500_defref : defRefFaults instr1500 = [] := by decide
 
@@ -1376,11 +1376,11 @@ def instr1501 : Instr :=
     { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }
     ],
     defs := [],
-    internalRefs := [("body:1", "1", 0), ("body:3", "3", 2), ("body:3", "154", 3), ("body:3", "3", 2)],
+    internalRefs := [("frontmatter", "154", 3), ("body:1", "1", 0), ("body:3", "3", 2), ("body:3", "154", 3), ("body:3", "3", 2)],
     externalRefs := [("frontmatter", "R.S., c. 504", 631), ("frontmatter", "R.S., c. 114", 147), ("body:1", "R.S., c. 114", 147), ("body:3", "R.S., c. 114", 147)],
     defRefs := [] }
 
-theorem instr1501_internal : internalFaults instr1501 = [("body:3", "154")] := by decide
+theorem instr1501_internal : internalFaults instr1501 = [("frontmatter", "154"), ("body:3", "154")] := by decide
 theorem instr1501_external : externalFaults index instr1501 = [] := by decide
 theorem instr1501_defref : defRefFaults instr1501 = [] := by decide
 
@@ -1393,12 +1393,12 @@ def instr1502 : Instr :=
     { ctx := "body", label := "4", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)"] }
     ],
     defs := ["Act", "Department", "Minister", "muzzleloader", "Sanctuary"],
-    internalRefs := [("body:4", "4", 3), ("body:4", "5", 4)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 239/2018", 1487), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "Act or regulations made pursuant to the Act", 1534)],
+    internalRefs := [("body:4", "4", 3)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 239/2018", 1487), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1502_internal : internalFaults instr1502 = [("body:4", "5")] := by decide
-theorem instr1502_external : externalFaults index instr1502 = [("body:4", "Act or regulations made pursuant to the Act")] := by decide
+theorem instr1502_internal : internalFaults instr1502 = [] := by decide
+theorem instr1502_external : externalFaults index instr1502 = [] := by decide
 theorem instr1502_defref : defRefFaults instr1502 = [] := by decide
 
 def instr1503 : Instr :=
@@ -1410,12 +1410,12 @@ def instr1503 : Instr :=
     { ctx := "body", label := "4", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(4)", "ss:(5)", "ss:(6)"] }
     ],
     defs := ["Act", "Department", "Minister", "Sanctuary", "muzzleloader"],
-    internalRefs := [("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "5", 4)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 113/1996", 1503), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "Act or regulations made pursuant to the Act", 1534)],
+    internalRefs := [("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 113/1996", 1503), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1503_internal : internalFaults instr1503 = [("body:4", "5")] := by decide
-theorem instr1503_external : externalFaults index instr1503 = [("body:4", "Act or regulations made pursuant to the Act")] := by decide
+theorem instr1503_internal : internalFaults instr1503 = [] := by decide
+theorem instr1503_external : externalFaults index instr1503 = [] := by decide
 theorem instr1503_defref : defRefFaults instr1503 = [] := by decide
 
 def instr1504 : Instr :=
@@ -1465,11 +1465,11 @@ def instr1506 : Instr :=
     { ctx := "body", label := "3", subs := ["ss:(1)", "ss:(2)", "ss:(3)"] }
     ],
     defs := [],
-    internalRefs := [("body:1", "1", 0), ("body:3", "3", 2), ("body:3", "154", 3), ("body:3", "3", 2)],
+    internalRefs := [("frontmatter", "154", 3), ("body:1", "1", 0), ("body:3", "3", 2), ("body:3", "154", 3), ("body:3", "3", 2)],
     externalRefs := [("frontmatter", "R.S., c. 504", 631), ("frontmatter", "R.S., c. 114", 147), ("body:1", "R.S., c. 114", 147), ("body:3", "R.S., c. 114", 147)],
     defRefs := [] }
 
-theorem instr1506_internal : internalFaults instr1506 = [("body:3", "154")] := by decide
+theorem instr1506_internal : internalFaults instr1506 = [("frontmatter", "154"), ("body:3", "154")] := by decide
 theorem instr1506_external : externalFaults index instr1506 = [] := by decide
 theorem instr1506_defref : defRefFaults instr1506 = [] := by decide
 
@@ -1878,12 +1878,12 @@ def instr1525 : Instr :=
     { ctx := "body", label := "4", subs := ["ss:(1)", "p:(a)", "p:(b)", "p:(c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] }
     ],
     defs := ["Act", "Department", "Minister", "Management Area", "muzzleloader"],
-    internalRefs := [("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "5", 4)],
-    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 139/1994", 1525), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "Act or regulations made pursuant to the Act", 1534)],
+    internalRefs := [("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3), ("body:4", "4", 3)],
+    externalRefs := [("frontmatter", "R.S., c. 504", 631), ("body:1", "N.S. Reg. 139/1994", 1525), ("body:2", "R.S., c. 504", 631), ("body:2", "N.S. Reg. 144/1989", 1489), ("body:4", "N.S. Reg. 208/1987", 1496), ("body:4", "R.S., c. 504", 631)],
     defRefs := [] }
 
-theorem instr1525_internal : internalFaults instr1525 = [("body:4", "5")] := by decide
-theorem instr1525_external : externalFaults index instr1525 = [("body:4", "Act or regulations made pursuant to the Act")] := by decide
+theorem instr1525_internal : internalFaults instr1525 = [] := by decide
+theorem instr1525_external : externalFaults index instr1525 = [] := by decide
 theorem instr1525_defref : defRefFaults instr1525 = [] := by decide
 
 def instr1526 : Instr :=
@@ -1906,11 +1906,11 @@ def instr1526 : Instr :=
     { ctx := "body", label := "15", subs := [] }
     ],
     defs := ["Act", "AMA 5 th Guides", "chronic pain", "original compensable injury", "pain-related impairment", "permanent-impairment benefit", "recalculated award", "slight pain-related impairment", "substantial pain-related impairment"],
-    internalRefs := [("body:2", "12", 11), ("body:6", "7", 6), ("body:9", "34", 15), ("body:9", "48", 15), ("body:10", "34", 15), ("body:10", "48", 15), ("body:11", "10E", 15), ("body:12", "34", 15), ("body:12", "48", 15), ("body:12", "10E", 15), ("body:13", "34", 15), ("body:13", "48", 15), ("body:15", "33", 15)],
-    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:1", "N.S. Reg. 187/2004", 1526), ("body:2", "1994, c. 10", 465), ("body:2", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:8", "1994, c. 10", 465), ("body:10", "1994, c. 10", 465), ("body:11", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:14", "1994, c. 10", 465), ("body:15", "N.S. Reg. 22/1996", 1532)],
+    internalRefs := [("body:2", "12", 11), ("body:6", "7", 6)],
+    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:1", "N.S. Reg. 187/2004", 1526), ("body:2", "1994, c. 10", 465), ("body:2", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:8", "1994, c. 10", 465), ("body:9", "1994, c. 10", 465), ("body:9", "1994, c. 10", 465), ("body:10", "1994, c. 10", 465), ("body:10", "1994, c. 10", 465), ("body:10", "1994, c. 10", 465), ("body:11", "1994, c. 10", 465), ("body:11", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:12", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:13", "1994, c. 10", 465), ("body:14", "1994, c. 10", 465), ("body:15", "1994, c. 10", 465), ("body:15", "N.S. Reg. 22/1996", 1532)],
     defRefs := [] }
 
-theorem instr1526_internal : internalFaults instr1526 = [("body:9", "34"), ("body:9", "48"), ("body:10", "34"), ("body:10", "48"), ("body:11", "10E"), ("body:12", "34"), ("body:12", "48"), ("body:12", "10E"), ("body:13", "34"), ("body:13", "48"), ("body:15", "33")] := by decide
+theorem instr1526_internal : internalFaults instr1526 = [] := by decide
 theorem instr1526_external : externalFaults index instr1526 = [] := by decide
 theorem instr1526_defref : defRefFaults instr1526 = [] := by decide
 
@@ -1959,11 +1959,11 @@ def instr1529 : Instr :=
     ],
     defs := [],
     internalRefs := [("body:4", "4", 3), ("body:6", "4", 3)],
-    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:5", "Act will receive no remuneration under the Act", 1534), ("body:6", "1994, c. 10", 465), ("body:6", "1994, c. 10", 465), ("body:6", "1994, c. 10", 465)],
+    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:6", "1994, c. 10", 465), ("body:6", "1994, c. 10", 465), ("body:6", "1994, c. 10", 465)],
     defRefs := [] }
 
 theorem instr1529_internal : internalFaults instr1529 = [] := by decide
-theorem instr1529_external : externalFaults index instr1529 = [("body:5", "Act will receive no remuneration under the Act")] := by decide
+theorem instr1529_external : externalFaults index instr1529 = [] := by decide
 theorem instr1529_defref : defRefFaults instr1529 = [] := by decide
 
 def instr1530 : Instr :=
@@ -1975,11 +1975,11 @@ def instr1530 : Instr :=
     { ctx := "body", label := "4", subs := ["ss:(1)", "p:(a)", "p:(b)", "ss:(2)", "p:(a)", "p:(b)", "p:(c)"] }
     ],
     defs := ["Transitional Appeal Regulations"],
-    internalRefs := [("body:2", "174", 4), ("body:3", "174", 4), ("body:3", "3", 2), ("body:3", "243", 4), ("body:4", "174", 4), ("body:4", "4", 3), ("body:4", "243", 4)],
-    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465)],
+    internalRefs := [("body:3", "3", 2), ("body:4", "4", 3)],
+    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465), ("body:4", "1994, c. 10", 465)],
     defRefs := [] }
 
-theorem instr1530_internal : internalFaults instr1530 = [("body:2", "174"), ("body:3", "174"), ("body:3", "243"), ("body:4", "174"), ("body:4", "243")] := by decide
+theorem instr1530_internal : internalFaults instr1530 = [] := by decide
 theorem instr1530_external : externalFaults index instr1530 = [] := by decide
 theorem instr1530_defref : defRefFaults instr1530 = [] := by decide
 
@@ -2034,12 +2034,12 @@ def instr1532 : Instr :=
     { ctx := "body", label := "30", subs := ["ss:(1)", "ss:(2)", "ss:(2)", "p:(a)", "p:(b)", "p:(a)", "p:(b)", "ss:(2)", "p:(a)", "p:(b)", "ss:(2)", "p:(a)", "p:(b)", "ss:(3)", "p:(a)", "p:(b)", "p:(a)", "p:(b)", "sp:(i)", "sp:(ii)", "p:(a)", "p:(b)", "ss:(2)", "def:continuing-care assistant", "sp:(i)", "sp:(ii)", "def:correctional officer", "def:emergency medical responder", "def:emergency-response dispatcher", "sp:(i)", "sp:(ii)", "def:firefighter", "def:nurse", "sp:(i)", "sp:(ii)", "def:paramedic", "def:police officer", "sp:(i)", "sp:(ii)", "sp:(iii)", "sp:(iv)", "def:sheriff", "ss:(3)", "def:CCA", "def:correctional facility", "p:(a)", "p:(b)", "def:workplace harassment or bullying", "sp:(i)", "sp:(ii)"] }
     ],
     defs := ["principal", "recipient", "applicant", "average industrial wage for Nova Scotia", "benefit year", "CPP/QPP", "supplementary benefit", "continuing-care assistant", "correctional officer", "emergency medical responder", "emergency-response dispatcher", "firefighter", "nurse", "paramedic", "police officer", "sheriff", "CCA", "correctional facility", "workplace harassment or bullying"],
-    internalRefs := [("frontmatter", "12A", 29), ("body:2", "3", 3), ("body:2", "18", 17), ("body:4", "4", 4), ("body:4", "4", 4), ("body:4", "4", 4), ("body:15", "16", 15), ("body:15", "18", 17), ("body:17", "15", 14), ("body:18", "17", 16), ("body:18", "15", 14), ("body:22", "22", 21), ("body:28", "29", 27), ("body:28", "33", 29), ("body:30", "30", 28), ("body:30", "30", 28), ("body:30", "1A", 1), ("body:30", "30", 28), ("body:30", "35", 29), ("body:30", "35", 29), ("body:30", "30", 28), ("body:30", "4301", 29), ("body:30", "35", 29), ("body:30", "35", 29), ("body:30", "4301", 29), ("body:30", "30", 28), ("body:30", "12A", 29)],
-    externalRefs := [("frontmatter", "1994, c. 10", 465), ("body:1", "N.S. Reg. 22/1996", 1532), ("body:1A", "R.S., c. 217", 279), ("body:1A", "1994, c. 10", 465), ("body:1A", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:18", "1994, c. 10", 465), ("body:18", "1994, c. 10", 465), ("body:19", "1994, c. 10", 465), ("body:20", "1994, c. 10", 465), ("body:22", "1994, c. 10", 465), ("body:23", "1994, c. 10", 465), ("body:28", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "2023, c. 15", 510), ("body:30", "1994, c. 10", 465), ("body:30", "Registered Nurses Act", 1534), ("body:30", "Licensed Practical Nurses Act", 1534), ("body:30", "Paramedics Act", 1534), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "Royal Canadian Mounted Police Act", 1534), ("body:30", "2004, c. 31", 435), ("body:30", "Serious Incident Response Team as defined in the Police Act", 1534), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "R.S., c. 70", 89), ("body:30", "2005, c. 37", 130), ("body:30", "Government Employees Compensation Act", 1534), ("body:30", "Corrections and Conditional Release Act", 1534), ("body:30", "1994, c. 10", 465), ("body:30", "R.S., c. 208", 269), ("body:30", "Psychologists Act", 1534), ("body:30", "1994, c. 10", 465), ("body:30", "R.S., c. 214", 277)],
+    internalRefs := [("body:2", "3", 3), ("body:2", "18", 17), ("body:4", "4", 4), ("body:4", "4", 4), ("body:4", "4", 4), ("body:15", "16", 15), ("body:15", "18", 17), ("body:17", "15", 14), ("body:18", "17", 16), ("body:18", "15", 14), ("body:22", "22", 21), ("body:28", "29", 27), ("body:30", "30", 28), ("body:30", "30", 28), ("body:30", "1A", 1), ("body:30", "30", 28), ("body:30", "30", 28), ("body:30", "4301", 29), ("body:30", "4301", 29), ("body:30", "30", 28)],
+    externalRefs := [("frontmatter", "1994, c. 10", 465), ("frontmatter", "1994, c. 10", 465), ("body:1", "N.S. Reg. 22/1996", 1532), ("body:1A", "R.S., c. 217", 279), ("body:1A", "1994, c. 10", 465), ("body:1A", "1994, c. 10", 465), ("body:3", "1994, c. 10", 465), ("body:18", "1994, c. 10", 465), ("body:18", "1994, c. 10", 465), ("body:19", "1994, c. 10", 465), ("body:20", "1994, c. 10", 465), ("body:22", "1994, c. 10", 465), ("body:23", "1994, c. 10", 465), ("body:28", "1994, c. 10", 465), ("body:28", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "2023, c. 15", 510), ("body:30", "1994, c. 10", 465), ("body:30", "Registered Nurses Act", 1534), ("body:30", "Licensed Practical Nurses Act", 1534), ("body:30", "Paramedics Act", 1534), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "Royal Canadian Mounted Police Act", 1534), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "2004, c. 31", 435), ("body:30", "R.S., c. 70", 89), ("body:30", "2005, c. 37", 130), ("body:30", "Government Employees Compensation Act", 1534), ("body:30", "Corrections and Conditional Release Act", 1534), ("body:30", "1994, c. 10", 465), ("body:30", "R.S., c. 208", 269), ("body:30", "Psychologists Act", 1534), ("body:30", "1994, c. 10", 465), ("body:30", "1994, c. 10", 465), ("body:30", "R.S., c. 214", 277)],
     defRefs := [("body:18", "worker", 19), ("body:30", "front-line or emergency-response worker", 19)] }
 
-theorem instr1532_internal : internalFaults instr1532 = [("frontmatter", "12A"), ("body:28", "33"), ("body:30", "35"), ("body:30", "35"), ("body:30", "4301"), ("body:30", "35"), ("body:30", "35"), ("body:30", "4301"), ("body:30", "12A")] := by decide
-theorem instr1532_external : externalFaults index instr1532 = [("body:30", "Registered Nurses Act"), ("body:30", "Licensed Practical Nurses Act"), ("body:30", "Paramedics Act"), ("body:30", "Royal Canadian Mounted Police Act"), ("body:30", "Serious Incident Response Team as defined in the Police Act"), ("body:30", "Government Employees Compensation Act"), ("body:30", "Corrections and Conditional Release Act"), ("body:30", "Psychologists Act")] := by decide
+theorem instr1532_internal : internalFaults instr1532 = [("body:30", "4301"), ("body:30", "4301")] := by decide
+theorem instr1532_external : externalFaults index instr1532 = [("body:30", "Registered Nurses Act"), ("body:30", "Licensed Practical Nurses Act"), ("body:30", "Paramedics Act"), ("body:30", "Royal Canadian Mounted Police Act"), ("body:30", "Government Employees Compensation Act"), ("body:30", "Corrections and Conditional Release Act"), ("body:30", "Psychologists Act")] := by decide
 theorem instr1532_defref : defRefFaults instr1532 = [("body:18", "worker"), ("body:30", "front-line or emergency-response worker")] := by decide
 
 def instr1533 : Instr :=

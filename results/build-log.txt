@@ -74,3 +74,31 @@ Gen/Shard19.lean: PASS
 Gen/Shard20.lean: PASS
 Gen/Shard21.lean: PASS
 Gen/Shard22.lean: PASS
+
+fix run 2 Tue Dec 15, 2026 (model audit 2 fixes: garble filter, enabling-act reclass, statute residue, duplicates disclosure)
+warning: NsLaw/Basic.lean:142:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+Build completed successfully (5 jobs).
+NsLaw: PASS
+Gen/Shard01.lean: PASS
+Gen/Shard02.lean: PASS
+Gen/Shard03.lean: PASS
+Gen/Shard04.lean: PASS
+Gen/Shard05.lean: PASS
+Gen/Shard06.lean: PASS
+Gen/Shard07.lean: PASS
+Gen/Shard08.lean: PASS
+Gen/Shard09.lean: PASS
+Gen/Shard10.lean: PASS
+Gen/Shard11.lean: PASS
+Gen/Shard12.lean: PASS
+Gen/Shard13.lean: PASS
+Gen/Shard14.lean: PASS
+Gen/Shard15.lean: PASS
+Gen/Shard16.lean: PASS
+Gen/Shard17.lean: PASS
+Gen/Shard18.lean: PASS
+Gen/Shard19.lean: PASS
+Gen/Shard20.lean: PASS
+Gen/Shard21.lean: PASS
+Gen/Shard22.lean: PASS
+shard check done

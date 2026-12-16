@@ -192,10 +192,18 @@ evidence:
   the source text, read as section labels by the pattern).
 - Front-matter sites 256 of 1,735: title-block and
   table-of-contents material outside any "made under" block.
-- Part, form and schedule sites 567 of 1,735 (including the
-  Offshore cluster above): heading detection on Word-export HTML
-  remains heuristic; a missed heading folds a schedule's
-  references into the citing context, where some fault.
+- Part, form and schedule sites 311 of 1,735 (part 186, form
+  43, schedule 82; corrected in fix run 2: an earlier version of
+  these notes said 567, which does not reproduce from the file;
+  the second model audit recomputed 311).
+- Body sites 1,168 of 1,735 (added in fix run 2; this is the
+  largest site class and the earlier notes did not cluster it
+  at all): the bare-citation residue the enabling-act-target
+  reclass in fix run 2 is aimed at.
+  Part, form and schedule sites carry the heading-detection
+  caveat: heading detection on Word-export HTML remains
+  heuristic; a missed heading folds a schedule's references
+  into the citing context, where some fault.
 - The rest is spread over several hundred regulations at 1 to 30
   each, dominated by bare citations to the enabling Act in chunks
   that do not name it: the tied-chunk rule only reclasses a bare
@@ -217,3 +225,69 @@ Pharmacy Act 15 (former name), garbled captures ("Part IV of the
 Act" 15, "Workplace Health and Safety Regulations made under the
 Act" 12), federal Acts under former names (Bankruptcy Act 12,
 Health of Animals Act 13, Explosives Act 8), and a long tail.
+
+## Fix run 2 (Dec 15, 2026): second model audit fixes applied to regulations
+
+Before (f9023cd) and after, regulations:
+
+- Enabling-Act reclass (Audit Item 4 rule, applied exactly as
+  stated): after internal extraction, each unresolved regulation
+  reference whose target is not a section of the regulation in
+  any context and is a section of the enabling Act recorded in
+  the inventory was reclassed as an external reference to the
+  enabling Act, with the basis recorded per reference as
+  "enabling-act-target" (the lists are in parsed-regs.json under
+  enablingActReclassified, and the count is in counts.json).
+  Reclassed: 560 references. If the target exists in both the
+  regulation and the enabling Act, the reference stays internal.
+  The tied-citation rules were also completed where the audit's
+  hand sample showed them missing: list forms ("Sections 211,
+  213 and 214 of the Act"), "of Act" without "the", and the
+  "of the Act / of the Code" forms in PDF regulation text, which
+  previously had no tied rule at all. Those moves happen at
+  extraction and account for most of the internal-reference
+  drop (12,943 -> 12,127) and the external-reference rise
+  (9,881 -> 10,478).
+- Internal faults: 1,735 direct -> 1,000 direct after the
+  reclass and tied fixes, then split into reported classes the
+  same way range-end faults were split in the previous run:
+  - direct faults (the headline count): 712
+  - cross-context references, whose target exists in another
+    context of the same instrument: 220, in
+    results/internal-faults-regs-cross-context.csv (the
+    Offshore Framework Regulations contribute 133; the auditor
+    counted 224 of this class in the old list)
+  - the non-regulation instruments class: 68, in
+    results/internal-faults-regs-nonreg.csv, named in
+    counts.json as non_regulation_instruments (the class is the
+    health-authority bylaws, the Municipal Elections Act Forms,
+    and the Financial Reporting and Accounting Manual; the
+    Municipal Elections forms' 63 old faults were all
+    enabling-Act citations and left through the reclass, and
+    the IWK medical bylaws fell 81 -> 58 the same way)
+  - range-end faults: 95 -> 61, still reported separately in
+    results/internal-range-end-faults.csv
+  Headline regulation internal faults: 712. The audit expected
+  the reclass alone to land at roughly 850 to 950; the direct
+  count before the two splits is 1,000, and the splits the
+  audit's bottom line called for take the headline below that
+  range. The full decomposition is above and in counts.json.
+- External faults: 923 -> 722 (audit expectation about 710).
+  The garble filter rejected 300 italic captures as names on
+  the regulations side (496 combined with statutes). Seed-42
+  sample check (random sample, seed 42, 60 rows from
+  results/external-faults-regs.csv): every sampled row names a
+  real instrument, code or standard (former Nova Scotia Acts,
+  federal Acts and regulations, the National Plumbing Code,
+  the Canadian Electrical Code, and regulations not in the
+  index). Garble suspects in the sample: 0.
+- Known-index references counted not checked (regulations):
+  8, carried in counts.json under the regulations object;
+  combined with statutes the figure is 9. See the
+  reconciliation note in GENERATOR-NOTES.md.
+- Self-references (Audit Item 7): resolved internal references
+  whose site label equals the target label are counted as
+  their own class in counts.json: 5,945 (regulations).
+- Site composition of the 1,000 post-reclass direct and split
+  faults, for the corrected cluster table above: body 598,
+  part 181, front-matter 115, schedule 75, form 31.

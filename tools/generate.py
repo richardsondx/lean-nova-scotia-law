@@ -121,6 +121,23 @@ def main():
     fd_rows = [["instrument", "chapter", "site", "target"]]
     named_rows = [["instrument", "chapter", "site", "name"]]
     rfi_rows = [["instrument", "chapter", "site", "target"]]
+    # Audit-2 Item 4 / bottom line: two classes split out of the
+    # headline regulation internal fault count, the same way range-end
+    # faults were split out in the previous run.
+    rfi_cross_rows = [["instrument", "chapter", "site", "target"]]
+    rfi_nonreg_rows = [["instrument", "chapter", "site", "target"]]
+    NONREG_TITLES = {
+        # instruments that are not regulations: health-authority
+        # bylaws (numbered articles, not regulation sections),
+        # election forms, and a municipal accounting manual. Evidence
+        # in REGS-NOTES.md (Audit-2 Item 4).
+        "IWK Health Centre Corporate Bylaws",
+        "IWK Health Centre Medical, Dental and Affiliated Staff Bylaws",
+        "Nova Scotia Health Authority Corporate Bylaws",
+        "Nova Scotia Health Authority Medical Staff Bylaws",
+        "Municipal Elections Act Forms",
+        "Financial Reporting and Accounting Manual",
+    }
     range_rows = [["instrument", "chapter", "site", "target", "corpus"]]
     range_total = [0]
     rfe_rows = [["instrument", "chapter", "site", "target"]]
@@ -131,10 +148,17 @@ def main():
         is_reg = k >= n_statutes
         from collections import Counter as _C
         _re = _C(tuple(x) for x in r.get("rangeEnds", []))
+        _reg_label_set = {s2["label"] for s2 in r["sections"]} if is_reg else set()
         for (s, t) in fi:
             if _re.get((s, t), 0) > 0:
                 _re[(s, t)] -= 1; range_total[0] += 1
                 range_rows.append([r["title"], r["chapter"], s, t, "regulations" if is_reg else "statutes"])
+            elif is_reg and r["title"] in NONREG_TITLES:
+                rfi_nonreg_rows.append([r["title"], r["chapter"], s, t])
+            elif is_reg and t.split(":")[-1] in _reg_label_set:
+                # cross-context class: the target exists as a section
+                # of the same instrument under another context
+                rfi_cross_rows.append([r["title"], r["chapter"], s, t])
             else:
                 (rfi_rows if is_reg else fi_rows).append([r["title"], r["chapter"], s, t])
         for (s, t) in fe:
@@ -150,9 +174,14 @@ def main():
             if c > 1:
                 dup_rows.append(["section", r["title"], r["chapter"], ctx, label, c])
     from collections import Counter
+    # Audit-2 Item 6: designation duplicate rows name the instruments
+    # that share the designation (previously the field was blank).
+    _chapter_titles = {}
+    for r in instruments:
+        _chapter_titles.setdefault(r["chapter"], []).append(r["title"])
     for ch, c in Counter(index).items():
         if c > 1:
-            dup_rows.append(["designation", "", ch, "", "", c])
+            dup_rows.append(["designation", "; ".join(_chapter_titles.get(ch, [])), ch, "", "", c])
     wcsv("internal-faults.csv", fi_rows)
     wcsv("external-faults.csv", fe_rows)
     wcsv("named-not-in-index.csv", named_rows)
@@ -160,6 +189,8 @@ def main():
     # regulation faults live in separate CSVs so the statutes files
     # above stay byte-identical to the statutes-only build
     wcsv("internal-faults-regs.csv", rfi_rows)
+    wcsv("internal-faults-regs-cross-context.csv", rfi_cross_rows)
+    wcsv("internal-faults-regs-nonreg.csv", rfi_nonreg_rows)
     wcsv("external-faults-regs.csv", rfe_rows)
     wcsv("named-not-in-index-regs.csv", rnamed_rows)
     wcsv("defref-faults-regs.csv", rfd_rows)
@@ -243,7 +274,62 @@ def main():
     counts["regulations"]["range_end_faults"] = rg_range
     counts["regulations"]["internal_faults"] -= rg_range
     counts["rules_refs_counted_not_checked"] = data["stats"].get("rules_refs", 0) + (regs_data["stats"].get("rules_refs", 0) if regs_data else 0)
-    counts["known_index_refs_counted_not_checked"] = data["stats"].get("known_index_refs", 0)
+    # Audit-2 Items 1/5 reconciliation: the combined known-index count
+    # is the sum of both corpora, and each corpus carries its own key
+    # (previously the combined key carried the statutes figure only
+    # and the statutes object had no key at all).
+    counts["known_index_refs_counted_not_checked"] = data["stats"].get("known_index_refs", 0) + (regs_data["stats"].get("known_index_refs", 0) if regs_data else 0)
+    counts["statutes"]["known_index_refs_counted_not_checked"] = data["stats"].get("known_index_refs", 0)
+    counts["regulations"]["known_index_refs_counted_not_checked"] = regs_data["stats"].get("known_index_refs", 0) if regs_data else 0
+    # Audit-2 Item 5: italic captures rejected as garbled names.
+    counts["garble_filtered_external_captures"] = data["stats"].get("garble_filtered", 0) + (regs_data["stats"].get("garble_filtered", 0) if regs_data else 0)
+    counts["statutes"]["garble_filtered_external_captures"] = data["stats"].get("garble_filtered", 0)
+    counts["regulations"]["garble_filtered_external_captures"] = regs_data["stats"].get("garble_filtered", 0) if regs_data else 0
+    # Audit-2 Item 4: references reclassed to the enabling Act, and
+    # the two split classes out of the headline regulation count.
+    _en_reclass = sum(len(r.get("enablingActReclassified", [])) for r in instruments[n_statutes:])
+    counts["regulations"]["enabling_act_reclassified_refs"] = _en_reclass
+    counts["enabling_act_reclassified_refs"] = _en_reclass
+    _cross_n = len(rfi_cross_rows) - 1
+    _nonreg_n = len(rfi_nonreg_rows) - 1
+    counts["regulations"]["cross_context_faults"] = _cross_n
+    counts["regulations"]["non_regulation_instrument_faults"] = _nonreg_n
+    counts["regulations"]["non_regulation_instruments"] = {
+        "class": "non-regulation instruments: health-authority bylaws, Municipal Elections Act Forms, Financial Reporting and Accounting Manual",
+        "instruments": sorted(NONREG_TITLES),
+        "faults": _nonreg_n,
+        "file": "results/internal-faults-regs-nonreg.csv",
+    }
+    counts["cross_context_faults"] = _cross_n
+    counts["non_regulation_instrument_faults"] = _nonreg_n
+    counts["regulations"]["internal_faults"] -= (_cross_n + _nonreg_n)
+    counts["internal_faults"] -= (_cross_n + _nonreg_n)
+    # Audit-2 Item 7: bare-subsection self-references are their own
+    # counted class among resolved internal references (site label
+    # equals target label and the reference resolves).
+    def _self_refs(sub):
+        n = 0
+        for r in sub:
+            ids = [(s["ctx"], s["label"]) for s in r["sections"]]
+            for (s, t, p) in r["internalRefs"]:
+                if s == "frontmatter":
+                    continue
+                if 0 <= p < len(ids) and ids[p] == target_pair(s, t) \
+                        and s.split(":", 1)[1] == t.split(":")[-1]:
+                    n += 1
+        return n
+    counts["statutes"]["self_references_resolved"] = _self_refs(instruments[:n_statutes])
+    counts["regulations"]["self_references_resolved"] = _self_refs(instruments[n_statutes:])
+    counts["self_references_resolved"] = counts["statutes"]["self_references_resolved"] + counts["regulations"]["self_references_resolved"]
+    # Audit-2 Item 6: duplicates disclosure. References to a
+    # duplicated (context, label) identity resolve to the first
+    # occurrence; the instruments carrying duplicate identities are
+    # named here and in results/duplicates.csv.
+    counts["duplicates_disclosure"] = {
+        "resolution_rule": "a reference to a duplicated (context, label) identity resolves to the first occurrence in the instrument",
+        "companies_act_tables_b_and_c": "Companies Act partVIII labels 1 to 13 each occur twice: Tables B and C of the model articles are two separate numbered sets printed in one part context. Disclosed here instead of split into two contexts in this run; references to those identities resolve to the first occurrence (Table B).",
+        "instruments_with_duplicate_section_identities": sorted({row[1] for row in dup_rows[1:] if row[0] == "section"}),
+    }
     with open(os.path.join(res, "counts.json"), "w") as f:
         json.dump(counts, f, indent=1)
     gen = {"index": index, "counts": counts,
