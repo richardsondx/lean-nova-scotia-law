@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ns-r-s-c-45",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "R.S., c. 45",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard01.lean"
+    }
+  },
+  {
+    "id": "ns-r-s-c-212",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "R.S., c. 212",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard05.lean"
+    }
+  },
+  {
+    "id": "ns-2021-c-22",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "2021, c. 22",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5A",
+        "6",
+        "7"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard06.lean"
+    }
+  },
+  {
+    "id": "ns-r-s-c-305",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "R.S., c. 305",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard07.lean"
+    }
+  },
+  {
+    "id": "ns-r-s-c-353",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "R.S., c. 353",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard08.lean"
+    }
+  },
+  {
+    "id": "ns-n-s-reg-197-2019",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "instrument": "N.S. Reg. 197/2019",
+    "sections": {
+      "en": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "estimatedRules": null,
+    "definitionClosure": null,
+    "status": "needs-reading",
+    "evidence": {
+      "en": "Gen/Shard11.lean"
+    }
+  }
+]
