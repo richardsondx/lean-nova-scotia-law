@@ -31,3 +31,11 @@ not in this repo's issue list.
    REGS-NOTES.md with what changed and why.
 4. Open the pull request against this repo with the before and after
    counts from results/counts.json.
+
+## Local contribution pilot
+
+Run `python3 tools/check_blocks.py` from the root. See [the block registry](docs/rules-blocks.json). Use central tracking only. Record HTML anchor or PDF page and before/after counts. Never commit raw text. Run shards sequentially.
+
+Text identifies a scoped source. Structural fixtures alone cannot authorize Rules. Use a single central lease per block and layer. Only Ontario ESA 20(2) has a local submission adapter. Other blocks await source review. Do not open public claims for this pilot.
+
+Rules needs typed conditions, exceptions and positive and negative cases. Logic must prove equivalence to the accepted rule. Meaning needs an independent reading of each official version and a divergence report. Never award bilingual credit for translation. Check contradiction, applicability, functionality and coherence before accepting. Keep generated files untouched.
