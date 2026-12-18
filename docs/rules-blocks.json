@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ns-case1-alexander-graham-bell-day-act",
+    "slug": "nova-scotia",
+    "repo": "lean-nova-scotia-law",
+    "code": "c.1",
+    "title": "Alexander Graham Bell Day Act · s. 1",
+    "anchor": "body:1",
+    "languages": [
+      "en"
+    ],
+    "file": "golden/case1-alexander-graham-bell-day-act.json",
+    "sha256": "46967a6a1b79f8cd8f9442de41060642f73df47da88dbe782fd12e813d37a90c",
+    "revision": "acf0b2ead12139199331de1abb14fc7973cc40cd",
+    "review": "Use central tracking only. Record HTML anchor or PDF page and before/after counts. Never commit raw text. Run shards sequentially."
+  }
+]
