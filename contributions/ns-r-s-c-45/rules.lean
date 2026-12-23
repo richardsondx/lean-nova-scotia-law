@@ -16,7 +16,7 @@ structure Building where
   constructionStart : Nat
   newBuilding : Bool
   existingWhenCodeFirstAdopted : Bool
-  codeActApplies : Bool
+  codeActAppliesToRelevantRequirement : Bool
   elevatorsProvided : Bool
   publicWashrooms : Bool
 
@@ -28,7 +28,7 @@ def accessBuilding (b : Building) : Prop :=
 
 def sectionThreeApplies (b : Building) : Prop :=
   b.newBuilding = true ∧ b.constructionStart ≥ 19770401 ∧
-  ¬ (b.codeActApplies = true ∧
+  ¬ (b.codeActAppliesToRelevantRequirement = true ∧
     (b.newBuilding = true ∨ b.existingWhenCodeFirstAdopted = true))
 
 def accessDuties (b : Building) : Prop :=
@@ -59,13 +59,13 @@ inductive Role where
 
 def sectionThreeOffence (b : Building) (role : Role)
     (complies : Prop) : Prop :=
-  sectionThreeApplies b ∧ role ≠ .other ∧ ¬ complies
+  sectionThreeApplies b ∧ building b ∧ role ≠ .other ∧ ¬ complies
 
 def ministerMayDirect (opinionOfViolation ownsOrOperates : Prop) : Prop :=
   opinionOfViolation ∧ ownsOrOperates
 
-def directionOffence (directionUnderFour failureAccordingToTerms : Prop) : Prop :=
-  directionUnderFour ∧ failureAccordingToTerms
+def directionOffence (directionUnderFour failureToComplyWithTerms : Prop) : Prop :=
+  directionUnderFour ∧ failureToComplyWithTerms
 
 /-- Section 5 incorporates changes to applicable portions of the NBC or
 its supplement over time. This predicate records the reference scope. -/
@@ -73,7 +73,10 @@ inductive BuildingCodeReference where
   | nbc | supplement
   deriving DecidableEq, Repr
 
-def inspectorMustEnforceAndReport (municipalInspector violation : Prop) : Prop :=
+def inspectorMustEnforce (municipalInspector : Prop) : Prop :=
+  municipalInspector
+
+def inspectorMustReport (municipalInspector violation : Prop) : Prop :=
   municipalInspector ∧ violation
 
 def regulationsAuthorized (necessaryToCarryOutAct : Prop) : Prop :=
@@ -93,6 +96,26 @@ def prosecutionMayCommence (attorneyGeneralConsent : Prop) : Prop :=
 
 def source : NsLaw.Rules.Source :=
   ⟨"R.S., c. 45", "body", "1–9", "86a5d3198ff124db12942ce77ac5064a24123657526208f04100129d79d06a69"⟩
+
+-- Section 3(7) excludes the extent to which the Building Code Act applies.
+-- A building can therefore be covered for one requirement and excluded for another.
+example : ¬ sectionThreeApplies
+    ⟨true, .other, 0, 19810101, true, false, true, false, false⟩ := by
+  unfold sectionThreeApplies
+  decide
+example : sectionThreeApplies
+    ⟨true, .other, 0, 19770401, true, false, false, false, false⟩ := by
+  unfold sectionThreeApplies
+  decide
+example : ¬ sectionThreeApplies
+    ⟨true, .other, 0, 19770331, true, false, false, false, false⟩ := by
+  unfold sectionThreeApplies
+  decide
+example : ¬ sectionThreeOffence
+    ⟨false, .house, 0, 19810101, true, false, false, false, false⟩
+    .owner False := by
+  unfold sectionThreeOffence sectionThreeApplies building
+  decide
 
 example : defaultFineMaximum true = 5000 := rfl
 example : dailyDirectionFineMaximum 3 = 300 := rfl
