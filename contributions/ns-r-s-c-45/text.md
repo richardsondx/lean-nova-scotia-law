@@ -7,6 +7,14 @@
 - Registered sections: 1, 2, 3, 4, 5, 6, 7, 8, 9
 - Observed sections: 1, 2, 3, 4, 5, 6, 7, 8, 9
 
+## Provision review
+
+- Sections 1–2 identify the short title and defined terms. Section 2 excludes apartments, houses, boarding houses and the specified Group F occupancy from the general building definition.
+- Section 3(1)–(3) distinguishes entrance, interior/elevator access and public washroom requirements. Section 3(4) extends the building definition for subsections (1) and (2) to apartments with more than eight units. Section 3(5) has a separate doorway requirement and a January 1981 boundary.
+- Section 3(6) specifies liable roles. Section 3(7) uses an April 1977 construction boundary and excludes Building Code Act coverage to the extent applicable.
+- Sections 4–6 cover directions, changing NBC references and inspector enforcement/reporting. Sections 7–9 cover regulations, penalties and prosecution consent.
+- Review boundaries include eight versus nine units, the two construction dates, partial Code Act coverage, corporate penalties and the additional daily direction penalty.
+
 ## Findings
 
 Section 3 has seven subsections including application dates and exclusions; sections 4–9 include powers, enforcement and penalties.
