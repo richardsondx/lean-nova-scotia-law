@@ -7,6 +7,14 @@
 - Registered sections: 1, 2, 3, 4, 5, 6, 7
 - Observed sections: 1, 2, 3, 4, 5, 6, 7
 
+## Provision review
+
+- Sections 1–2 provide the title and define Board and Fund.
+- Section 3 continues the corporate Board and specifies appointment/election constituencies, disqualification, terms, reappointment, vacancies, officers and quorum. Subsections (2A) and (3A) require separate treatment.
+- Section 4 continues the Fund and covers purposes, receipts, management and tax treatment.
+- Section 5 enumerates property, lending, housing and related powers. Section 6 authorizes bylaws. Section 7 requires an annual audit and provides contributor inspection.
+- Check quorum composition as well as headcount, the elected-term limit and inspection eligibility.
+
 ## Findings
 
 The official consolidation and registered scope both end at section 7. Section 3 includes subsections 2A and 3A; section 3(6) sets a mixed quorum.
