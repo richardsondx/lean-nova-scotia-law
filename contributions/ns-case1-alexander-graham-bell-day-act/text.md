@@ -7,6 +7,12 @@
 - Registered sections: 1
 - Observed sections: 1, 2
 
+## Provision review
+
+- Section 1 permits the short title. It contains no stated exception.
+- Section 2 concerns the annual March 7 observance. Its inclusion would require a separate scope decision.
+- The two trailing chapter citations are publication history, not operative references.
+
 ## Findings
 
 Registered scope covers the short title only; section 2 separately establishes the annual observance.
