@@ -28,4 +28,14 @@ def designationDate : Body → Option Nat
 def prescribed (body : Body) (date : Nat) : Prop :=
   ∃ d, designationDate body = some d ∧ d ≤ date
 
+example : prescribed .acadia 20210401 := ⟨_, rfl, by decide⟩
+example : ¬ prescribed .provincialHousingAgency 20250400 := by
+  rintro ⟨d, h, hd⟩
+  have : d = 20250401 := by simpa [designationDate] using h.symm
+  subst d
+  omega
+example : ¬ prescribed .other 99999999 := by
+  rintro ⟨d, h, _⟩
+  cases h
+
 end NsLaw.Blocks.Accessibility
