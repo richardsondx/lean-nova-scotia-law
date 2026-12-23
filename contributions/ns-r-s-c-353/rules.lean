@@ -81,4 +81,9 @@ def bylawMayBeMade (subjectConcernsBoardOrFund : Prop) : Prop :=
 
 def auditReportAvailable (contributor : Prop) : Prop := contributor
 
+example : quorum ⟨6, 2, 3, true⟩ := by unfold quorum; decide
+example : ¬ quorum ⟨6, 1, 4, true⟩ := by unfold quorum; decide
+example : ¬ quorum ⟨6, 2, 3, false⟩ := by unfold quorum; decide
+example : ¬ mayElectAgain 2 := by unfold mayElectAgain; decide
+
 end NsLaw.Blocks.Preston
