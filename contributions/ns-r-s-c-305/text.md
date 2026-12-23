@@ -7,6 +7,15 @@
 - Registered sections: 1, 2, 3, 4, 5, 6, 7, 8, 9
 - Observed sections: 1, 2, 3, 4, 5, 6, 7, 8, 9
 
+## Provision review
+
+- Sections 1–2 establish title and definitions of the two funds and municipality.
+- Section 3 authorizes payments into each fund subject to separate aggregate limits.
+- Section 4 permits municipal loans for specified infrastructure and buildings. Section 5 permits school grants and limits mixed-use payments to the certified high-school portion.
+- Sections 6–8 establish special accounts, direct repayments and allocate administrative expenses outside the funds.
+- Section 9 enumerates regulation subjects and makes publication in the Royal Gazette relevant to effectiveness.
+- Check fund limits separately, mixed-use certification, repayment crediting and publication.
+
 ## Findings
 
 Section 9 has nine regulation-making subjects and a publication condition.
