@@ -17,7 +17,7 @@ structure Increase where
   deriving DecidableEq, Repr
 
 def covered (x : Increase) : Prop :=
-  x.residential = true ∧ x.existingTenant = true ∧
+  x.residential = true ∧
   x.incomeOnlyPublicHousing = false ∧ x.compliantLandLease = false ∧
   x.date ≤ 20271231
 
@@ -31,7 +31,11 @@ def withinCap (x : Increase) : Prop :=
   ∀ p, capPercent x.date = some p →
     x.proposedRent * 100 ≤ x.previousLegalRent * (100 + p)
 
-def permittedByCap (x : Increase) : Prop := covered x → withinCap x
+-- The cap applies to an existing tenant, including a new fixed term
+-- for the same premises. A new tenant at different premises is outside it.
+def capApplies (x : Increase) : Prop := covered x ∧ x.existingTenant = true
+
+def permittedByCap (x : Increase) : Prop := capApplies x → withinCap x
 
 def mayApply (tenantBelievesContravention : Prop) : Prop := tenantBelievesContravention
 
@@ -51,5 +55,18 @@ def rentIncreaseCompliant (x : Increase) (sectionElevenMet : Prop) : Prop :=
 
 def applicationProcedure (underSectionThirteen : Prop) : Prop :=
   underSectionThirteen
+
+example : capPercent 20231231 = some 2 := rfl
+example : capPercent 20240101 = some 5 := rfl
+example : capPercent 20271231 = some 5 := rfl
+example : capPercent 20280101 = none := rfl
+example : permittedByCap ⟨true, false, false, false, false, 20260101, 100, 500⟩ :=
+  fun h => by cases h.2
+example : ¬ permittedByCap ⟨true, true, false, false, true, 20260101, 100, 106⟩ := by
+  intro h
+  have k := h ⟨⟨rfl, rfl, rfl, by decide⟩, rfl⟩
+  have z := k 5 rfl
+  change 106 * 100 ≤ 100 * 105 at z
+  omega
 
 end NsLaw.Blocks.RentCap
