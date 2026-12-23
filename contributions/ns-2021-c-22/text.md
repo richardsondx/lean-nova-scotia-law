@@ -7,6 +7,15 @@
 - Registered sections: 1, 2, 3, 4, 5, 5A, 6, 7
 - Observed sections: 1, 2, 3, 4, 5, 5A, 6, 7
 
+## Provision review
+
+- Sections 1–2 provide the title and incorporate Residential Tenancies Act terminology.
+- Section 3 covers residential rent increases with separate income-linked public housing and compliant land-lease exceptions.
+- Section 4 distinguishes periods through 2023, 2024, 2025, 2026 and 2027. The 2024/2025 values depend on regulations. New fixed-term leases with the same tenant and premises remain within subsection (1).
+- Section 5 provides an application route and incorporates procedural provisions. Section 5A authorizes regulations for the specified periods.
+- Section 6 repeals the Rent Review Act. Section 7 distinguishes the end of 2027 from the end of 2028 for section 5.
+- Check dates at each year boundary and distinguish expiry of substantive rules from the application provision.
+
 ## Findings
 
 Sections 4 and 7 contain distinct date periods; sections 2, 3 and 5 depend on the Residential Tenancies Act.
