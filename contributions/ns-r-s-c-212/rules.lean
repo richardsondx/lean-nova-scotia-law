@@ -10,18 +10,21 @@ inductive Partner where
   | crownCanada | canadaGovernment | federalAgency | municipality | other
   deriving DecidableEq, Repr
 
-def partnerPermitted (p : Partner) : Prop := p ≠ .other
+def partnerPermitted (p : Partner) : Prop :=
+  p = .crownCanada ∨ p = .canadaGovernment ∨ p = .federalAgency
 
 def partiesPermitted (ps : List Partner) : Prop :=
   ps ≠ [] ∧ ∀ p ∈ ps, partnerPermitted p
 
+def municipalPartner (p : Partner) : Prop := p = .municipality
+
 def ministerMayAgreeWithCombination (cabinetApproval nationalHousingPurpose : Prop)
-    (ps : List Partner) : Prop :=
-  cabinetApproval ∧ nationalHousingPurpose ∧ partiesPermitted ps
+    (ps : List Partner) (municipality : Partner) : Prop :=
+  cabinetApproval ∧ nationalHousingPurpose ∧ partiesPermitted ps ∧ municipalPartner municipality
 
 def ministerMayAgree (cabinetApproval nationalHousingPurpose : Prop)
-    (p : Partner) : Prop :=
-  cabinetApproval ∧ nationalHousingPurpose ∧ partnerPermitted p
+    (federal municipality : Partner) : Prop :=
+  cabinetApproval ∧ nationalHousingPurpose ∧ partnerPermitted federal ∧ municipalPartner municipality
 
 -- Sections 3–4 govern the terms and municipal authorization independently.
 def sharingValid (federal municipal : Nat) : Prop :=
@@ -45,7 +48,17 @@ def lossCollectedAsOrdinary (requiredForAgreement operatingLoss : Prop) : Prop :
 def ordinaryCollectionRequired (required operatingLoss : Prop) : Prop :=
   required ∧ operatingLoss
 
-def federalShare (cost : Nat) : Nat := cost * 75 / 100
-def municipalShare (cost : Nat) : Nat := cost * 25 / 100
+-- Shares are expressed in hundredths of the amount, without rounding.
+def shareNumerators (amount : Nat) : Nat × Nat := (amount * 75, amount * 25)
+
+theorem sharesPreserveAmount (amount : Nat) :
+    (shareNumerators amount).1 + (shareNumerators amount).2 = amount * 100 := by
+  simp [shareNumerators]
+  omega
+
+example : shareNumerators 1 = (75, 25) := rfl
+example : ¬ partnerPermitted .municipality := by simp [partnerPermitted]
+example : municipalMayPerform True True := ⟨True.intro, True.intro⟩
+example : ¬ municipalMayPerform False True := fun h => h.1
 
 end NsLaw.Blocks.HousingRentals
