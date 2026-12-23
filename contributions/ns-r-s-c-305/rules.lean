@@ -67,4 +67,12 @@ def regulationSubjectAllowed (subject : RegulationSubject)
 
 def repaymentMustBeCredited (loanUnderAct : Prop) : Prop := loanUnderAct
 
+example : paymentAuthorized .building 2749999 1 True := ⟨True.intro, by decide⟩
+example : ¬ paymentAuthorized .building 2750000 1 True := by
+  intro h
+  have z : 2750000 + 1 ≤ 2750000 := h.2
+  omega
+example : ¬ loanPermitted True .other := fun h => h.2 rfl
+example : eligibleSchoolCost true 30 100 = 30 := rfl
+
 end NsLaw.Blocks.MunicipalFunds
