@@ -7,6 +7,14 @@
 - Registered sections: 1, 2, 3, 4, 5
 - Observed sections: 1, 2, 3, 4, 5
 
+## Provision review
+
+- Section 1 supplies the short title.
+- Section 2 authorizes ministerial agreements subject to Governor in Council approval and refers to National Housing Act section 79(1)–(2). The external provision needs its own interpretation.
+- Section 3 specifies a 75/25 federal/municipal split of capital costs and profits or losses.
+- Section 4 requires council resolution for municipal participation and assigns agency/responsibility consequences.
+- Section 5 classifies required sums and sets the municipal collection treatment. Check approval and resolution independently.
+
 ## Findings
 
 Section 2 depends on federal National Housing Act section 79; section 3 specifies cost sharing.
